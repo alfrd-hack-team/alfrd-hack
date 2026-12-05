@@ -97,7 +97,9 @@ def known_accounts(pack: Path, client: str) -> set[str]:
         data = json.loads(acc_file.read_text())
         for acc in data.get("Data", {}).get("Account", []):
             for sub in acc.get("Account", []):
-                out.add(sub.get("Identification", ""))
+                ident = sub.get("Identification", "")
+                if ident:
+                    out.add(ident)
     return out
 
 

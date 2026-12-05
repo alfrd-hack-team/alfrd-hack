@@ -147,7 +147,8 @@ def add_evidence_ids(conn: sqlite3.Connection, item_id: str, ids: list[str]) -> 
     item = get_item(conn, item_id)
     cur = json.loads(item["evidence_ids"]) if item else []
     conn.execute("UPDATE items SET evidence_ids=? WHERE id=?",
-                 (json.dumps(cur + [i for i in ids if i not in cur]), item_id))
+                 (json.dumps(cur + [i for i in dict.fromkeys(ids)
+                                    if i not in cur]), item_id))
 
 
 def log(conn: sqlite3.Connection, item_id: str, actor: str, change: str,

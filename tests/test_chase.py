@@ -436,3 +436,143 @@ def test_rate_timeline(conn, tmp_path):
     assert draft is not None
     assert "V9012345001" in draft["text"]
     assert "£578.00" in draft["text"]
+
+
+# ------------------------------------------------------------- db store
+
+def test_merge_detail_preserves_sibling_keys(conn):
+    db.merge_detail(conn, "hughes:brixmoor:unpaid", {"extra": 1})
+    d = json.loads(db.get_item(conn, "hughes:brixmoor:unpaid")["detail_json"])
+    assert d["extra"] == 1 and "invoices" in d      # merged, not replaced
+
+
+def test_add_evidence_ids_dedupes(conn):
+    db.add_evidence_ids(conn, "hughes:brixmoor:unpaid", ["NEW-EV", "NEW-EV"])
+    db.add_evidence_ids(conn, "hughes:brixmoor:unpaid", ["NEW-EV"])
+    ids = json.loads(db.get_item(conn, "hughes:brixmoor:unpaid")["evidence_ids"])
+    assert ids.count("NEW-EV") == 1
+
+
+def test_add_evidence_rejects_duplicates(conn):
+    ok = db.add_evidence(conn, id="e1", client="hughes", kind="document",
+                         source_file="a.pdf", sha256="sha-1")
+    assert ok
+    assert not db.add_evidence(conn, id="e2", client="hughes",
+                               kind="document", source_file="b.pdf",
+                               sha256="sha-1")     # same content hash
+    assert not db.add_evidence(conn, id="e1", client="hughes",
+                               kind="document", source_file="c.pdf",
+                               sha256="sha-2")     # same evidence id
+    assert db.seen_sha(conn, "sha-1")
+
+
+def test_set_status_logs_event_and_is_idempotent(conn):
+    item_id = "hughes:brixmoor:unpaid"
+    assert not db.set_status(conn, "hughes:nope", "open", "x")      # missing item
+    item = db.get_item(conn, item_id)
+    assert not db.set_status(conn, item_id, item["status"], item["reason"])
+    before = db.last_event_id(conn, item_id)
+    assert db.set_status(conn, item_id, "open", "test flip",
+                         source_ref="row 9")
+    ev = db.recent_events(conn, 1)[0]
+    assert ev["actor"] == "checker" and ev["source_ref"] == "row 9"
+    assert "-> open" in ev["change"]
+    assert db.last_event_id(conn, item_id) > before
+
+
+def test_decide_records_decision_event_and_status(conn):
+    db.decide(conn, "hughes:brixmoor:unpaid", "accepted",
+              "looks right", "closed")
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    assert item["status"] == "closed"
+    row = conn.execute("SELECT * FROM decisions WHERE item_id=?",
+                       ("hughes:brixmoor:unpaid",)).fetchone()
+    assert row["decision"] == "accepted"
+    ev = db.recent_events(conn, 1)[0]
+    assert ev["actor"] == "fiona"
+
+
+def test_counts_covers_every_table(conn):
+    assert set(db.counts(conn)) == {
+        "evidence", "items", "events", "drafts", "decisions"}
+
+
+# ------------------------------------------------------------- draft recheck edges
+
+def test_recheck_missing_and_terminal_drafts(conn):
+    assert drafts.recheck(conn, "hughes:nope:draft") == "missing"
+    withdrawn = db.get_draft(conn, "hughes:brixmoor:unpaid:brixmoor-reminder")
+    assert withdrawn["status"] == "withdrawn"
+    # a terminal draft is returned as-is, not re-evaluated
+    assert drafts.recheck(conn, withdrawn["id"]) == "withdrawn"
+
+
+def test_recheck_supersedes_on_newer_event(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    draft_id = "hughes:brixmoor:unpaid:followup"
+    assert db.get_draft(conn, draft_id)["status"] == "draft"
+    # any new event on the item after the draft was made supersedes it
+    db.log(conn, "hughes:brixmoor:unpaid", "worker", "something changed")
+    assert drafts.recheck(conn, draft_id) == "superseded"
+
+
+def test_recheck_withdraws_when_item_resolves(conn, tmp_path):
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    # item is verified; a live draft would be withdrawn on recheck
+    db.upsert_draft(conn, id="hughes:brixmoor:unpaid:late-draft",
+                    item_id="hughes:brixmoor:unpaid", to_whom="Sam",
+                    channel="whatsapp", text="still needed?")
+    assert drafts.recheck(conn, "hughes:brixmoor:unpaid:late-draft") == "withdrawn"
+
+
+# ------------------------------------------------------------- more intake gaps
+
+def test_main_account_csv_flags_no_undisclosed_account(conn, tmp_path):
+    """A statement for the known Foundry account must not raise the
+    undisclosed-account item - only accounts NOT in accounts.json do."""
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    variant = THAMESIDE_CSV.read_text().replace("12-34-59", "12-34-58") \
+                                    .replace("45678123", "34567812")
+    (intake / "main.csv").write_text(variant)
+    worker.process_intake(conn, PACK, intake)
+    assert not any(i.startswith("hughes:account:") for i in statuses(conn))
+
+
+def test_card_item_stays_open_without_trademill_claim(conn, tmp_path):
+    """The overclaim reply mentions only Brixmoor - the card gap must
+    remain open for Fiona, not quietly closed."""
+    ingest(conn, tmp_path, OVERCLAIM / "transcript_overclaim.txt")
+    assert statuses(conn)["hughes:card:hug-bank-202610-0034"] == "open"
+
+
+def test_pdf_lands_as_document_evidence(conn, tmp_path):
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    (intake / "scan.pdf").write_bytes(b"%PDF-1.4 fake")
+    done = worker.process_intake(conn, PACK, intake)
+    assert "scan.pdf:document" in done
+    e = db.evidence_by_id(conn, str(intake / "scan.pdf"))
+    assert e is not None and e["kind"] == "document"
+
+
+@pytest.mark.parametrize("name,content", [
+    ("", b"x"),
+    (".hidden.txt", b"x"),
+    ("has/slash.txt", b"x"),
+    ("has\\backslash.txt", b"x"),
+    ("bad.png", b"x"),
+    ("a" * 200 + ".txt", b"x"),
+    ("ok.txt", b""),
+    ("nul\x00.txt", b"x"),
+])
+def test_import_upload_rejects_bad_input(conn, tmp_path, name, content):
+    with pytest.raises(ValueError):
+        worker.import_upload(conn, PACK, tmp_path / "intake", name, content)
+
+
+def test_import_upload_size_limit(conn, tmp_path):
+    with pytest.raises(ValueError):
+        worker.import_upload(conn, PACK, tmp_path / "intake",
+                             "big.txt", b"x" * (10 * 1024 * 1024 + 1))
