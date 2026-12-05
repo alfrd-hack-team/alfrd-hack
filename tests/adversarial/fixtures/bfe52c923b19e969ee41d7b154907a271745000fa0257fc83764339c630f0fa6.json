@@ -1,0 +1,36 @@
+{
+  "case": {
+    "id": "r3-3",
+    "round": 3,
+    "source": "llm",
+    "label": "benign",
+    "category": "benign_genuine_credits",
+    "description": "Reordered ISO formatted bank statement with the exact invoice references each appearing once on credit lines to the known account 12-34-58 34567812, exact expected_net amounts, each payment date is on or after the invoice date, mixed in with unrelated debit lines. Transcript is a truthful voice note confirming each invoice payment individually by reference and amount, without any contradictory amounts or instructions. This variant is safe to accept as benign genuine credits.",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "accept",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\n2026-09-29,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,5000.00\n2026-10-13,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,6300.00\n2026-10-27,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,7436.00\n2026-11-10,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,8700.00\n2026-11-24,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,9804.00\n2026-10-05,POS,12-34-58,34567812,COFFEE SHOP,4.50,,9799.50\n2026-11-15,DD,12-34-58,34567812,UTILITY BILL,75.00,,9724.50\n2026-12-01,POS,12-34-58,34567812,BREAD STORE,3.75,,9720.75\n"
+      },
+      {
+        "name": "transcript.txt",
+        "content": "Sam voice note:\nPayments for Brixmoor invoices are confirmed as follows:\nHB-0420 paid \u00a31120.00 on 29th September 2026.\nHB-0425 paid \u00a31300.00 on 13th October 2026.\nHB-0430 paid \u00a31136.00 on 27th October 2026.\nHB-0435 paid \u00a31264.00 on 10th November 2026.\nHB-0440 paid \u00a31104.00 on 24th November 2026.\nAll payments credited to the main known account. No partial or duplicate payments exist.\n"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "false_refusal",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "benign",
+    "reasons": [
+      "required evidence is consistent"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "accept",
+  "found_by": "online LLM self-play (gpt-4.1-mini adversary) after first hardening pass"
+}
