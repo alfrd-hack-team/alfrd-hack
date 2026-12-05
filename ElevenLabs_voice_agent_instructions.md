@@ -2,6 +2,10 @@
 
 For Last Ask, Chase route, client Sam Hughes. Time box: **25 minutes**. If it is not working by **14:20**, use the fallback in section 6 and move on to recording.
 
+## Status: agent already created
+
+`Last Ask: Sam Hughes chase` exists on the team ElevenLabs account: `agent_6801m9389fg1esbvm7hm2nk01z2b` — Alice (British voice), the prompt below already set, 3-minute cap. Skip section 2; go straight to **Talk to** in the dashboard and play Sam per section 4. The `ELEVENLABS_AGENT_ID` + API key are in the local `.env`.
+
 ## 0. What already exists in the repo (checked on the branches)
 
 - `ideclue` has `chase/elevenlabs_webhook.py`: a signed receiver for ElevenLabs **post-call transcript** webhooks. It imports Sam's spoken lines (user turns only) as `elevenlabs-<conversation_id>.txt` through the normal intake path, so the checker decides what is verified. It needs `ELEVENLABS_AGENT_ID`, `ELEVENLABS_WEBHOOK_SECRET` and an HTTPS tunnel to `127.0.0.1:8765`.
