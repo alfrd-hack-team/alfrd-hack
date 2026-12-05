@@ -4,12 +4,13 @@ Run from the repo root:  .venv/bin/python -m pytest -q tests
 """
 import json
 import shutil
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
 from conftest import PACK, ROOT
-from chase import checker, db, worker
+from chase import checker, db, drafts, readers, worker
 
 THIS_WEEK = PACK / "this-week/hughes"
 TRANSCRIPT = THIS_WEEK / "transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt"
@@ -84,16 +85,12 @@ def test_rates_and_overdeduction(conn, tmp_path):
 
 
 def test_idempotent_ingest(conn, tmp_path):
-    """Re-ingesting the same files must not duplicate evidence, items or drafts.
-
-    The events table is an audit log, so a "skipped duplicate" entry is allowed.
-    """
+    """Re-ingesting the same files must change nothing, audit log included."""
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     before = db.counts(conn)
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     after = db.counts(conn)
-    for table in ("evidence", "items", "drafts", "decisions"):
-        assert after[table] == before[table], table
+    assert after == before
 
 
 # ------------------------------------------------------------- overclaim fixture
@@ -113,12 +110,111 @@ def test_overclaim(conn, tmp_path):
         assert ref in draft["text"]
 
 
+def test_partial_bank_file_does_not_invent_a_reply(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv")
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    inv = {r["ref"]: r for r in json.loads(item["detail_json"])["invoices"]}
+    assert item["status"] == "follow_up"
+    assert "reply" not in item["reason"]
+    assert inv["HB-0420"]["status"] == "verified"
+    assert inv["HB-0425"]["status"] == "unpaid"
+
+
+def test_account_found_after_partial_statement_withdraws_followup(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:followup")["status"] == "draft"
+    ingest(conn, tmp_path, THAMESIDE_CSV)
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:followup")["status"] == "withdrawn"
+
+
+def test_bank_csv_cp1252_encoding(tmp_path):
+    p = tmp_path / "bank.csv"
+    p.write_bytes((
+        "Transaction Date,Transaction Type,Sort Code,Account Number,"
+        "Transaction Description,Debit Amount,Credit Amount,Balance\r\n"
+        "01/09/2026,BGC,12-34-59,45678123,CLIENT\u2019S CREDIT,,"
+        "\u00a312.30,1810.75\r\n"
+    ).encode("cp1252"))
+    _, lines = readers.read_format_a_csv(p)
+    assert lines[0].description == "CLIENT\u2019S CREDIT"
+    assert lines[0].amount == Decimal("12.30")
+
+
 # ------------------------------------------------------------- draft recheck
 
 def test_draft_withdrawn_when_item_resolves(conn, tmp_path):
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "draft"
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "withdrawn"
+
+
+# ------------------------------------------------------------- local approval
+
+def test_approval_processes_pending_intake(conn, tmp_path):
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account"))
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    shutil.copy(THAMESIDE_CSV, intake / THAMESIDE_CSV.name)
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "withdrawn"
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    assert item["status"] == "verified"
+    draft = db.get_draft(conn, reviewed["id"])
+    assert draft["status"] not in ("approved", "sent")
+
+
+def test_approval_is_local_and_survives_unchanged_recheck(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:followup"))
+    assert drafts.approve(conn, reviewed, pack=PACK,
+                          intake=tmp_path / "intake") == "approved"
+    # Re-running the checker must not reset an unchanged approved draft.
+    ingest(conn, tmp_path, TRANSCRIPT)
+    draft = db.get_draft(conn, reviewed["id"])
+    assert draft["status"] == "approved"
+    assert conn.execute(
+        "SELECT 1 FROM events WHERE item_id=? AND actor='fiona' "
+        "AND change LIKE '%approved locally%'",
+        ("hughes:brixmoor:unpaid",)).fetchone()
+
+
+def test_approval_scan_keeps_transaction_after_malformed_file(
+        conn, tmp_path, monkeypatch):
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account"))
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    bad = THAMESIDE_CSV.read_bytes().splitlines(keepends=True)
+    (intake / "a_bad.csv").write_bytes(
+        bad[0] + bad[1].replace(b"01/09/2026", b"not-a-date"))
+
+    original = worker.ingest_file
+
+    def assert_in_transaction(connection, pack, path):
+        result = original(connection, pack, path)
+        assert connection.in_transaction
+        return result
+
+    monkeypatch.setattr(worker, "ingest_file", assert_in_transaction)
+    # No valid new evidence, so the draft still approves; the rejected parse
+    # must not have committed the surrounding transaction mid-scan.
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "approved"
+
+
+def test_approval_refuses_updated_draft(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:followup"))
+    intake = tmp_path / "intake2"
+    intake.mkdir()
+    with conn:
+        db.upsert_draft(conn, id=reviewed["id"], item_id=reviewed["item_id"],
+                        to_whom=reviewed["to_whom"], channel=reviewed["channel"],
+                        text=reviewed["text"] + " Please confirm.")
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "changed"
+    updated = dict(db.get_draft(conn, reviewed["id"]))
+    assert updated["status"] == "draft"
+    assert drafts.approve(conn, updated, pack=PACK, intake=intake) == "approved"
 
 
 # ------------------------------------------------------------- hostile intake

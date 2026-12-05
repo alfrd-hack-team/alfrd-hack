@@ -165,14 +165,16 @@ def last_event_id(conn: sqlite3.Connection, item_id: str) -> int:
 
 def upsert_draft(conn: sqlite3.Connection, *, id: str, item_id: str, to_whom: str,
                  channel: str, text: str, status: str = "draft") -> None:
-    if conn.execute("SELECT 1 FROM drafts WHERE id=?", (id,)).fetchone():
-        conn.execute("UPDATE drafts SET to_whom=?, channel=?, text=?, status=? WHERE id=?",
-                     (to_whom, channel, text, status, id))
-    else:
-        conn.execute(
-            "INSERT INTO drafts VALUES (?,?,?,?,?,?,?)",
-            (id, item_id, to_whom, channel, text, status,
-             last_event_id(conn, item_id)))
+    event_id = last_event_id(conn, item_id)
+    old = get_draft(conn, id)
+    if old is None:
+        conn.execute("INSERT INTO drafts VALUES (?,?,?,?,?,?,?)",
+                     (id, item_id, to_whom, channel, text, status, event_id))
+    elif (old["to_whom"], old["channel"], old["text"], old["based_on_event"]) != (
+            to_whom, channel, text, event_id):
+        conn.execute("UPDATE drafts SET to_whom=?, channel=?, text=?, status=?, "
+                     "based_on_event=? WHERE id=?",
+                     (to_whom, channel, text, status, event_id, id))
 
 
 def get_draft(conn: sqlite3.Connection, id: str) -> sqlite3.Row | None:

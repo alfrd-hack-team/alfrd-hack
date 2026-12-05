@@ -1,4 +1,4 @@
-"""Fiona's review page. Reads the same SQLite db the worker writes.
+"""Accountant review workspace. Reads the same SQLite db the worker writes.
 
 Run: .venv/bin/streamlit run app.py -- --db chase.db
 Keep the worker running in another terminal; drop files into intake/ to see
@@ -18,24 +18,40 @@ sys.path.insert(0, str(ROOT))
 from chase import db, drafts  # noqa: E402
 
 DB_PATH = ROOT / "chase.db"
+PACK_PATH = ROOT / "keane-keith-pack-full"
+INTAKE_PATH = ROOT / "intake"
 for i, a in enumerate(sys.argv):
     if a == "--db" and i + 1 < len(sys.argv):
         DB_PATH = Path(sys.argv[i + 1])
+    if a == "--pack" and i + 1 < len(sys.argv):
+        PACK_PATH = Path(sys.argv[i + 1])
+    if a == "--intake" and i + 1 < len(sys.argv):
+        INTAKE_PATH = Path(sys.argv[i + 1])
+
+
+def approve_draft(reviewed: dict) -> None:
+    approval_conn = db.connect(DB_PATH)
+    try:
+        st.session_state["approval_result"] = drafts.approve(
+            approval_conn, reviewed, pack=PACK_PATH, intake=INTAKE_PATH)
+    finally:
+        approval_conn.close()
 
 STATUS_BADGE = {
     "open": "🔴 open", "challenged": "🟠 challenged", "asked": "🟡 asked",
     "follow_up": "🟡 follow-up", "expected": "⚪ expected",
     "claimed_no_evidence": "🟠 claimed, no evidence",
-    "for_fiona": "🟣 for fiona", "verified": "🟢 verified",
+    "for_fiona": "🟣 Needs accountant review", "verified": "🟢 verified",
     "withdrawn": "⚫ withdrawn", "closed": "🟢 closed",
 }
 
-st.set_page_config(page_title="Last Ask — Keane & Keith", layout="wide")
+st.set_page_config(page_title="Last Ask | Review workspace", layout="wide")
 conn = db.connect(DB_PATH)
 
-st.title("Last Ask — Sam Hughes")
-st.caption("Chase agent · Keane & Keith. Every figure links to the file and row "
-           "it came from. Fiona decides anything the agent can't prove.")
+st.title("Last Ask")
+st.caption("Accountant workspace | Review evidence and follow up on unresolved "
+           "items.")
+st.caption("Demo client: Sam Hughes · Keane & Keith data pack")
 
 items = sorted(db.all_items(conn),
                key=lambda i: (i["expected_value"] or 0), reverse=True)
@@ -49,12 +65,13 @@ queue = [{
     "Why": i["reason"][:140] + ("…" if len(i["reason"]) > 140 else ""),
     "Updated": i["updated_at"],
 } for i in items]
+st.subheader("Review queue")
 st.dataframe(queue, use_container_width=True, hide_index=True)
 
 left, right = st.columns([3, 2])
 
 with left:
-    st.subheader("Evidence")
+    st.subheader("Item evidence")
     choice = st.selectbox("Open an item", [i["id"] for i in items],
                           format_func=lambda i: next(
                               x["title"] for x in items if x["id"] == i))
@@ -90,20 +107,32 @@ with left:
                     st.json(data)
 
 with right:
-    st.subheader("Fiona decides")
+    st.subheader("Review actions")
     if item:
-        note = st.text_input("Decision note", key=f"note-{item['id']}")
+        st.caption("These actions update the selected item. They do not "
+                   "contact the client.")
+        note = st.text_input("Review note (optional)", key=f"note-{item['id']}")
         c1, c2 = st.columns(2)
-        if c1.button("Accept / close", key=f"acc-{item['id']}"):
+        if item["status"] != "closed" and \
+                c1.button("Close item", key=f"acc-{item['id']}"):
             db.decide(conn, item["id"], "accept", note, "closed")
             conn.commit()
             st.rerun()
-        if c2.button("Reject / reopen", key=f"rej-{item['id']}"):
+        if item["status"] != "open" and \
+                c2.button("Reopen item", key=f"rej-{item['id']}"):
             db.decide(conn, item["id"], "reject", note, "open")
             conn.commit()
             st.rerun()
 
-    st.subheader("Drafts")
+    st.subheader("Follow-up drafts")
+    result = st.session_state.pop("approval_result", None)
+    if result == "approved":
+        st.info("Approved locally. No message was sent.")
+    elif result == "changed":
+        st.info("Draft changed after review. Open the updated draft before "
+                "approving.")
+    elif result:
+        st.info(f"Recheck result: {result}. No message was sent.")
     for d in db.drafts_for(conn):
         label = {"draft": "🟡 draft", "sent": "🟢 sent",
                  "withdrawn": "⚫ withdrawn", "superseded": "🟠 superseded",
@@ -111,15 +140,13 @@ with right:
         with st.expander(f"{label} · to {d['to_whom']} · {d['id']}"):
             st.write(d["text"])
             if d["status"] == "draft":
-                if st.button("Recheck + approve", key=d["id"]):
-                    result = drafts.approve_and_send(conn, d["id"])
-                    st.write(f"recheck → **{result}**")
-                    time.sleep(0.5)
-                    st.rerun()
+                st.button("Recheck + approve locally", key=d["id"],
+                          on_click=approve_draft, args=(dict(d),))
 
     st.subheader("Activity")
     for e in db.recent_events(conn, 10):
-        st.caption(f"{e['at']} · {e['actor']} · {e['change']}")
+        actor = "accountant" if e["actor"] == "fiona" else e["actor"]
+        st.caption(f"{e['at']} · {actor} · {e['change']}")
 
 auto = st.sidebar.toggle("Live refresh (2s)", value=True)
 if auto:
