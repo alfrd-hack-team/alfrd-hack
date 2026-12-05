@@ -22,7 +22,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app.py -- --pack keane-keith-pack-full --intake intake  # accountant review workspace
 ```
 
-Demo order: open the app and use **Add evidence** — uploads are ingested and the checker runs live, no watcher needed. First import `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` (reply recorded, nothing verified yet), then `this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` and watch the payment chase resolve and the CIS difference surface. Alternatively drop the same files into `intake/` while the worker runs. For a clean rehearsal without touching existing evidence, seed a new database with `--db rehearsal.db --intake rehearsal-intake --once`, then pass those same two paths to Streamlit. Use unused paths for each rehearsal.
+Sign-in is a single local demo account (Fiona Keane) — it is not real authentication. If `LAST_ASK_PASSWORD` is set in the environment, the app asks for Fiona's email (`fiona@keane-keith.test`) and that password; otherwise it offers a one-click "Continue as Fiona Keane" demo sign-in — never use that mode with real client data. To enable the password prompt, pass it to the Streamlit process itself, e.g.:
+
+```bash
+read -s LAST_ASK_PASSWORD && export LAST_ASK_PASSWORD   # type the password, Enter
+.venv/bin/streamlit run app.py -- --pack keane-keith-pack-full --intake intake
+```
+
+Demo order: open Fiona Keane's demo workspace, select **Open Sam Hughes**, then use **Add evidence** — uploads are ingested and the checker runs live, no watcher needed. First import `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` (reply recorded, nothing verified yet), then `this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` and watch the payment chase resolve and the CIS difference surface. Alternatively drop the same files into `intake/` while the worker runs. For a clean rehearsal without touching existing evidence, seed a new database with `--db rehearsal.db --intake rehearsal-intake --once`, then pass those same two paths to Streamlit. Use unused paths for each rehearsal.
 
 Tests: `.venv/bin/python -m pytest -q tests person1_rules/tests`.
 
