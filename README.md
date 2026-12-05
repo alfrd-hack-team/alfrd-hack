@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/brand/last-ask-logo.png" alt="Last Ask" width="320"></p>
+
 # Last Ask
 
 **🥇 1st place, [ALFRD Hackathon](https://alfrdhq.com/events/alfrd-hackathon) (Chase route, Level 2), London, 5 Dec 2026**
