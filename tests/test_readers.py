@@ -57,14 +57,14 @@ def test_format_a_header_aliases_and_reorder(tmp_path):
     assert lines[0].description == "CALLOWAY PIKE"
 
 
-def test_format_a_gate_requires_full_headers(tmp_path):
-    """The Format A gate needs the literal Transaction Date/Description
-    headers - short names like 'Date' alone are classified 'other' and
-    skipped, not misparsed."""
+def test_format_a_gate_accepts_alias_headers(tmp_path):
+    """The gate accepts any date+description alias pair (ISO/simplified
+    exports) - columns it does not recognise are ignored."""
     p = write(tmp_path, "s.csv", "Date,Description,Amount\n01/01/2026,x,1\n")
-    assert readers.classify(p) == "other"
-    with pytest.raises(ValueError, match="not a Format A"):
-        readers.read_format_a_csv(p)
+    assert readers.classify(p) == "bank_csv"
+    meta, lines = readers.read_format_a_csv(p)
+    assert lines[0].description == "x"
+    assert meta["account"] == ""      # no account column -> blank meta
 
 
 def test_format_a_debit_is_negative(tmp_path):
@@ -90,8 +90,10 @@ def test_format_a_skips_blank_rows_and_numbers_rows(tmp_path):
 
 
 def test_format_a_not_a_bank_csv(tmp_path):
-    with pytest.raises(ValueError, match="not a Format A"):
-        readers.read_format_a_csv(write(tmp_path, "s.csv", "name,amount\nx,1\n"))
+    p = write(tmp_path, "s.csv", "name,amount\nx,1\n")
+    assert readers.classify(p) == "other"
+    with pytest.raises(ValueError, match="missing columns"):
+        readers.read_format_a_csv(p)
 
 
 def test_format_a_bad_amount_raises(tmp_path):

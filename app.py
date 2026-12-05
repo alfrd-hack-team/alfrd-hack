@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import time
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -106,6 +107,154 @@ def show_payment_outcome(conn) -> None:
                     "Bank source": source,
                 })
             st.dataframe(table, width="stretch", hide_index=True)
+
+CIS_RATE = Decimal("0.20")  # Sam’s registered CIS rate
+
+
+def send_fix_draft(reviewed: dict) -> None:
+    try:
+        st.session_state["fix_result"] = drafts.approve(
+            conn, reviewed, pack=PACK_PATH, intake=INTAKE_PATH)
+    except Exception as exc:  # surface it on the card, never crash the page
+        st.session_state["fix_result"] = f"error: {exc}"
+
+
+def show_rate_decision_card(conn, item) -> None:
+    """The Why30 'rate card': headline, explanation, evidence, actions."""
+    detail = json.loads(item["detail_json"])
+    over = Decimal(str(item["expected_value"]))
+    timeline = detail.get("timeline", [])
+    pays = [t for t in timeline if t.get("kind") == "payment"]
+    email_row = next((t for t in timeline if t.get("kind") == "email"), None)
+    first_wrong = next(
+        (t for t in pays if t.get("rate") and Decimal(t["rate"]) != CIS_RATE),
+        None)
+
+    st.markdown(f"### Brixmoor has kept £{over:,.2f} too much from Sam "
+                "since October")
+    wrong = [t for t in pays
+             if t.get("rate") and Decimal(t["rate"]) != CIS_RATE]
+    line = (f"{len(wrong)} payments since "
+            f"{first_wrong['date'] if first_wrong else '?'} "
+            "were deducted at 30%, not Sam's verified 20%")
+    if email_row:
+        line += " - right after they switched accounts systems"
+    st.write(line + ".")
+    if detail.get("hypothesis"):
+        st.info("Likely cause (hypothesis, please check): "
+                + detail["hypothesis"])
+    vnum = detail.get("verification") or "his number on file"
+    st.write(f"Suggested fix: Brixmoor re-verifies Sam with HMRC "
+             f"(verification {vnum}) and corrects the £{over:,.2f} "
+             "over-deduction.")
+    st.caption("CIS: tax a contractor deducts from a builder's pay and "
+               "passes to HMRC. Sam is verified for 20%.")
+    st.caption("Sam can reclaim this on his tax return, but sooner if "
+               "Brixmoor corrects it now.")
+
+    draft = db.get_draft(conn, f"{checker.ITEM_RATE}:brixmoor-fix")
+    result = st.session_state.pop("fix_result", None)
+    if result == "approved":
+        st.success(f"Approved {time.strftime('%H:%M')}. Recheck passed. "
+                   "Follow-up reminder set for 19 Dec.")
+    elif result:
+        st.warning(f"Not sent - {result}.")
+    c1, c2, c3 = st.columns(3)
+    if draft and draft["status"] == "draft":
+        c1.button("Send to Brixmoor", type="primary", key="send-fix",
+                  help="We recheck the figures first. Nothing is sent "
+                       "until you click.",
+                  on_click=send_fix_draft, args=(dict(draft),))
+    elif draft:
+        c1.caption(f"Fix draft: {draft['status']}.")
+    if c2.button("Edit message", key="edit-fix-btn"):
+        st.session_state["edit_fix"] = not st.session_state.get("edit_fix")
+    if c3.button("Not now", key="defer-fix"):
+        db.decide(conn, item["id"], "defer", "Kept for later", "for_fiona")
+        conn.commit()
+        st.toast("Kept for later")
+    if st.session_state.get("edit_fix") and draft:
+        new_text = st.text_area("Message to Brixmoor", value=draft["text"],
+                                height=220, key="fix_text")
+        if st.button("Save draft", key="fix_save"):
+            db.upsert_draft(conn, id=draft["id"], item_id=draft["item_id"],
+                            to_whom=draft["to_whom"], channel=draft["channel"],
+                            text=new_text)
+            conn.commit()
+            st.session_state["edit_fix"] = False
+            st.rerun()
+
+    with st.expander("Show evidence"):
+        if timeline:
+            cols = st.columns(len(timeline))
+            for col, t in zip(cols, timeline):
+                with col:
+                    if t.get("kind") == "email":
+                        st.markdown("✉️")
+                        st.caption(t["date"])
+                        st.caption("New accounts system")
+                    else:
+                        on_rate = t.get("rate") == "0.20"
+                        paid = Decimal(t["paid"])
+                        short = Decimal(t["short"])
+                        st.metric(
+                            label=f"{t['date']} {'✅' if on_rate else '❌'}",
+                            value=f"£{paid:,.0f}",
+                            delta=(f"-£{short:,.0f}" if short > 0 else None),
+                            delta_color="inverse")
+                        st.caption(t["ref"])
+        running = [r["running_short"] for r in pays
+                   if Decimal(r["short"]) > 0]
+        if running:
+            st.progress(min(float(running[-1]) / 578.0, 1.0))
+            st.caption(" → ".join(f"£{Decimal(s):,.0f}" for s in running)
+                       + " kept so far")
+        left, right = st.columns(2)
+        with left:
+            eq = detail.get("email_quote")
+            if eq:
+                st.markdown(f"**Brixmoor, {eq['date'][8:10]} "
+                            f"{date.fromisoformat(eq['date']):%b}**")
+                st.markdown(f"> {eq['quote']}")
+                st.caption(Path(eq["path"]).name)
+        with right:
+            vq = detail.get("voice_quote")
+            if vq:
+                st.markdown("**Sam, voice note 2 Dec**")
+                st.markdown(f"> {vq['text']}")
+                ap = PACK_PATH / vq["audio"] if vq.get("audio") else None
+                if ap and ap.exists():
+                    st.audio(ap.read_bytes(), format="audio/ogg")
+        st.caption("Sources")
+        for eid in json.loads(item["evidence_ids"]):
+            e = db.evidence_by_id(conn, eid)
+            if e is None:
+                st.markdown(f"- `{eid}`")
+            else:
+                st.markdown(f"- {e['kind']} · `{e['source_file']}` "
+                            f"{e['source_ref']}")
+
+
+def show_decisions_for_today(conn) -> None:
+    """Spec section B1: one card per for_fiona item, biggest first."""
+    todo = [i for i in db.all_items(conn) if i["status"] == "for_fiona"]
+    if not todo:
+        return
+    todo.sort(key=lambda i: i["expected_value"] or 0, reverse=True)
+    st.header("Decisions for today")
+    st.caption("The agent handled the rest. These need you.")
+    for item in todo:
+        with st.container(border=True):
+            if item["id"] == checker.ITEM_RATE:
+                show_rate_decision_card(conn, item)
+            else:
+                st.markdown(f"### {item['title']}")
+                st.write(item["reason"])
+                if item["expected_value"]:
+                    st.caption(f"Expected value: "
+                               f"£{item['expected_value']:,.2f}")
+                st.caption("Review it in the queue below.")
+
 
 CLIENTS = {
     "hughes": ("Sam Hughes", "Hughes Build & Renovate"),
@@ -299,6 +448,7 @@ with evidence_tab:
             st.warning(f"{name}: no evidence imported ({kind}).")
 
 with outcome:
+    show_decisions_for_today(conn)
     show_payment_outcome(conn)
 
 items = sorted(db.all_items(conn),
@@ -428,6 +578,7 @@ st.sidebar.caption("Uploads run the checker directly; the terminal file "
                    "watcher remains optional for folder drops. Refresh by "
                    "reloading the page or enabling live refresh.")
 auto = st.sidebar.toggle("Live refresh (2s)", value=False)
-if auto:
+# Pause auto-rerun while the fix draft is being edited, or keystrokes are lost.
+if auto and not st.session_state.get("edit_fix"):
     time.sleep(2)
     st.rerun()

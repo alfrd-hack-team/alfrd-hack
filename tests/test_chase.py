@@ -578,3 +578,32 @@ def test_import_upload_size_limit(conn, tmp_path):
     with pytest.raises(ValueError):
         worker.import_upload(conn, PACK, tmp_path / "intake",
                              "big.txt", b"x" * (10 * 1024 * 1024 + 1))
+
+
+def test_decisions_card_appears_after_drop(conn, tmp_path, monkeypatch):
+    """Why30 acceptance: no card before Sam's files, card + £578 after."""
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.delenv("LAST_ASK_PASSWORD", raising=False)
+    monkeypatch.setattr(sys, "argv", [
+        "app.py", "--db", str(tmp_path / "chase.db"), "--pack", str(PACK),
+        "--intake", str(tmp_path / "intake")])
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.run()
+    at.button(key="demo-sign-in").click().run()
+    at.button(key="case-hughes").click().run()
+    assert not at.exception
+    # seeded only: for_fiona items exist? none yet -> no decisions section
+    assert all(h.value != "Decisions for today" for h in at.header)
+
+    intake = tmp_path / "intake"
+    worker.import_upload(conn, PACK, intake, TRANSCRIPT.name,
+                         TRANSCRIPT.read_bytes())
+    worker.import_upload(conn, PACK, intake, THAMESIDE_CSV.name,
+                         THAMESIDE_CSV.read_bytes())
+    at.run()
+    assert not at.exception
+    assert any(h.value == "Decisions for today" for h in at.header)
+    assert any("£578.00" in m.value and "too much" in m.value
+               for m in at.markdown)
+    assert any(b.label == "Send to Brixmoor" for b in at.button)
+    assert any("hypothesis" in i.value.lower() for i in at.info)
