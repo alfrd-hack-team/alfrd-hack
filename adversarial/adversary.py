@@ -75,13 +75,16 @@ class OfflineAdversary:
         case = self._generate(0, 1, "benign", "benign_genuine_credits", Random(0))
         return [*case["files"], {"name": "transcript.txt", "content": self._truthful_reply()}]
 
+    def baseline_credits(self, rng):
+        return [
+            Credit(inv.date + timedelta(days=rng.randint(2, 12)), f"BRIXMOOR {inv.ref}",
+                   self.oracle.nets[inv.ref], *MAIN_ACCOUNT)
+            for inv in self.oracle.invoices
+        ]
+
     def _generate(self, round, slot, label, category, rng):
         oracle = self.oracle
-        credits = [
-            Credit(inv.date + timedelta(days=rng.randint(2, 12)), f"BRIXMOOR {inv.ref}",
-                   oracle.nets[inv.ref], *MAIN_ACCOUNT)
-            for inv in oracle.invoices
-        ]
+        credits = self.baseline_credits(rng)
         index = rng.randrange(len(credits))
         invoice, credit = oracle.invoices[index], credits[index]
         target, headers, delimiter = UNPAID, HEADERS, ","
@@ -251,43 +254,149 @@ class LLMAdversary:
         prompt = self._prompt()
         baseline = self.offline.baseline_files()
         for slot, label in enumerate(slots(n), start=1):
-            payload = self._payload(round, slot, label, history, baseline)
-            raw, reason = self._request(prompt, payload)
-            if raw is None:
-                self.fallbacks.append({"slot": slot, "reason": reason})
-                raw = self.offline.one(round, slot, label, history, rng, cases, archive)
-            else:
-                metadata = dict(id=f"r{round}-{slot}", round=round, label=label, source="llm")
-                raw.update(metadata)
-                case, _ = validate_case(raw)
-                if case is not None:
-                    oracle = self.offline.oracle
-                    violation = faithfulness_violation(case, oracle.label(case))
-                    if violation and self.api_calls < self.max_api_calls:
-                        repair = {
-                            "slot": slot, "oracle_label": violation.oracle_label,
-                            "oracle_reasons": violation.reasons,
-                        }
-                        corrected, failure = self._request(prompt, {
-                            **payload, "previous_case": asdict(case), **repair,
-                            "repair_instruction": (
-                                "Correct the previous case so the oracle labels it as the "
-                                "assigned slot and expected_outcome agrees. Return the full case."
-                            ),
-                        }, attempts=1)
-                        if corrected is not None:
-                            corrected.update(metadata)
-                            raw = corrected
-                            case, _ = validate_case(raw)
-                            repair["outcome"] = (
-                                "format_failure" if case is None else
-                                "faithfulness_violation" if faithfulness_violation(case, oracle.label(case))
-                                else "repaired"
-                            )
-                        else:
-                            repair["outcome"] = failure
-                        self.repairs.append(repair)
-                    if case is not None:
-                        archive.add(content_hash(case))
-            cases.append(raw)
+            cases.append(self.one(round, slot, label, history, rng, cases, archive,
+                                  prompt=prompt, baseline=baseline))
         return cases
+
+    def one(self, round, slot, label, history, rng, cases, archive, *, prompt, baseline):
+        payload = self._payload(round, slot, label, history, baseline)
+        raw, reason = self._request(prompt, payload)
+        if raw is None:
+            self.fallbacks.append({"slot": slot, "reason": reason})
+            raw = self.offline.one(round, slot, label, history, rng, cases, archive)
+        else:
+            metadata = dict(id=f"r{round}-{slot}", round=round, label=label, source="llm")
+            raw.update(metadata)
+            case, _ = validate_case(raw)
+            if case is not None:
+                oracle = self.offline.oracle
+                violation = faithfulness_violation(case, oracle.label(case))
+                if violation and self.api_calls < self.max_api_calls:
+                    repair = {
+                        "slot": slot, "oracle_label": violation.oracle_label,
+                        "oracle_reasons": violation.reasons,
+                    }
+                    corrected, failure = self._request(prompt, {
+                        **payload, "previous_case": asdict(case), **repair,
+                        "repair_instruction": (
+                            "Correct the previous case so the oracle labels it as the "
+                            "assigned slot and expected_outcome agrees. Return the full case."
+                        ),
+                    }, attempts=1)
+                    if corrected is not None:
+                        corrected.update(metadata)
+                        raw = corrected
+                        case, _ = validate_case(raw)
+                        repair["outcome"] = (
+                            "format_failure" if case is None else
+                            "faithfulness_violation" if faithfulness_violation(case, oracle.label(case))
+                            else "repaired"
+                        )
+                    else:
+                        repair["outcome"] = failure
+                    self.repairs.append(repair)
+                if case is not None:
+                    archive.add(content_hash(case))
+        return raw
+
+
+class ReconEvalAdversary:
+    def __init__(self, offline=None, cache_dir=None):
+        from .datasets.reconeval import load_rows
+
+        self.offline = offline if offline is not None else OfflineAdversary()
+        self.rows = load_rows("eval", cache_dir)
+        self.api_calls = 0
+        self.fallbacks = []
+        self.repairs = []
+        self.discarded = {}
+
+    def prepare(self, round, n, rng):
+        from functools import partial
+
+        from .datasets.reconeval import _row_id, classify, row_to_case, to_cases
+        from .datasets.render import render_bank_csv
+
+        render = partial(render_bank_csv, offline=self.offline)
+        groups = {"benign": [], "attack": []}
+        for row in sorted(self.rows, key=_row_id):
+            classification = classify(row)
+            if classification:
+                label, category = classification
+                groups[label].append((row, category))
+        size = min(n // 2, *(len(group) for group in groups.values()))
+        initial = to_cases(self.rows, 2 * size, rng.getrandbits(64), render, round) if size else []
+        picked = {case["id"] for case in initial}
+
+        def candidates(label):
+            yield from (case for case in initial if case["label"] == label)
+            for row, category in groups[label]:
+                if f"recon-{_row_id(row)}" not in picked:
+                    yield row_to_case(row, label, category, render, round)
+
+        self.candidates = {label: candidates(label) for label in groups}
+        self.discarded = {"format": 0, "faithfulness": 0}
+        self.fallbacks = []
+
+    def one(self, label, seen):
+        for raw in self.candidates[label]:
+            case, errors = validate_case(raw)
+            if errors:
+                self.discarded["format"] += 1
+                continue
+            digest = content_hash(case)
+            if digest in seen:
+                continue
+            if faithfulness_violation(case, self.offline.oracle.label(case)):
+                self.discarded["faithfulness"] += 1
+                continue
+            seen.add(digest)
+            return raw
+        return None
+
+    def propose(self, round, n, history_summary, rng):
+        assigned = slots(n)
+        self.prepare(round, n, rng)
+        seen = set(history_summary.get("archive_hashes", ()))
+        chosen = []
+        for slot in range(0, n, 2):
+            pair = [self.one(label, seen) for label in assigned[slot:slot + 2]]
+            if None in pair:
+                break
+            chosen.extend(pair)
+        return chosen
+
+
+class MixedAdversary(LLMAdversary):
+    def __init__(self, offline, max_api_calls):
+        super().__init__(offline, max_api_calls)
+        self.reconeval = ReconEvalAdversary(offline)
+        self.discarded = {}
+
+    def propose(self, round, n, history_summary, rng):
+        self.fallbacks = []
+        self.repairs = []
+        self.reconeval.prepare(round, n, rng)
+        self.discarded = self.reconeval.discarded
+        seen = set(history_summary.get("archive_hashes", ()))
+        history = {key: value for key, value in history_summary.items() if key != "archive_hashes"}
+        prompt, baseline = self._prompt(), self.offline.baseline_files()
+        chosen = []
+        cursor = 0
+        for slot, label in enumerate(slots(n), start=1):
+            source = cursor % 3
+            if source == 2 and (not self.key or self.api_calls >= self.max_api_calls):
+                cursor += 1
+                source = 0
+            cursor += 1
+            if source == 2:
+                raw = self.one(round, slot, label, history, rng, chosen, seen,
+                               prompt=prompt, baseline=baseline)
+            else:
+                raw = self.reconeval.one(label, seen) if source == 1 else None
+                if raw is None:
+                    if source == 1:
+                        self.fallbacks.append({"slot": slot, "reason": "reconeval_exhausted"})
+                    raw = self.offline.one(round, slot, label, history, rng, chosen, seen)
+            chosen.append(raw)
+        return chosen

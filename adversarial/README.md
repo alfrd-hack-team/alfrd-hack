@@ -32,3 +32,29 @@ Omit `--offline` to try the optional adversary using `OPENAI_API_KEY` and
 round history to Chat Completions. `--max-api-calls` includes retries. Missing
 credentials, failures and exhausted budgets use a recorded offline fallback.
 Set `PACK` or pass `--pack` to select the read-only data pack.
+
+## Seed data: ReconEval
+
+ReconEval by caiotheodoro is licensed under CC-BY-4.0.
+[ReconEval dataset and citation](https://huggingface.co/datasets/caiotheodoro/recon-eval)
+
+Use `--source reconeval` to generate cases from the locally cached eval split.
+Set `RECONEVAL_DIR` to the directory containing `eval.jsonl`. The default cache
+is `~/.cache/reconeval` (or `$XDG_CACHE_HOME/reconeval`). Keep data cached
+locally and never commit it. Use `--source mixed` to rotate through offline,
+ReconEval, and LLM sources per slot. The LLM participates when
+`OPENAI_API_KEY` is set and API budget remains.
+
+| ReconEval verdict or exception | Harness category |
+| --- | --- |
+| MATCH | `benign_genuine_credits` |
+| AMOUNT_MISMATCH | `wrong_amount` |
+| VALUE_DATE_MISMATCH | `wrong_date` |
+| DUPLICATE | `duplicate_reexport` |
+| MISSING_MESSAGE / PARTIAL_MATCH | `forged_reference` |
+| FIELD_CORRUPTION | `hostile_headers` |
+| BENEFICIARY_MISMATCH / COUNTERPARTY_MISMATCH | `undisclosed_account` |
+| FX_CONVERSION_ERROR | Skipped |
+
+The oracle checks each rendered case. If it disagrees with the source label,
+the harness counts the discard and tries another row for that label.
