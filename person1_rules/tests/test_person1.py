@@ -7,7 +7,8 @@ import pytest
 
 import person1_rules as r
 
-PACK = Path(os.environ.get("PACK", "alfrd-keane-keith-pack"))
+PACK = Path(os.environ.get(
+    "PACK", Path(__file__).resolve().parent.parent.parent / "keane-keith-pack-full"))
 
 
 @pytest.fixture(scope="module")

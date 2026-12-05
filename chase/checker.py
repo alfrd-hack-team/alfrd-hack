@@ -169,6 +169,8 @@ def check(conn, pack: Path) -> None:
     known = readers.known_accounts(Path(pack), CLIENT)
     for e in db.evidence_where(conn, kind="bank_csv_meta", client=CLIENT):
         meta = json.loads(e["data_json"])
+        if not meta.get("account"):
+            continue
         acc_id = readers.account_id(meta["sort_code"], meta["account"])
         item_id = f"{CLIENT}:account:{meta['sort_code']}-{meta['account']}"
         if acc_id not in known:
