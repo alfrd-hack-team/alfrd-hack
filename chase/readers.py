@@ -14,6 +14,8 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from .claims import injection_markers
+
 # Header aliases -> canonical field. First alias present in the file wins.
 FORMAT_A_COLUMNS = {
     "date": ["transaction date", "date"],
@@ -70,7 +72,10 @@ def read_format_a_csv(path: str | Path) -> tuple[dict, list[CsvLine]]:
 
     def num(v: str) -> Decimal | None:
         v = v.strip().replace(",", "").replace("£", "")
-        return Decimal(v) if v else None
+        amount = Decimal(v) if v else None
+        if amount is not None and not amount.is_finite():
+            raise ValueError(f"{path}: non-finite bank amount")
+        return amount
 
     lines: list[CsvLine] = []
     for n, row in enumerate(reader, start=1):
@@ -109,8 +114,34 @@ def read_transcript(path: str | Path) -> str:
     return Path(path).read_text(encoding="utf-8", errors="replace").strip()
 
 
+DATE_TOKEN = r"\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})\b"
+TAX_MONTH = re.compile(rf"\b(?:tax\s+)?month\s+end(?:ed|ing)?\s*:?\s*({DATE_TOKEN})", re.I)
+RECEIPT_AMOUNT = re.compile(r"(?<![\w.,+−-])(?:£\s*)?(\d+(?:,\d{3})*\.\d{2})(?!\w|[.,]\d)")
+
+
+def _single_date(tokens: list[str]) -> date | None:
+    dates = set()
+    for token in tokens:
+        try:
+            dates.add(datetime.strptime(token, "%d/%m/%Y").date()
+                      if "/" in token else date.fromisoformat(token))
+        except ValueError:
+            return None
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+def cis_month_end(text: str) -> date | None:
+    day = _single_date(TAX_MONTH.findall(text))
+    return day if day and day.day == 5 else None
+
+
+def receipt_fields(text: str) -> tuple[set[Decimal], date | None]:
+    amounts = {Decimal(value.replace(",", "")) for value in RECEIPT_AMOUNT.findall(text)}
+    return amounts, _single_date(re.findall(DATE_TOKEN, text))
+
+
 def classify(path: Path) -> str:
-    """Detect a dropped file's kind: bank_csv, transcript, document, other."""
+    """Detect a dropped file's evidence kind."""
     name = path.name.lower()
     if path.suffix.lower() == ".csv":
         try:
@@ -120,9 +151,18 @@ def classify(path: Path) -> str:
         return "bank_csv" if looks_like_format_a(next(csv.reader([first]))) else "other"
     if path.suffix.lower() == ".txt":
         if "audio" in name or "transcript" in name or "conversation" in name \
-                or "transcripts" in str(path.parent).lower():
+                or "whatsapp" in name or path.parent.name.lower() == "transcripts":
             return "transcript"
-        return "transcript"  # intake .txt files are treated as message text
+        text = read_transcript(path)
+        if injection_markers(text):
+            return "transcript"
+        if re.search(r"\btrademill\b", text, re.I) and re.search(
+                r"\breceipt\b", f"{name} {text}", re.I):
+            return "receipt"
+        if (re.search(r"\bCIS\b", text, re.I) and TAX_MONTH.search(text)
+                or re.search(r"\bpayment\s+and\s+deduction\s+statement\b", text, re.I)):
+            return "cis_statement"
+        return "transcript"
     if path.suffix.lower() == ".pdf":
         return "document"
     return "other"

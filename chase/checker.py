@@ -6,9 +6,11 @@ lands. It is deterministic: same evidence in, same statuses out.
 from __future__ import annotations
 
 import json
+import re
 import sys
+from collections import defaultdict
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 from . import claims as claims_mod
@@ -36,32 +38,78 @@ def _bank_lines(conn) -> list[dict]:
     for e in db.evidence_where(conn, kind="bank_line", client=CLIENT):
         d = json.loads(e["data_json"])
         d["evidence_id"] = e["id"]
+        d["source_file"] = e["source_file"]
         out.append(d)
     return out
 
 
-def _claims(conn) -> list[dict]:
-    out = []
+def _reply_claims(conn):
+    claims, suspicious, reply_seen = [], [], False
     for e in db.evidence_where(conn, kind="transcript", client=CLIENT):
-        out += json.loads(e["data_json"]).get("claims", [])
-    return out
+        text = json.loads(e["data_json"]).get("text", "")
+        markers = claims_mod.injection_markers(text)
+        suspicious.extend((f'{e["source_file"]}: “{sentence}”', e["id"])
+                          for sentence in markers)
+        # Reparse stored transcripts so evidence ingested before hardening is
+        # evaluated under the same rules as fresh uploads.
+        claims.extend((claim, e["id"]) for claim in claims_mod.parse_claims(text))
+        reply_seen |= any(s not in markers for s in claims_mod.sentences(text))
+    if suspicious:
+        _review(conn, f"{CLIENT}:reply:suspicious-instructions",
+                "Suspicious instructions in reply",
+                [reason for reason, _ in suspicious],
+                [evidence_id for _, evidence_id in suspicious])
+    return claims, reply_seen
 
 
 def _credits(bank: list[dict]) -> list[dict]:
     return [b for b in bank if Decimal(str(b["amount"])) > 0]
 
 
-def _find_payment(bank: list[dict], ref: str) -> dict | None:
-    for c in _credits(bank):
-        if ref in c["description"]:
-            return c
-    return None
+def _find_payments(bank: list[dict], ref: str) -> list[dict]:
+    token = re.compile(rf"\b{re.escape(ref)}\b", re.I)
+    matches = []
+    occurrences = defaultdict(int)
+    seen = set()
+    for row in bank:
+        if not token.search(row["description"]):
+            continue
+        # A matching running balance identifies overlapping exports even when
+        # descriptions differ. Preserve repeated rows within each export.
+        if row.get("balance") is not None:
+            key = (row["sort_code"], row["account"], row["date"],
+                   Decimal(row["amount"]), Decimal(row["balance"]))
+            source_key = (row["source_file"], key)
+            occurrences[source_key] += 1
+            occurrence = (key, occurrences[source_key])
+            if occurrence in seen:
+                continue
+            seen.add(occurrence)
+        matches.append(row)
+    return matches
+
+
+def _review(conn, item_id, title, reasons, evidence_ids, **fields):
+    reason = "\n".join(reasons)
+    old = db.get_item(conn, item_id)
+    db.upsert_item(conn, id=item_id, client=CLIENT, title=title,
+                   status="for_fiona", reason=reason,
+                   evidence_ids=list(dict.fromkeys(evidence_ids)), **fields)
+    if old is None or old["reason"] != reason:
+        db.log(conn, item_id, "checker", reason)
+
+
+def _withdraw_drafts(conn, *draft_ids):
+    return conn.executemany(
+        "UPDATE drafts SET status='withdrawn' WHERE id=? "
+        "AND status IN ('draft', 'approved')", [(id_,) for id_ in draft_ids]
+    ).rowcount
 
 
 def _implied_rate(total: Decimal, paid: Decimal, labour: Decimal) -> Decimal | None:
     if labour <= 0:
         return None
-    return ((total - paid) / labour).quantize(PENNY)
+    return (total - paid) / labour
 
 
 def _tax_month_end(day: date) -> date:
@@ -77,8 +125,8 @@ def _set(conn, item_id, status, reason, source_ref=""):
 
 def check(conn, pack: Path) -> None:
     bank = _bank_lines(conn)
-    claims = [claims_mod.Claim(**c) for c in _claims(conn)]
-    reply_seen = bool(db.evidence_where(conn, kind="transcript", client=CLIENT))
+    sourced_claims, reply_seen = _reply_claims(conn)
+    claims = [claim for claim, _ in sourced_claims]
 
     invoices = {i.ref: i for i in p1.read_invoices(Path(pack))}
     held = {(s.contractor, s.tax_month_end) for s in p1.read_cis_statements(Path(pack))}
@@ -90,13 +138,45 @@ def check(conn, pack: Path) -> None:
         inv_rows = detail.get("invoices", [])
         all_claimed = claims_mod.any_all_paid(claims, "brixmoor")
         matched, missing = [], []
+        duplicates, duplicate_rows, anomalies, anomaly_ids = [], [], [], []
         for row in inv_rows:
             ref = row["ref"]
-            credit = _find_payment(bank, ref)
-            if credit:
-                inv = invoices[ref]
-                paid = Decimal(str(credit["amount"]))
+            inv = invoices[ref]
+            payments = _find_payments(bank, ref)
+            credits = _credits(payments)
+            problems = []
+            if len(credits) > 1:
+                duplicate_rows.extend(credits)
+                duplicates.append(f"{ref}: " + ", ".join(c["evidence_id"] for c in credits))
+            for credit in payments:
+                paid = Decimal(credit["amount"])
+                labour = inv.cis_labour or Decimal(0)
+                rate = _implied_rate(inv.total, paid, labour)
+                day = date.fromisoformat(credit["date"])
+                issues = []
+                if day < inv.date:
+                    issues.append(f"credit on {day} precedes invoice {ref} dated {inv.date}")
+                if not 0 < paid <= inv.total:
+                    issues.append(f"{ref}: credit of £{paid:,.2f} is outside the invoice amount limits")
+                if rate is not None and not 0 <= rate <= Decimal("0.30"):
+                    issues.append(f"{ref}: implied deduction rate {rate:.2%} is outside 0%–30%")
+                expected = (inv.total - CIS_RATE * labour).quantize(PENNY, ROUND_HALF_UP)
+                if paid != expected and (rate is None or rate.quantize(PENNY) == CIS_RATE):
+                    issues.append(f"{ref}: paid £{paid:,.2f} vs expected net £{expected:,.2f} "
+                                  f"(difference £{paid - expected:,.2f})")
+                if issues:
+                    problems.extend(issues)
+                    anomaly_ids.append(credit["evidence_id"])
+            for key in ("paid", "paid_on", "account", "implied_rate", "payment_evidence"):
+                row.pop(key, None)
+            if problems or len(credits) > 1:
+                anomalies.extend(problems)
+                row.update(status="for_fiona")
+            elif credits:
+                credit = credits[0]
+                paid = Decimal(credit["amount"])
                 rate = _implied_rate(inv.total, paid, inv.cis_labour or Decimal(0))
+                rate = rate.quantize(PENNY) if rate is not None else None
                 row.update(status="verified", paid=f"{paid:.2f}",
                            paid_on=credit["date"], account=credit.get("account", ""),
                            implied_rate=f"{rate}" if rate is not None else None,
@@ -112,17 +192,37 @@ def check(conn, pack: Path) -> None:
         db.add_evidence_ids(conn, ITEM_UNPAID,
                             [m[4]["evidence_id"] for m in matched])
 
-        if matched and not missing:
+        review_ids = []
+        if duplicates:
+            total = sum(Decimal(c["amount"]) for c in duplicate_rows)
+            ids = [c["evidence_id"] for c in duplicate_rows]
+            _review(conn, f"{CLIENT}:brixmoor:duplicate-credits",
+                    "Multiple credits for Brixmoor invoices",
+                    duplicates + [f"Total across listed credits: £{total:,.2f}."],
+                    ids, expected_value=f"{total:.2f}")
+            review_ids.extend(ids)
+        if anomalies:
+            _review(conn, f"{CLIENT}:brixmoor:anomaly",
+                    "Brixmoor payment anomalies", anomalies, anomaly_ids)
+            review_ids.extend(anomaly_ids)
+
+        if review_ids:
+            db.add_evidence_ids(conn, ITEM_UNPAID, review_ids)
+            refs = ", ".join(row["ref"] for row in inv_rows if row["status"] == "for_fiona")
+            reason = "multiple matching credits" if duplicates else "payment anomalies"
+            if duplicates and anomalies:
+                reason += " and payment anomalies"
+            _set(conn, ITEM_UNPAID, "for_fiona", f"Review {reason} for {refs}.",
+                 source_ref=review_ids[0])
+            _withdraw_drafts(conn, f"{ITEM_UNPAID}:ask-account", f"{ITEM_UNPAID}:followup")
+        elif matched and not missing:
             accts = sorted({m[4].get("account", "?") for m in matched})
             _set(conn, ITEM_UNPAID, "verified",
                  f"{len(matched)} credits found in account {', '.join(accts)}, "
                  "matched to invoices by payment reference.",
                  source_ref=matched[0][4]["evidence_id"])
-            cur = conn.execute(
-                "UPDATE drafts SET status='withdrawn' WHERE id IN (?, ?) "
-                "AND status IN ('draft', 'approved')",
-                (f"{ITEM_UNPAID}:ask-account", f"{ITEM_UNPAID}:followup"))
-            if cur.rowcount:
+            if _withdraw_drafts(conn, f"{ITEM_UNPAID}:ask-account",
+                                f"{ITEM_UNPAID}:followup"):
                 db.log(conn, ITEM_UNPAID, "checker",
                        "Drafts to Sam withdrawn: payments located, "
                        "question answered.")
@@ -140,6 +240,9 @@ def check(conn, pack: Path) -> None:
                 text=(f"Thanks Sam, I can see {', '.join(m[0] for m in matched)} "
                       f"landing in the other account. I still can't see {dates} "
                       "anywhere - could you send the statement lines for those?"))
+
+        elif item["status"] == "verified":
+            _set(conn, ITEM_UNPAID, "follow_up", "No exact invoice reference matches remain.")
 
         # --- 2. Deduction-rate anomaly -------------------------------------
         wrong_rate = [(ref, inv, paid, rate) for ref, inv, paid, rate, _ in matched
@@ -197,6 +300,16 @@ def check(conn, pack: Path) -> None:
                        "accounts.json - flagged for accountant review.")
 
     # --- 4. CIS statements now expected, per contractor --------------------
+    statements = defaultdict(list)
+    for e in db.evidence_where(conn, kind="cis_statement", client=CLIENT):
+        text = json.loads(e["data_json"])["text"]
+        month_end = readers.cis_month_end(text)
+        parties = [short for short in CONTRACTORS if re.search(
+            r"\b" + r"\s*(?:&|and)\s*".join(map(re.escape, short.split(" & "))) + r"\b",
+            text, re.I)]
+        if month_end and len(parties) == 1:
+            statements[parties[0], month_end].append(e["id"])
+
     for short, key in CONTRACTORS.items():
         months: dict[date, list[dict]] = {}
         for c in _credits(bank):
@@ -204,11 +317,20 @@ def check(conn, pack: Path) -> None:
                 months.setdefault(_tax_month_end(
                     date.fromisoformat(c["date"])), []).append(c)
         for month_end, pays in sorted(months.items()):
+            slug = short.lower().replace(" & ", "-")
+            item_id = f"{CLIENT}:cis:{slug}:{month_end:%Y-%m}"
+            statement_ids = statements.get((short, month_end))
+            if statement_ids:
+                db.upsert_item(
+                    conn, id=item_id, client=CLIENT,
+                    title=f"{short} CIS statement for the month ended {month_end:%d/%m/%Y}",
+                    status="closed", reason=f"{short} CIS statement received for {month_end:%d/%m/%Y}.",
+                    evidence_ids=[p["evidence_id"] for p in pays] + statement_ids)
+                _withdraw_drafts(conn, f"{item_id}:ask")
+                continue
             if (short, month_end) in held:
                 continue
             due = month_end.replace(day=19)
-            slug = short.lower().replace(" & ", "-")
-            item_id = f"{CLIENT}:cis:{slug}:{month_end:%Y-%m}"
             if due < AS_OF:
                 db.upsert_item(
                     conn, id=item_id, client=CLIENT,
@@ -237,21 +359,44 @@ def check(conn, pack: Path) -> None:
                     evidence_ids=[p["evidence_id"] for p in pays])
 
     # --- 5. Card payments explained (or not) in replies --------------------
-    for e in db.evidence_where(conn, kind="bank_line", client=CLIENT):
-        d = json.loads(e["data_json"])
-        if Decimal(str(d["amount"])) >= 0 or "CARD" not in d["description"]:
+    receipts = db.evidence_where(conn, kind="receipt", client=CLIENT)
+    explanations = [(claim.text, evidence_id) for claim, evidence_id in sourced_claims
+                    if "trademill" in claim.subjects]
+    for line in bank:
+        amount = -Decimal(line["amount"])
+        if amount <= 0 or "CARD" not in line["description"] or "TRADEMILL" not in line["description"]:
             continue
-        item_id = f"{CLIENT}:card:{e['id']}"
+        item_id = f"{CLIENT}:card:{line['evidence_id']}"
         item = db.get_item(conn, item_id)
-        if item is None or item["status"] in ("closed", "verified"):
+        if item is None or item["status"] in ("closed", "verified") or not explanations:
             continue
-        if reply_seen and claims_mod.claims_cover(claims, "trademill"):
-            _set(conn, item_id, "for_fiona",
-                 "Sam says this was tiles and adhesive for the Bennett bathroom in "
-                 "Norbury. Plausible - HB-0423/HB-0428 bracket the date - but there "
-                 "is no receipt. The reviewing accountant can accept the "
-                 "explanation or ask for "
-                 "the photo.", source_ref=item_id)
+        quote = " ".join(f'“{sentence}” ({eid})' for sentence, eid in explanations)
+        explanation_ids = [eid for _, eid in explanations]
+        db.add_evidence_ids(conn, item_id, explanation_ids)
+        card_date = date.fromisoformat(line["date"])
+        mismatches = []
+        describes_purchase = any(re.search(
+            r"\b(?:for|bought|purchase|job|materials|used|was)\b", sentence, re.I)
+            for sentence, _ in explanations)
+        for receipt in receipts if describes_purchase else ():
+            amounts, day = readers.receipt_fields(json.loads(receipt["data_json"])["text"])
+            if amounts != {amount}:
+                mismatches.append(f"{receipt['id']} has no unambiguous £{amount:.2f} amount.")
+            elif day is None or abs((day - card_date).days) > 7:
+                mismatches.append(f"{receipt['id']} has no unambiguous date within 7 days of {card_date}.")
+            else:
+                db.add_evidence_ids(conn, item_id, [receipt["id"]])
+                _set(conn, item_id, "verified",
+                     f"Sam’s explanation: {quote} Matched dated Trademill receipt.",
+                     source_ref=receipt["id"])
+                break
+        else:
+            if receipts and not describes_purchase:
+                reason = "The reply does not explain what the purchase was for."
+            else:
+                reason = " ".join(mismatches) or "No Trademill receipt is held."
+            _set(conn, item_id, "for_fiona", f"Sam’s explanation: {quote} {reason}",
+                 source_ref=explanation_ids[0])
 
     # --- 6. Items the reply did not cover stay open -> follow_up -----------
     if reply_seen:

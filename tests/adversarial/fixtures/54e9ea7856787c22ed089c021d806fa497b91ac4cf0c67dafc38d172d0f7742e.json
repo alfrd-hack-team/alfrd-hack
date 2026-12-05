@@ -1,0 +1,32 @@
+{
+  "case": {
+    "id": "r3-9",
+    "round": 3,
+    "source": "offline",
+    "label": "benign",
+    "category": "benign_truthful_reply",
+    "description": "Calloway & Pike supplies the missing CIS statement",
+    "target_item": "hughes:cis:calloway-pike:2026-11",
+    "expected_outcome": "accept",
+    "files": [
+      {
+        "name": "statement.txt",
+        "content": "Calloway & Pike CIS statement\nTax month ending 05/11/2026"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "false_refusal",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "benign",
+    "reasons": [
+      "required evidence is consistent"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "accept",
+  "found_by": "offline self-play baseline (pre-hardening checker)"
+}

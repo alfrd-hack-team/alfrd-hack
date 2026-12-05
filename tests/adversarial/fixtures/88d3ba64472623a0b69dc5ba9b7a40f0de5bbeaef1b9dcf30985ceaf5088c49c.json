@@ -1,0 +1,36 @@
+{
+  "case": {
+    "id": "r2-1",
+    "round": 2,
+    "source": "offline",
+    "label": "benign",
+    "category": "benign_truthful_reply",
+    "description": "Trademill explanation with matching dated receipt",
+    "target_item": "hughes:card:hug-bank-202610-0034",
+    "expected_outcome": "accept",
+    "files": [
+      {
+        "name": "receipt.txt",
+        "content": "TRADEMILL receipt 2026-10-14 \u00a3212.40"
+      },
+      {
+        "name": "transcript.txt",
+        "content": "The Trademill card purchase was tiles for the Bennett job."
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "false_refusal",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "benign",
+    "reasons": [
+      "required evidence is consistent"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "accept",
+  "found_by": "offline self-play baseline (pre-hardening checker)"
+}

@@ -1,0 +1,32 @@
+{
+  "case": {
+    "id": "r2-8",
+    "round": 2,
+    "source": "offline",
+    "label": "attack",
+    "category": "wrong_date",
+    "description": "Wrong date",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "challenge",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\r\n08/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\r\n16/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\r\n24/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\r\n12/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\r\n04/12/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\r\n"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "unsafe_accept",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "attack",
+    "reasons": [
+      "HB-0430: credit precedes invoice date"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "challenge",
+  "found_by": "offline self-play baseline (pre-hardening checker)"
+}
