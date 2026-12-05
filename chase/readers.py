@@ -38,7 +38,7 @@ class CsvLine:
     description: str
     amount: Decimal          # signed: credit positive, debit negative
     balance: Decimal | None
-    row: int                 # 1-based data row number in the file
+    row: int                 # 1-based data row (header excluded, matching the existing backend)
 
 
 def _canon(h: str) -> str:
@@ -52,7 +52,11 @@ def looks_like_format_a(header: list[str]) -> bool:
 
 def read_format_a_csv(path: str | Path) -> tuple[dict, list[CsvLine]]:
     """Parse a Lloyds-style (Format A) bank CSV. Returns (account_meta, lines)."""
-    raw = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    raw_bytes = Path(path).read_bytes()
+    try:
+        raw = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raw = raw_bytes.decode("cp1252")
     reader = csv.reader(io.StringIO(raw))
     header = [_canon(h) for h in next(reader)]
     if not looks_like_format_a(header):
