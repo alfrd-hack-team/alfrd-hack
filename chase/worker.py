@@ -12,7 +12,9 @@ import argparse
 import json
 import sys
 import time
+from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from . import checker, claims as claims_mod, db, readers
 
@@ -126,6 +128,48 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
         db.log(conn, "", "worker", f"Skipped {path.name}: unsupported type.")
         return "skipped"
     return kind
+
+
+def import_upload(conn, pack: Path, intake: Path, filename: str,
+                  content: bytes) -> str:
+    """Stage a UI upload into intake/ and ingest it in one transaction.
+
+    The file is written to a temp name and published via an atomic
+    no-overwrite link, so the polling watcher never sees a partial file.
+    Returns the detected kind; raises ValueError on unusable input.
+    """
+    if (not filename or filename.startswith(".") or "/" in filename
+            or "\\" in filename
+            or Path(filename).suffix.lower() not in {".txt", ".csv"}
+            or len(filename.encode("utf-8")) > 180 or "\x00" in filename):
+        raise ValueError(
+            "Choose a visible .txt or .csv file with a valid filename.")
+    if not content or len(content) > 10 * 1024 * 1024:
+        raise ValueError("Choose a non-empty file no larger than 10 MB.")
+    intake.mkdir(exist_ok=True, parents=True)
+    path = intake / filename
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if db.seen_sha(conn, sha256(content).hexdigest()):
+            return "duplicate"
+        if path.exists() and path.read_bytes() != content:
+            raise ValueError("A different file already uses this name. "
+                             "Rename the upload and try again.")
+        if not path.exists():
+            staged = None
+            try:
+                with NamedTemporaryFile(dir=intake, prefix=".upload-",
+                                        delete=False) as tmp:
+                    staged = Path(tmp.name)
+                    tmp.write(content)
+                path.hardlink_to(staged)
+            finally:
+                if staged is not None:
+                    staged.unlink(missing_ok=True)
+        kind = ingest_file(conn, pack, path)
+        if kind in {"bank_csv", "transcript"}:
+            checker.check(conn, pack)
+        return kind
 
 
 def _scan_intake(conn, pack: Path, intake: Path) -> list[str]:
