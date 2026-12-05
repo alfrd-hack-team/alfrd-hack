@@ -181,24 +181,26 @@ def show_rate_decision_card(conn, item) -> None:
 
     with st.expander("Show evidence"):
         if timeline:
-            dates, amounts, refs = [], [], []
+            dates, amounts, kept, refs = [], [], [], []
             for t in timeline:
                 day = date.fromisoformat(t["date"]).strftime("%d %b")
                 if t.get("kind") == "email":
                     dates.append(f"**✉️ {day}**")
-                    amounts.append("New accounts<br>system")
+                    amounts.append("New accounts system")
+                    kept.append("—")
                     refs.append("—")
                 else:
                     mark = "✅" if t.get("rate") == "0.20" else "❌"
                     paid, short = Decimal(t["paid"]), Decimal(t["short"])
                     dates.append(f"{mark} **{day}**")
-                    amounts.append(f"£{paid:,.0f}"
-                                   + (f" (-£{short:,.0f})" if short > 0 else ""))
+                    amounts.append(f"£{paid:,.0f}")
+                    kept.append(f"-£{short:,.0f}" if short > 0 else "—")
                     refs.append(t["ref"])
             st.markdown(
                 "| " + " | ".join(dates) + " |\n"
                 "|" + "---|" * len(dates) + "\n"
                 "| " + " | ".join(amounts) + " |\n"
+                "| " + " | ".join(kept) + " |\n"
                 "| " + " | ".join(refs) + " |")
         running = [r["running_short"] for r in pays
                    if Decimal(r["short"]) > 0]
