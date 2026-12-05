@@ -178,14 +178,17 @@ def _rate_evidence_pack(conn, pack: Path, matched, cis_rate, bank) -> None:
     for ref in invoices:
         if ref in seen_refs or not ref.startswith("HB-"):
             continue
-        credit = _find_payment(bank, ref)
-        if credit:
-            paid = Decimal(str(credit["amount"]))
-            rate = _implied_rate(invoices[ref].total, paid,
-                                 invoices[ref].cis_labour or Decimal(0))
-            if rate == cis_rate and (
-                    baseline is None or credit["date"] > baseline[4]["date"]):
-                baseline = (ref, invoices[ref], paid, rate, credit)
+        credits = _credits(_find_payments(bank, ref))
+        if not credits:
+            continue
+        credit = credits[0]
+        paid = Decimal(str(credit["amount"]))
+        rate = _implied_rate(invoices[ref].total, paid,
+                             invoices[ref].cis_labour or Decimal(0))
+        rate = rate.quantize(PENNY) if rate is not None else None
+        if rate == cis_rate and (
+                baseline is None or credit["date"] > baseline[4]["date"]):
+            baseline = (ref, invoices[ref], paid, rate, credit)
     if baseline:
         payments.append(baseline)
     timeline = []
