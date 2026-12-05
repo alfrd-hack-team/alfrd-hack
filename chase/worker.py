@@ -86,7 +86,17 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
     rel = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
     if kind == "bank_csv":
-        meta, lines = readers.read_format_a_csv(path)
+        try:
+            meta, lines = readers.read_format_a_csv(path)
+        except Exception as e:
+            db.log(conn, "", "worker", f"Could not parse {path.name}: {e}")
+            conn.commit()
+            return "error"
+        if not lines:
+            db.log(conn, "", "worker",
+                   f"{path.name}: no transactions found, nothing ingested.")
+            conn.commit()
+            return "empty"
         db.add_evidence(conn, id=f"{rel}:meta", client=CLIENT, kind="bank_csv_meta",
                         source_file=rel, sha256=sha,
                         data={"sort_code": meta["sort_code"],
