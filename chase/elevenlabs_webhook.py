@@ -28,7 +28,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import checker, db, worker
+from . import checker, db, voicecall
 
 BODY_LIMIT = 1024 * 1024
 SIGNATURE_AGE = 1800
@@ -89,13 +89,11 @@ def receive(conn, pack: Path, intake: Path, raw: bytes, signature: str, *,
                 and turn['message'].strip()]
     if not messages:
         return 200, 'no_client_speech'
-    content = ('\n'.join(messages) + '\n').encode('utf-8', errors='replace')
     if db.get_item(conn, checker.ITEM_UNPAID) is None:
         return 503, 'case_not_seeded'
     try:
-        result = worker.import_upload(conn, pack, intake,
-                                      f'elevenlabs-{conversation_id}.txt',
-                                      content)
+        result = voicecall.import_call_transcript(
+            conn, pack, intake, '\n'.join(messages), conversation_id)
     except ValueError:
         return 409, 'intake_conflict'
     except (OSError, sqlite3.Error):
