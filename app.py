@@ -37,7 +37,8 @@ st.title("Last Ask — Sam Hughes")
 st.caption("Chase agent · Keane & Keith. Every figure links to the file and row "
            "it came from. Fiona decides anything the agent can't prove.")
 
-items = db.all_items(conn)
+items = sorted(db.all_items(conn),
+               key=lambda i: (i["expected_value"] or 0), reverse=True)
 last = conn.execute("SELECT MAX(at) AS m FROM events").fetchone()["m"]
 st.caption(f"Last activity: {last or '—'} · {len(items)} items")
 
