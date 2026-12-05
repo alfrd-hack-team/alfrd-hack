@@ -19,10 +19,10 @@ The Brixmoor deduction rate: the money was found, but 30% was deducted instead o
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m chase.worker --pack keane-keith-pack-full --db chase.db   # watches intake/
-.venv/bin/streamlit run app.py                                              # Fiona's review page
+.venv/bin/streamlit run app.py -- --pack keane-keith-pack-full --intake intake  # Fiona's review page
 ```
 
-Then drop `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` and `this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` into `intake/` and watch the queue update. Tests: `.venv/bin/python -m pytest -q tests` (7 tests: seed gaps, second-account ingest, implied rates, final state, idempotent re-import, the overclaim fixture, draft withdrawal).
+Then drop `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` and `this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` into `intake/` and watch the queue update. Tests: `.venv/bin/python -m pytest -q tests person1_rules/tests`.
 
 ## What we built today
 
@@ -45,7 +45,7 @@ Then drop `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` 
 ## Access boundaries
 
 - Client files are read-only; new evidence lands only via `intake/`.
-- Outgoing messages are drafts until a person approves, and every draft is re-checked against the evidence before it can be marked sent.
+- Outgoing messages are drafts until a person approves, and every draft is re-checked against the evidence before it can be approved. Approval is local only — no message is ever sent.
 - The voice agent is given only the open questions, never raw bank files.
 - Keys live in `.env` (see `.env.example`), never in the repo or recordings.
 
