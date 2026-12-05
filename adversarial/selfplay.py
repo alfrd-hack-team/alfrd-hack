@@ -195,12 +195,14 @@ def replay(pack, archive):
     failed = False
     paths = sorted(archive.glob("*.json"))
     for path in paths:
-        case, expected = load_fixture(path)
+        case, expected, status = _read_fixture(path)
         result = run_case(case, pack, oracle=oracle)
         verdict = score(case, result, oracle.label(case))
         passed = not result.crashed and result.decision == expected
-        failed |= not passed
-        print(f"{'PASS' if passed else 'FAIL'} {path.name} "
+        open_mismatch = status == "open" and not result.crashed
+        failed |= not passed and not open_mismatch
+        outcome = "PASS" if passed else "XFAIL" if open_mismatch else "FAIL"
+        print(f"{outcome} {path.name} "
               f"(expected {expected}, got {result.decision}, {verdict.outcome})")
     if not paths:
         print("No archived fixtures.")

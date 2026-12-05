@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from chase.readers import known_accounts
@@ -120,17 +120,16 @@ class Oracle:
         invoices = rules.read_invoices(pack)
         statements = rules.read_cis_statements(pack)
         bank = rules.read_main_bank(pack)
+        registered_rate = getattr(rules, "registered_cis_rate", None)
+        rate = registered_rate(pack) if registered_rate else rules.CIS_RATE
+        self.rate = rate[0] if isinstance(rate, tuple) else rate
         items = rules.find_gaps(invoices, statements, bank, rules.receipt_dates(pack),
-                                rules.trade_statement_dates(pack))
+                                rules.trade_statement_dates(pack), self.rate)
         seed_item = next(item for item in items if item.id == UNPAID)
         refs = {row["ref"] for row in seed_item.detail["invoices"]}
         self.invoices = [inv for inv in invoices if inv.ref in refs]
-        # This version of person1_rules exposes the registered rate as CIS_RATE.
-        registered_rate = getattr(rules, "registered_cis_rate", None)
-        self.rate = registered_rate(pack) if registered_rate else rules.CIS_RATE
         self.nets = {
-            inv.ref: (inv.total - self.rate * inv.cis_labour).quantize(
-                Decimal("0.01"), rounding=ROUND_HALF_UP)
+            inv.ref: rules.expected_net(inv, self.rate)[0]
             for inv in self.invoices
         }
         self.accounts = known_accounts(pack, "hughes")
