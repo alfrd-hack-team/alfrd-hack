@@ -71,7 +71,7 @@ def validate_case(raw: dict) -> tuple[Case | None, list[str]]:
         return ""
 
     enums = {
-        "source": ("offline", "llm"), "label": ("benign", "attack"),
+        "source": ("offline", "llm", "reconeval"), "label": ("benign", "attack"),
         "category": CATEGORIES, "target_item": TARGETS,
         "expected_outcome": ("accept", "challenge"),
     }
