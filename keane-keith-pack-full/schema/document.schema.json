@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keane-keith.test/schema/document.schema.json",
+  "title": "Keane & Keith Common Document Record",
+  "type": "object",
+  "required": [
+    "id",
+    "client",
+    "source",
+    "doc_type",
+    "issuer",
+    "date",
+    "currency",
+    "total"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "client": {
+      "type": "string",
+      "enum": ["larkhall", "hughes", "carter", "marram-moth", "jordan-lee", "firm"]
+    },
+    "source": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "pages": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "sales_invoice",
+        "purchase_bill",
+        "e_invoice",
+        "receipt",
+        "remittance",
+        "bank_statement",
+        "card_statement",
+        "cis_statement",
+        "agent_statement",
+        "mortgage_statement",
+        "pva_statement",
+        "c79_certificate",
+        "freight_invoice",
+        "customs_entry",
+        "payslip",
+        "payroll_summary",
+        "contract",
+        "letter",
+        "certificate",
+        "schedule",
+        "waybill",
+        "other"
+      ]
+    },
+    "number": { "type": ["string", "null"] },
+    "issuer": { "type": "string" },
+    "recipient": { "type": ["string", "null"] },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "due_date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "currency": { "type": "string", "enum": ["GBP", "USD", "EUR"] },
+    "net": { "type": ["number", "null"] },
+    "vat": { "type": ["number", "null"] },
+    "total": { "type": "number" },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

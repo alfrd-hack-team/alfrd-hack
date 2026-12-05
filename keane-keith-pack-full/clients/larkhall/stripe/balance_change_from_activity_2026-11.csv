@@ -1,0 +1,209 @@
+available_on,balance_transaction_id,created,currency,description,fee,gross,net,reporting_category
+2026-11-06 00:00:00,txn_3TmLk010799,2026-11-01 00:30:00,gbp,Order #LK-2758 - Winter Star Christmas Blend (1kg),0.92,48.00,47.08,charge
+2026-11-06 00:00:00,txn_3TmLk010815,2026-11-01 10:13:10,gbp,Order #LK-2774 - Winter Star Christmas Blend (1kg),0.92,48.00,47.08,charge
+2026-11-06 00:00:00,txn_3TmLk010829,2026-11-01 13:47:36,gbp,Order #LK-2788 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-06 00:00:00,txn_3TmLk010808,2026-11-01 15:56:57,gbp,Order #LK-2767 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-06 00:00:00,txn_3TmLk010822,2026-11-01 18:30:23,gbp,Order #LK-2781 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-06 00:00:00,txn_3TmLk010801,2026-11-01 20:39:44,gbp,Order #LK-2760 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-06 00:00:00,txn_3TmLk010823,2026-11-02 08:41:42,gbp,Order #LK-2782 - Winter Star Christmas Blend (1kg),0.92,48.00,47.08,charge
+2026-11-06 00:00:00,txn_3TmLk010802,2026-11-02 10:50:03,gbp,Order #LK-2761 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-06 00:00:00,txn_3TmLk010816,2026-11-02 13:24:29,gbp,Order #LK-2775 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-06 00:00:00,txn_3TmLk010830,2026-11-02 16:58:55,gbp,Order #LK-2789 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-06 00:00:00,txn_3TmLk010809,2026-11-02 18:07:16,gbp,Order #LK-2768 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-06 00:00:00,txn_3TmLk010810,2026-11-03 08:18:35,gbp,Order #LK-2769 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-06 00:00:00,txn_3TmLk010824,2026-11-03 11:52:01,gbp,Order #LK-2783 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-06 00:00:00,txn_3TmLk010803,2026-11-03 13:01:22,gbp,Order #LK-2762 - Winter Star Christmas Blend (1kg),1.16,64.00,62.84,charge
+2026-11-06 00:00:00,txn_3TmLk010817,2026-11-03 16:35:48,gbp,Order #LK-2776 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-06 00:00:00,txn_3TmLk010831,2026-11-03 19:09:14,gbp,Order #LK-2790 - Winter Star Christmas Blend (1kg),0.92,48.00,47.08,charge
+2026-11-06 00:00:00,txn_3TmLk010832,2026-11-04 09:20:33,gbp,Order #LK-2791 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-06 00:00:00,txn_3TmLk010811,2026-11-04 11:29:54,gbp,Order #LK-2770 - Winter Star Christmas Blend (1kg),1.16,64.00,62.84,charge
+2026-11-06 00:00:00,txn_3TmLk010825,2026-11-04 14:03:20,gbp,Order #LK-2784 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-06 00:00:00,txn_3TmLk010804,2026-11-04 16:12:41,gbp,Order #LK-2763 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-06 00:00:00,txn_3TmLk010818,2026-11-04 19:46:07,gbp,Order #LK-2777 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-06 00:00:00,txn_3TmLk010819,2026-11-05 09:57:26,gbp,Order #LK-2778 - Winter Star Christmas Blend (1kg),1.16,64.00,62.84,charge
+2026-11-06 00:00:00,txn_3TmLk010833,2026-11-05 12:31:52,gbp,Order #LK-2792 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-06 00:00:00,txn_3TmLk010812,2026-11-05 14:40:13,gbp,Order #LK-2771 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-06 00:00:00,txn_3TmLk010826,2026-11-05 17:14:39,gbp,Order #LK-2785 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-06 00:00:00,txn_3TmLk010805,2026-11-05 19:23:00,gbp,Order #LK-2764 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010836,2026-11-06 08:17:13,gbp,Order #LK-2795 - Winter Star Christmas Blend (1kg),1.10,60.00,58.90,charge
+2026-11-13 00:00:00,txn_3TmLk010871,2026-11-06 09:42:18,gbp,Order #LK-2830 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-13 00:00:00,txn_3TmLk010850,2026-11-06 11:51:39,gbp,Order #LK-2809 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-13 00:00:00,txn_3TmLk010864,2026-11-06 14:25:05,gbp,Order #LK-2823 - Winter Star Christmas Blend (1kg),0.86,44.00,43.14,charge
+2026-11-13 00:00:00,txn_3TmLk010843,2026-11-06 16:34:26,gbp,Order #LK-2802 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-13 00:00:00,txn_3TmLk010857,2026-11-06 19:08:52,gbp,Order #LK-2816 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010858,2026-11-07 09:19:11,gbp,Order #LK-2817 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-13 00:00:00,txn_3TmLk010837,2026-11-07 11:28:32,gbp,Order #LK-2796 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-13 00:00:00,txn_3TmLk010872,2026-11-07 12:53:37,gbp,Order #LK-2831 - Winter Star Christmas Blend (1kg),0.86,44.00,43.14,charge
+2026-11-13 00:00:00,txn_3TmLk010851,2026-11-07 14:02:58,gbp,Order #LK-2810 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-13 00:00:00,txn_3TmLk010865,2026-11-07 17:36:24,gbp,Order #LK-2824 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010844,2026-11-07 19:45:45,gbp,Order #LK-2803 - Winter Star Christmas Blend (1kg),1.10,60.00,58.90,charge
+2026-11-13 00:00:00,txn_3TmLk010845,2026-11-08 09:56:04,gbp,Order #LK-2804 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-13 00:00:00,txn_3TmLk010859,2026-11-08 12:30:30,gbp,Order #LK-2818 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-13 00:00:00,txn_3TmLk010838,2026-11-08 14:39:51,gbp,Order #LK-2797 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-13 00:00:00,txn_3TmLk010873,2026-11-08 15:04:56,gbp,Order #LK-2832 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010852,2026-11-08 17:13:17,gbp,Order #LK-2811 - Winter Star Christmas Blend (1kg),1.10,60.00,58.90,charge
+2026-11-13 00:00:00,txn_3TmLk010866,2026-11-08 20:47:43,gbp,Order #LK-2825 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-13 00:00:00,txn_3TmLk010867,2026-11-09 10:58:02,gbp,Order #LK-2826 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-13 00:00:00,txn_3TmLk010846,2026-11-09 12:07:23,gbp,Order #LK-2805 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-13 00:00:00,txn_3TmLk010860,2026-11-09 15:41:49,gbp,Order #LK-2819 - Winter Star Christmas Blend (1kg),1.10,60.00,58.90,charge
+2026-11-13 00:00:00,txn_3TmLk010839,2026-11-09 17:50:10,gbp,Order #LK-2798 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-13 00:00:00,txn_3TmLk010874,2026-11-09 18:15:15,gbp,Order #LK-2833 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-13 00:00:00,txn_3TmLk010853,2026-11-09 20:24:36,gbp,Order #LK-2812 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-13 00:00:00,txn_3TmLk010854,2026-11-10 10:35:55,gbp,Order #LK-2813 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-13 00:00:00,txn_3TmLk010868,2026-11-10 13:09:21,gbp,Order #LK-2827 - Winter Star Christmas Blend (1kg),1.10,60.00,58.90,charge
+2026-11-13 00:00:00,txn_3TmLk010847,2026-11-10 15:18:42,gbp,Order #LK-2806 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-13 00:00:00,txn_3TmLk010861,2026-11-10 18:52:08,gbp,Order #LK-2820 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-13 00:00:00,txn_3TmLk010840,2026-11-10 20:01:29,gbp,Order #LK-2799 - Winter Star Christmas Blend (1kg),0.86,44.00,43.14,charge
+2026-11-13 00:00:00,txn_3TmLk010862,2026-11-11 08:03:27,gbp,Order #LK-2821 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-13 00:00:00,txn_3TmLk010841,2026-11-11 10:12:48,gbp,Order #LK-2800 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010855,2026-11-11 13:46:14,gbp,Order #LK-2814 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-13 00:00:00,txn_3TmLk010869,2026-11-11 16:20:40,gbp,Order #LK-2828 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-13 00:00:00,txn_3TmLk010848,2026-11-11 18:29:01,gbp,Order #LK-2807 - Winter Star Christmas Blend (1kg),0.86,44.00,43.14,charge
+2026-11-13 00:00:00,txn_3TmLk010849,2026-11-12 08:40:20,gbp,Order #LK-2808 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-13 00:00:00,txn_3TmLk010863,2026-11-12 11:14:46,gbp,Order #LK-2822 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-13 00:00:00,txn_3TmLk010842,2026-11-12 13:23:07,gbp,Order #LK-2801 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-13 00:00:00,txn_3TmLk010856,2026-11-12 16:57:33,gbp,Order #LK-2815 - Winter Star Christmas Blend (1kg),0.86,44.00,43.14,charge
+2026-11-13 00:00:00,txn_3TmLk010870,2026-11-12 19:31:59,gbp,Order #LK-2829 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010903,2026-11-13 08:25:12,gbp,Order #LK-2862 - Winter Star Christmas Blend (1kg),1.04,56.00,54.96,charge
+2026-11-20 00:00:00,txn_3TmLk010882,2026-11-13 10:34:33,gbp,Order #LK-2841 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-20 00:00:00,txn_3TmLk010896,2026-11-13 13:08:59,gbp,Order #LK-2855 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-20 00:00:00,txn_3TmLk010875,2026-11-13 15:17:20,gbp,Order #LK-2834 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010910,2026-11-13 16:42:25,gbp,Order #LK-2869 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-20 00:00:00,txn_3TmLk010889,2026-11-13 18:51:46,gbp,Order #LK-2848 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-20 00:00:00,txn_3TmLk010890,2026-11-14 08:02:05,gbp,Order #LK-2849 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-20 00:00:00,txn_3TmLk010904,2026-11-14 11:36:31,gbp,Order #LK-2863 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-20 00:00:00,txn_3TmLk010883,2026-11-14 13:45:52,gbp,Order #LK-2842 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010897,2026-11-14 16:19:18,gbp,Order #LK-2856 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-20 00:00:00,txn_3TmLk010876,2026-11-14 18:28:39,gbp,Order #LK-2835 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010911,2026-11-14 19:53:44,gbp,Order #LK-2870 - Winter Star Christmas Blend (1kg),1.04,56.00,54.96,charge
+2026-11-20 00:00:00,txn_3TmLk010877,2026-11-15 08:39:58,gbp,Order #LK-2836 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-20 00:00:00,txn_3TmLk010912,2026-11-15 09:04:03,gbp,Order #LK-2871 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-20 00:00:00,txn_3TmLk010891,2026-11-15 11:13:24,gbp,Order #LK-2850 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010905,2026-11-15 14:47:50,gbp,Order #LK-2864 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-20 00:00:00,txn_3TmLk010884,2026-11-15 16:56:11,gbp,Order #LK-2843 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010898,2026-11-15 19:30:37,gbp,Order #LK-2857 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-20 00:00:00,txn_3TmLk010899,2026-11-16 09:41:56,gbp,Order #LK-2858 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010878,2026-11-16 11:50:17,gbp,Order #LK-2837 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-20 00:00:00,txn_3TmLk010913,2026-11-16 12:15:22,gbp,Order #LK-2872 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-20 00:00:00,txn_3TmLk010892,2026-11-16 14:24:43,gbp,Order #LK-2851 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010906,2026-11-16 17:58:09,gbp,Order #LK-2865 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-20 00:00:00,txn_3TmLk010885,2026-11-16 19:07:30,gbp,Order #LK-2844 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-20 00:00:00,txn_3TmLk010886,2026-11-17 09:18:49,gbp,Order #LK-2845 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-20 00:00:00,txn_3TmLk010900,2026-11-17 12:52:15,gbp,Order #LK-2859 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010879,2026-11-17 14:01:36,gbp,Order #LK-2838 - Winter Star Christmas Blend (1kg),1.04,56.00,54.96,charge
+2026-11-20 00:00:00,txn_3TmLk010914,2026-11-17 15:26:41,gbp,Order #LK-2873 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-20 00:00:00,txn_3TmLk010893,2026-11-17 17:35:02,gbp,Order #LK-2852 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-20 00:00:00,txn_3TmLk010907,2026-11-17 20:09:28,gbp,Order #LK-2866 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010908,2026-11-18 10:20:47,gbp,Order #LK-2867 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-20 00:00:00,txn_3TmLk010887,2026-11-18 12:29:08,gbp,Order #LK-2846 - Winter Star Christmas Blend (1kg),1.04,56.00,54.96,charge
+2026-11-20 00:00:00,txn_3TmLk010901,2026-11-18 15:03:34,gbp,Order #LK-2860 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-20 00:00:00,txn_3TmLk010880,2026-11-18 17:12:55,gbp,Order #LK-2839 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-20 00:00:00,txn_3TmLk010915,2026-11-18 18:37:00,gbp,Order #LK-2874 - Winter Star Christmas Blend (1kg),0.80,40.00,39.20,charge
+2026-11-20 00:00:00,txn_3TmLk010894,2026-11-18 20:46:21,gbp,Order #LK-2853 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-20 00:00:00,txn_3TmLk010895,2026-11-19 10:57:40,gbp,Order #LK-2854 - Winter Star Christmas Blend (1kg),1.04,56.00,54.96,charge
+2026-11-20 00:00:00,txn_3TmLk010909,2026-11-19 13:31:06,gbp,Order #LK-2868 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-20 00:00:00,txn_3TmLk010888,2026-11-19 15:40:27,gbp,Order #LK-2847 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-20 00:00:00,txn_3TmLk010902,2026-11-19 18:14:53,gbp,Order #LK-2861 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-20 00:00:00,txn_3TmLk010881,2026-11-19 20:23:14,gbp,Order #LK-2840 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010916,2026-11-20 09:17:27,gbp,Order #LK-2875 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010951,2026-11-20 10:42:32,gbp,Order #LK-2910 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-27 00:00:00,txn_3TmLk010930,2026-11-20 12:51:53,gbp,Order #LK-2889 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-27 00:00:00,txn_3TmLk010944,2026-11-20 15:25:19,gbp,Order #LK-2903 - Winter Star Christmas Blend (1kg),0.74,36.00,35.26,charge
+2026-11-27 00:00:00,txn_3TmLk010923,2026-11-20 17:34:40,gbp,Order #LK-2882 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-27 00:00:00,txn_3TmLk010958,2026-11-20 18:59:45,gbp,Order #LK-2917 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-27 00:00:00,txn_3TmLk010937,2026-11-20 20:08:06,gbp,Order #LK-2896 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010938,2026-11-21 10:19:25,gbp,Order #LK-2897 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-27 00:00:00,txn_3TmLk010917,2026-11-21 12:28:46,gbp,Order #LK-2876 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010952,2026-11-21 13:53:51,gbp,Order #LK-2911 - Winter Star Christmas Blend (1kg),0.74,36.00,35.26,charge
+2026-11-27 00:00:00,txn_3TmLk010931,2026-11-21 15:02:12,gbp,Order #LK-2890 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-27 00:00:00,txn_3TmLk010945,2026-11-21 18:36:38,gbp,Order #LK-2904 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010924,2026-11-21 20:45:59,gbp,Order #LK-2883 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010946,2026-11-22 08:47:57,gbp,Order #LK-2905 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-27 00:00:00,txn_3TmLk010925,2026-11-22 10:56:18,gbp,Order #LK-2884 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010939,2026-11-22 13:30:44,gbp,Order #LK-2898 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-27 00:00:00,txn_3TmLk010918,2026-11-22 15:39:05,gbp,Order #LK-2877 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-27 00:00:00,txn_3TmLk010953,2026-11-22 16:04:10,gbp,Order #LK-2912 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010932,2026-11-22 18:13:31,gbp,Order #LK-2891 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010933,2026-11-23 08:24:50,gbp,Order #LK-2892 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010947,2026-11-23 11:58:16,gbp,Order #LK-2906 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-27 00:00:00,txn_3TmLk010926,2026-11-23 13:07:37,gbp,Order #LK-2885 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-27 00:00:00,txn_3TmLk010940,2026-11-23 16:41:03,gbp,Order #LK-2899 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010919,2026-11-23 18:50:24,gbp,Order #LK-2878 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-27 00:00:00,txn_3TmLk010954,2026-11-23 19:15:29,gbp,Order #LK-2913 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-27 00:00:00,txn_3TmLk010920,2026-11-24 08:01:43,gbp,Order #LK-2879 - Winter Star Christmas Blend (1kg),0.74,36.00,35.26,charge
+2026-11-27 00:00:00,txn_3TmLk010955,2026-11-24 09:26:48,gbp,Order #LK-2914 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-11-27 00:00:00,txn_3TmLk010934,2026-11-24 11:35:09,gbp,Order #LK-2893 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-27 00:00:00,txn_3TmLk010948,2026-11-24 14:09:35,gbp,Order #LK-2907 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010927,2026-11-24 16:18:56,gbp,Order #LK-2886 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-27 00:00:00,txn_3TmLk010941,2026-11-24 19:52:22,gbp,Order #LK-2900 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010942,2026-11-25 09:03:41,gbp,Order #LK-2901 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-27 00:00:00,txn_3TmLk010921,2026-11-25 11:12:02,gbp,Order #LK-2880 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010956,2026-11-25 12:37:07,gbp,Order #LK-2915 - Winter Star Christmas Blend (1kg),0.98,52.00,51.02,charge
+2026-11-27 00:00:00,txn_3TmLk010935,2026-11-25 14:46:28,gbp,Order #LK-2894 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-27 00:00:00,txn_3TmLk010949,2026-11-25 17:20:54,gbp,Order #LK-2908 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010928,2026-11-25 19:29:15,gbp,Order #LK-2887 - Winter Star Christmas Blend (1kg),0.74,36.00,35.26,charge
+2026-11-27 00:00:00,txn_3TmLk010929,2026-11-26 09:40:34,gbp,Order #LK-2888 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-27 00:00:00,txn_3TmLk010943,2026-11-26 12:14:00,gbp,Order #LK-2902 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-27 00:00:00,txn_3TmLk010922,2026-11-26 14:23:21,gbp,Order #LK-2881 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-27 00:00:00,txn_3TmLk010957,2026-11-26 15:48:26,gbp,Order #LK-2916 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-27 00:00:00,txn_3TmLk010936,2026-11-26 17:57:47,gbp,Order #LK-2895 - Winter Star Christmas Blend (1kg),0.74,36.00,35.26,charge
+2026-11-27 00:00:00,txn_3TmLk010950,2026-11-26 20:31:13,gbp,Order #LK-2909 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk010968,2026-11-27 07:57:03,gbp,Order #LK-2927 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk010961,2026-11-27 08:26:14,gbp,Order #LK-2920 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010976,2026-11-27 08:41:59,gbp,Order #LK-2935 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk010969,2026-11-27 09:10:10,gbp,Order #LK-2928 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010962,2026-11-27 10:39:21,gbp,Order #LK-2921 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010977,2026-11-27 10:54:06,gbp,Order #LK-2936 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010970,2026-11-27 11:23:17,gbp,Order #LK-2929 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010978,2026-11-27 12:07:13,gbp,Order #LK-2937 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010963,2026-11-27 12:52:28,gbp,Order #LK-2922 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk010971,2026-11-27 13:36:24,gbp,Order #LK-2930 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk010964,2026-11-27 14:05:35,gbp,Order #LK-2923 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk010979,2026-11-27 14:20:20,gbp,Order #LK-2938 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk010972,2026-11-27 15:49:31,gbp,Order #LK-2931 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk010965,2026-11-27 16:18:42,gbp,Order #LK-2924 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk010980,2026-11-27 16:33:27,gbp,Order #LK-2939 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk010973,2026-11-27 17:02:38,gbp,Order #LK-2932 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk010966,2026-11-27 18:31:49,gbp,Order #LK-2925 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk010981,2026-11-27 18:46:34,gbp,Order #LK-2940 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk010959,2026-11-27 19:00:00,gbp,Order #LK-2918 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk010974,2026-11-27 19:15:45,gbp,Order #LK-2933 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk010967,2026-11-27 20:44:56,gbp,Order #LK-2926 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk010982,2026-11-27 20:59:41,gbp,Order #LK-2941 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk010960,2026-11-27 21:13:07,gbp,Order #LK-2919 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk010975,2026-11-27 21:28:52,gbp,Order #LK-2934 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk010984,2026-11-28 07:13:07,gbp,Order #LK-2943 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010992,2026-11-28 08:57:03,gbp,Order #LK-2951 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010985,2026-11-28 09:26:14,gbp,Order #LK-2944 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010993,2026-11-28 10:10:10,gbp,Order #LK-2952 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010986,2026-11-28 11:39:21,gbp,Order #LK-2945 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk010994,2026-11-28 12:23:17,gbp,Order #LK-2953 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk010987,2026-11-28 13:52:28,gbp,Order #LK-2946 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk010995,2026-11-28 14:36:24,gbp,Order #LK-2954 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk010988,2026-11-28 15:05:35,gbp,Order #LK-2947 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk010996,2026-11-28 16:49:31,gbp,Order #LK-2955 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk010989,2026-11-28 17:18:42,gbp,Order #LK-2948 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk010990,2026-11-28 19:31:49,gbp,Order #LK-2949 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk010983,2026-11-28 20:00:00,gbp,Order #LK-2942 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk010991,2026-11-28 21:44:56,gbp,Order #LK-2950 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk011005,2026-11-29 07:44:56,gbp,Order #LK-2964 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk010998,2026-11-29 08:13:07,gbp,Order #LK-2957 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk011006,2026-11-29 09:57:03,gbp,Order #LK-2965 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk010999,2026-11-29 10:26:14,gbp,Order #LK-2958 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk011007,2026-11-29 11:10:10,gbp,Order #LK-2966 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk011000,2026-11-29 12:39:21,gbp,Order #LK-2959 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk011001,2026-11-29 14:52:28,gbp,Order #LK-2960 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk011002,2026-11-29 16:05:35,gbp,Order #LK-2961 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk011003,2026-11-29 18:18:42,gbp,Order #LK-2962 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk011004,2026-11-29 20:31:49,gbp,Order #LK-2963 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk010997,2026-11-29 21:00:00,gbp,Order #LK-2956 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-12-04 00:00:00,txn_3TmLk011008,2026-11-30 07:00:00,gbp,Order #LK-2967 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk011016,2026-11-30 08:44:56,gbp,Order #LK-2975 - Black Friday Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-12-04 00:00:00,txn_3TmLk011009,2026-11-30 09:13:07,gbp,Order #LK-2968 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk011017,2026-11-30 10:57:03,gbp,Order #LK-2976 - Black Friday Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-12-04 00:00:00,txn_3TmLk011010,2026-11-30 11:26:14,gbp,Order #LK-2969 - Black Friday Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-12-04 00:00:00,txn_3TmLk011011,2026-11-30 13:39:21,gbp,Order #LK-2970 - Black Friday Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-12-04 00:00:00,txn_3TmLk011012,2026-11-30 15:52:28,gbp,Order #LK-2971 - Black Friday Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-12-04 00:00:00,txn_3TmLk011013,2026-11-30 17:05:35,gbp,Order #LK-2972 - Black Friday Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-12-04 00:00:00,txn_3TmLk011014,2026-11-30 19:18:42,gbp,Order #LK-2973 - Black Friday Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-12-04 00:00:00,txn_3TmLk011015,2026-11-30 21:31:49,gbp,Order #LK-2974 - Black Friday Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge

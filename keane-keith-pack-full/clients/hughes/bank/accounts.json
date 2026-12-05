@@ -1,0 +1,28 @@
+{
+  "Data": {
+    "Account": [
+      {
+        "AccountId": "hug-acc-001",
+        "Status": "Enabled",
+        "StatusUpdateDateTime": "2024-01-15T09:00:00+00:00",
+        "Currency": "GBP",
+        "AccountType": "Business",
+        "AccountSubType": "CurrentAccount",
+        "Nickname": "Foundry Business Current",
+        "Account": [
+          {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "12345834567812",
+            "Name": "Hughes Build & Renovate"
+          }
+        ]
+      }
+    ]
+  },
+  "Links": {
+    "Self": "https://api.foundrybank.test/open-banking/v3.1/aisp/accounts"
+  },
+  "Meta": {
+    "TotalPages": 1
+  }
+}

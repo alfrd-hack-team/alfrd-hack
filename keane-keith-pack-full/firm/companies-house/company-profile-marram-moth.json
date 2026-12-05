@@ -1,0 +1,54 @@
+{
+  "company_name": "MARRAM & MOTH LTD",
+  "company_number": "98412047",
+  "company_status": "active",
+  "date_of_creation": "2021-02-18",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "can_file": true,
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "etag": "a1b2c3d4e5f60002marrammoth",
+  "registered_office_address": {
+    "address_line_1": "3 Fort Lane",
+    "locality": "Margate",
+    "postal_code": "CT9 1VC",
+    "country": "England"
+  },
+  "sic_codes": [
+    "47910"
+  ],
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "01"
+    },
+    "last_accounts": {
+      "made_up_to": "2026-01-31",
+      "period_start_on": "2025-02-01",
+      "period_end_on": "2026-01-31",
+      "type": "micro-entity"
+    },
+    "next_accounts": {
+      "period_start_on": "2026-02-01",
+      "period_end_on": "2027-01-31",
+      "due_on": "2027-10-31",
+      "overdue": false
+    },
+    "next_made_up_to": "2027-01-31",
+    "next_due": "2027-10-31",
+    "overdue": false
+  },
+  "confirmation_statement": {
+    "last_made_up_to": "2026-02-18",
+    "next_made_up_to": "2027-02-18",
+    "next_due": "2027-03-04",
+    "overdue": false
+  },
+  "links": {
+    "self": "/company/98412047",
+    "filing_history": "/company/98412047/filing-history",
+    "officers": "/company/98412047/officers"
+  }
+}

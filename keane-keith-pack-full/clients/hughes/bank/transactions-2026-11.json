@@ -1,0 +1,1976 @@
+{
+  "Data": {
+    "Transaction": [
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0001",
+        "TransactionReference": "PRK-202611-01",
+        "Amount": {
+          "Amount": "5.10",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-01T15:13:17+00:00",
+        "ValueDateTime": "2026-11-01T15:13:17+00:00",
+        "TransactionInformation": "CARD 2345 BROMLEY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bromley Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6375.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0002",
+        "TransactionReference": "TOLL-13",
+        "Amount": {
+          "Amount": "10.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-01T12:26:34+00:00",
+        "ValueDateTime": "2026-11-01T12:26:34+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON HAND VAN WASH",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Hand Van Wash",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6365.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0003",
+        "TransactionReference": "KK-HUG-2026-11",
+        "Amount": {
+          "Amount": "288.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T09:39:51+00:00",
+        "ValueDateTime": "2026-11-02T09:39:51+00:00",
+        "TransactionInformation": "KEANE & KEITH ACCOUNTANTS KK-2026-011",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6077.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0004",
+        "TransactionReference": "KVF-2026-11",
+        "Amount": {
+          "Amount": "389.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T16:52:08+00:00",
+        "ValueDateTime": "2026-11-02T16:52:08+00:00",
+        "TransactionInformation": "KESTREL VEHICLE FINANCE KVF-2024-77219",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5688.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0005",
+        "TransactionReference": "PRK-202611-02",
+        "Amount": {
+          "Amount": "3.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T13:05:25+00:00",
+        "ValueDateTime": "2026-11-02T13:05:25+00:00",
+        "TransactionInformation": "CARD 2345 NORBURY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Lambeth PayByPhone",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5684.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0006",
+        "TransactionReference": "DRAW-W19",
+        "Amount": {
+          "Amount": "300.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T10:18:42+00:00",
+        "ValueDateTime": "2026-11-03T10:18:42+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5384.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0007",
+        "TransactionReference": "FUEL-13",
+        "Amount": {
+          "Amount": "70.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T17:31:59+00:00",
+        "ValueDateTime": "2026-11-03T17:31:59+00:00",
+        "TransactionInformation": "CARD 2345 PURLEY WAY SERVICE STN",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Purley Way Service Station",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5313.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0008",
+        "TransactionReference": "PRK-202611-03",
+        "Amount": {
+          "Amount": "4.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T14:44:16+00:00",
+        "ValueDateTime": "2026-11-03T14:44:16+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL PARKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5308.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0009",
+        "TransactionReference": "HW-09",
+        "Amount": {
+          "Amount": "33.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T11:57:33+00:00",
+        "ValueDateTime": "2026-11-04T11:57:33+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON PLUMBING SUPP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Plumbing Supplies",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5275.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0010",
+        "TransactionReference": "PRK-202611-04",
+        "Amount": {
+          "Amount": "5.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T08:10:50+00:00",
+        "ValueDateTime": "2026-11-04T08:10:50+00:00",
+        "TransactionInformation": "CARD 2345 SUTTON PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Sutton Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5269.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0011",
+        "TransactionReference": "TM-TILL-45138",
+        "Amount": {
+          "Amount": "73.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T15:23:07+00:00",
+        "ValueDateTime": "2026-11-04T15:23:07+00:00",
+        "TransactionInformation": "CARD 2345 TRADEMILL CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Trademill Builders Merchants",
+          "MerchantCategoryCode": "5211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5196.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0012",
+        "TransactionReference": "PORCH ROOF",
+        "Amount": {
+          "Amount": "372.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T12:36:24+00:00",
+        "ValueDateTime": "2026-11-05T12:36:24+00:00",
+        "TransactionInformation": "FPI A & B MACLEOD PORCH ROOF",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5568.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0013",
+        "TransactionReference": "HHI-2026-11",
+        "Amount": {
+          "Amount": "84.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T09:49:41+00:00",
+        "ValueDateTime": "2026-11-05T09:49:41+00:00",
+        "TransactionInformation": "HARDHAT INSURANCE HHI-TRD-2026-8812",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5484.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0014",
+        "TransactionReference": "WTS-3348",
+        "Amount": {
+          "Amount": "175.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T16:02:58+00:00",
+        "ValueDateTime": "2026-11-05T16:02:58+00:00",
+        "TransactionInformation": "WANDLE TIMBER & SHEET WTS-3348",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5308.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0015",
+        "TransactionReference": "BECKENHAM WC",
+        "Amount": {
+          "Amount": "384.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T13:15:15+00:00",
+        "ValueDateTime": "2026-11-06T13:15:15+00:00",
+        "TransactionInformation": "FPI D & R GOLDSTEIN BECKENHAM WC",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5692.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0016",
+        "TransactionReference": "DRAW-W20",
+        "Amount": {
+          "Amount": "350.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T10:28:32+00:00",
+        "ValueDateTime": "2026-11-06T10:28:32+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5342.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0017",
+        "TransactionReference": "PRK-202611-05",
+        "Amount": {
+          "Amount": "3.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T17:41:49+00:00",
+        "ValueDateTime": "2026-11-07T17:41:49+00:00",
+        "TransactionInformation": "CARD 2345 BROMLEY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bromley Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5339.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0018",
+        "TransactionReference": "TBH-7898",
+        "Amount": {
+          "Amount": "105.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T14:54:06+00:00",
+        "ValueDateTime": "2026-11-07T14:54:06+00:00",
+        "TransactionInformation": "CARD 2345 TOOLBOX HIRE CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Toolbox Hire",
+          "MerchantCategoryCode": "7394"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5234.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0019",
+        "TransactionReference": "TOLL-14",
+        "Amount": {
+          "Amount": "18.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T11:07:23+00:00",
+        "ValueDateTime": "2026-11-07T11:07:23+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Waste",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5216.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0020",
+        "TransactionReference": "FUEL-14",
+        "Amount": {
+          "Amount": "64.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-08T08:20:40+00:00",
+        "ValueDateTime": "2026-11-08T08:20:40+00:00",
+        "TransactionInformation": "CARD 2345 BEDDINGTON FUEL MART",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Beddington Fuel Mart",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5151.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0021",
+        "TransactionReference": "PRK-202611-06",
+        "Amount": {
+          "Amount": "4.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-08T15:33:57+00:00",
+        "ValueDateTime": "2026-11-08T15:33:57+00:00",
+        "TransactionInformation": "CARD 2345 NORBURY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Lambeth PayByPhone",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5146.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0022",
+        "TransactionReference": "PRK-202611-07",
+        "Amount": {
+          "Amount": "4.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T12:46:14+00:00",
+        "ValueDateTime": "2026-11-09T12:46:14+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL PARKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5142.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0023",
+        "TransactionReference": "GARAGE STUDWORK",
+        "Amount": {
+          "Amount": "624.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T09:59:31+00:00",
+        "ValueDateTime": "2026-11-10T09:59:31+00:00",
+        "TransactionInformation": "FPI T MAHMOOD GARAGE STUDWORK",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5766.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0024",
+        "TransactionReference": "DRAW-W21",
+        "Amount": {
+          "Amount": "300.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T16:12:48+00:00",
+        "ValueDateTime": "2026-11-10T16:12:48+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5466.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0025",
+        "TransactionReference": "PRK-202611-08",
+        "Amount": {
+          "Amount": "3.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T13:25:05+00:00",
+        "ValueDateTime": "2026-11-10T13:25:05+00:00",
+        "TransactionInformation": "CARD 2345 SUTTON PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Sutton Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5462.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0026",
+        "TransactionReference": "TOLL-15",
+        "Amount": {
+          "Amount": "5.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T10:38:22+00:00",
+        "ValueDateTime": "2026-11-10T10:38:22+00:00",
+        "TransactionInformation": "CARD 2345 DART CHARGE CROSSING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dart Charge",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5457.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0027",
+        "TransactionReference": "HW-10",
+        "Amount": {
+          "Amount": "41.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T17:51:39+00:00",
+        "ValueDateTime": "2026-11-11T17:51:39+00:00",
+        "TransactionInformation": "CARD 2345 SOUTH LONDON FIXINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "South London Fixings",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5416.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0028",
+        "TransactionReference": "PRK-202611-09",
+        "Amount": {
+          "Amount": "3.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T14:04:56+00:00",
+        "ValueDateTime": "2026-11-11T14:04:56+00:00",
+        "TransactionInformation": "CARD 2345 BROMLEY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bromley Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5413.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0029",
+        "TransactionReference": "TM-TILL-45266",
+        "Amount": {
+          "Amount": "58.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T11:17:13+00:00",
+        "ValueDateTime": "2026-11-11T11:17:13+00:00",
+        "TransactionInformation": "CARD 2345 TRADEMILL CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Trademill Builders Merchants",
+          "MerchantCategoryCode": "5211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5354.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0030",
+        "TransactionReference": "SSG-2179",
+        "Amount": {
+          "Amount": "234.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-12T08:30:30+00:00",
+        "ValueDateTime": "2026-11-12T08:30:30+00:00",
+        "TransactionInformation": "SURREY SKIP & GRAB SSG-2179",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5120.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0031",
+        "TransactionReference": "DRAW-W22",
+        "Amount": {
+          "Amount": "350.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T15:43:47+00:00",
+        "ValueDateTime": "2026-11-13T15:43:47+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4770.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0032",
+        "TransactionReference": "FUEL-15",
+        "Amount": {
+          "Amount": "72.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T12:56:04+00:00",
+        "ValueDateTime": "2026-11-13T12:56:04+00:00",
+        "TransactionInformation": "CARD 2345 SOUTH CROYDON FORECOURT",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "South Croydon Forecourt",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4698.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0033",
+        "TransactionReference": "PRK-202611-10",
+        "Amount": {
+          "Amount": "4.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T09:09:21+00:00",
+        "ValueDateTime": "2026-11-14T09:09:21+00:00",
+        "TransactionInformation": "CARD 2345 NORBURY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Lambeth PayByPhone",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4694.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0034",
+        "TransactionReference": "WTS-3382",
+        "Amount": {
+          "Amount": "141.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T16:22:38+00:00",
+        "ValueDateTime": "2026-11-14T16:22:38+00:00",
+        "TransactionInformation": "WANDLE TIMBER & SHEET WTS-3382",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4552.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0035",
+        "TransactionReference": "PRK-202611-11",
+        "Amount": {
+          "Amount": "5.10",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T13:35:55+00:00",
+        "ValueDateTime": "2026-11-15T13:35:55+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL PARKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4547.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0036",
+        "TransactionReference": "TOLL-16",
+        "Amount": {
+          "Amount": "10.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T10:48:12+00:00",
+        "ValueDateTime": "2026-11-15T10:48:12+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON HAND VAN WASH",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Hand Van Wash",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4537.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0037",
+        "TransactionReference": "BAY SILL RENDER",
+        "Amount": {
+          "Amount": "456.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T17:01:29+00:00",
+        "ValueDateTime": "2026-11-16T17:01:29+00:00",
+        "TransactionInformation": "FPI S & J KOWALSKI BAY SILL RENDER",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4993.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0038",
+        "TransactionReference": "BL-2026-11",
+        "Amount": {
+          "Amount": "42.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T14:14:46+00:00",
+        "ValueDateTime": "2026-11-16T14:14:46+00:00",
+        "TransactionInformation": "BRITLINE MOBILE BUSINESS BL-2026-11",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4951.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0039",
+        "TransactionReference": "PRK-202611-12",
+        "Amount": {
+          "Amount": "3.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T11:27:03+00:00",
+        "ValueDateTime": "2026-11-16T11:27:03+00:00",
+        "TransactionInformation": "CARD 2345 SUTTON PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Sutton Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "4947.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0040",
+        "TransactionReference": "S CROYDON EXT",
+        "Amount": {
+          "Amount": "1320.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T08:40:20+00:00",
+        "ValueDateTime": "2026-11-17T08:40:20+00:00",
+        "TransactionInformation": "FPI H OSEI S CROYDON EXT",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6267.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0041",
+        "TransactionReference": "DRAW-W23",
+        "Amount": {
+          "Amount": "300.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T15:53:37+00:00",
+        "ValueDateTime": "2026-11-17T15:53:37+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5967.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0042",
+        "TransactionReference": "PRK-202611-13",
+        "Amount": {
+          "Amount": "4.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T12:06:54+00:00",
+        "ValueDateTime": "2026-11-17T12:06:54+00:00",
+        "TransactionInformation": "CARD 2345 BROMLEY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bromley Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5963.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0043",
+        "TransactionReference": "FUEL-16",
+        "Amount": {
+          "Amount": "68.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T09:19:11+00:00",
+        "ValueDateTime": "2026-11-18T09:19:11+00:00",
+        "TransactionInformation": "CARD 2345 PURLEY WAY SERVICE STN",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Purley Way Service Station",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5894.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0044",
+        "TransactionReference": "HW-11",
+        "Amount": {
+          "Amount": "29.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T16:32:28+00:00",
+        "ValueDateTime": "2026-11-18T16:32:28+00:00",
+        "TransactionInformation": "CARD 2345 PURLEY TRADE HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Purley Trade Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5865.20",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0045",
+        "TransactionReference": "PRK-202611-14",
+        "Amount": {
+          "Amount": "5.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T13:45:45+00:00",
+        "ValueDateTime": "2026-11-18T13:45:45+00:00",
+        "TransactionInformation": "CARD 2345 NORBURY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Lambeth PayByPhone",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "5859.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0046",
+        "TransactionReference": "BECKENHAM WC",
+        "Amount": {
+          "Amount": "768.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-19T10:58:02+00:00",
+        "ValueDateTime": "2026-11-19T10:58:02+00:00",
+        "TransactionInformation": "FPI D & R GOLDSTEIN BECKENHAM WC",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6627.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0047",
+        "TransactionReference": "TM-TILL-45391",
+        "Amount": {
+          "Amount": "58.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-19T17:11:19+00:00",
+        "ValueDateTime": "2026-11-19T17:11:19+00:00",
+        "TransactionInformation": "CARD 2345 TRADEMILL CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Trademill Builders Merchants",
+          "MerchantCategoryCode": "5211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6569.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0048",
+        "TransactionReference": "DRAW-W24",
+        "Amount": {
+          "Amount": "350.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T14:24:36+00:00",
+        "ValueDateTime": "2026-11-20T14:24:36+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6219.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0049",
+        "TransactionReference": "TBH-7934",
+        "Amount": {
+          "Amount": "74.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T11:37:53+00:00",
+        "ValueDateTime": "2026-11-20T11:37:53+00:00",
+        "TransactionInformation": "CARD 2345 TOOLBOX HIRE CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Toolbox Hire",
+          "MerchantCategoryCode": "7394"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6144.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0050",
+        "TransactionReference": "PRK-202611-15",
+        "Amount": {
+          "Amount": "3.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-21T08:50:10+00:00",
+        "ValueDateTime": "2026-11-21T08:50:10+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL PARKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6141.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0051",
+        "TransactionReference": "PRK-202611-16",
+        "Amount": {
+          "Amount": "4.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-22T15:03:27+00:00",
+        "ValueDateTime": "2026-11-22T15:03:27+00:00",
+        "TransactionInformation": "CARD 2345 SUTTON PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Sutton Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6136.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0052",
+        "TransactionReference": "TOLL-17",
+        "Amount": {
+          "Amount": "18.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-22T12:16:44+00:00",
+        "ValueDateTime": "2026-11-22T12:16:44+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL TRADE TIP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Waste",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6118.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0053",
+        "TransactionReference": "HB-0434 SUTTON",
+        "Amount": {
+          "Amount": "2370.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T09:29:01+00:00",
+        "ValueDateTime": "2026-11-23T09:29:01+00:00",
+        "TransactionInformation": "CALLOWAY & PIKE CONST LTD HB-0434",
+        "ProprietaryBankTransactionCode": {
+          "Code": "BGC",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8488.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0054",
+        "TransactionReference": "WALLINGTON BATH",
+        "Amount": {
+          "Amount": "348.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T16:42:18+00:00",
+        "ValueDateTime": "2026-11-23T16:42:18+00:00",
+        "TransactionInformation": "FPI M & S OCONNOR WALLINGTON BATH",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8836.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0055",
+        "TransactionReference": "FUEL-17",
+        "Amount": {
+          "Amount": "73.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T13:55:35+00:00",
+        "ValueDateTime": "2026-11-23T13:55:35+00:00",
+        "TransactionInformation": "CARD 2345 BEDDINGTON FUEL MART",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Beddington Fuel Mart",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8762.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0056",
+        "TransactionReference": "PRK-202611-17",
+        "Amount": {
+          "Amount": "4.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T10:08:52+00:00",
+        "ValueDateTime": "2026-11-23T10:08:52+00:00",
+        "TransactionInformation": "CARD 2345 BROMLEY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bromley Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8758.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0057",
+        "TransactionReference": "DRAW-W25",
+        "Amount": {
+          "Amount": "300.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T17:21:09+00:00",
+        "ValueDateTime": "2026-11-24T17:21:09+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8458.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0058",
+        "TransactionReference": "PRK-202611-18",
+        "Amount": {
+          "Amount": "3.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T14:34:26+00:00",
+        "ValueDateTime": "2026-11-24T14:34:26+00:00",
+        "TransactionInformation": "CARD 2345 NORBURY PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Lambeth PayByPhone",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8455.20",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0059",
+        "TransactionReference": "WTS-3419",
+        "Amount": {
+          "Amount": "165.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T11:47:43+00:00",
+        "ValueDateTime": "2026-11-24T11:47:43+00:00",
+        "TransactionInformation": "WANDLE TIMBER & SHEET WTS-3419",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8289.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0060",
+        "TransactionReference": "HW-12",
+        "Amount": {
+          "Amount": "36.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T08:00:00+00:00",
+        "ValueDateTime": "2026-11-25T08:00:00+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON PLUMBING SUPP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Plumbing Supplies",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8253.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0061",
+        "TransactionReference": "PRK-202611-19",
+        "Amount": {
+          "Amount": "3.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T15:13:17+00:00",
+        "ValueDateTime": "2026-11-25T15:13:17+00:00",
+        "TransactionInformation": "CARD 2345 CROYDON COUNCIL PARKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Croydon Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8250.20",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0062",
+        "TransactionReference": "TM-TILL-45507",
+        "Amount": {
+          "Amount": "118.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T12:26:34+00:00",
+        "ValueDateTime": "2026-11-26T12:26:34+00:00",
+        "TransactionInformation": "CARD 2345 TRADEMILL CROYDON",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Trademill Builders Merchants",
+          "MerchantCategoryCode": "5211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8131.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0063",
+        "TransactionReference": "TOLL-18",
+        "Amount": {
+          "Amount": "5.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T09:39:51+00:00",
+        "ValueDateTime": "2026-11-26T09:39:51+00:00",
+        "TransactionInformation": "CARD 2345 DART CHARGE CROSSING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dart Charge",
+          "MerchantCategoryCode": "4784"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8126.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0064",
+        "TransactionReference": "ALCOVE SHELVING",
+        "Amount": {
+          "Amount": "408.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T16:52:08+00:00",
+        "ValueDateTime": "2026-11-27T16:52:08+00:00",
+        "TransactionInformation": "FPI R & S AL-MANSOOR ALCOVE SHELVING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8534.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0065",
+        "TransactionReference": "DRAW-W26",
+        "Amount": {
+          "Amount": "350.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T13:05:25+00:00",
+        "ValueDateTime": "2026-11-27T13:05:25+00:00",
+        "TransactionInformation": "FPO SAM HUGHES DRAWINGS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8184.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0066",
+        "TransactionReference": "FUEL-18",
+        "Amount": {
+          "Amount": "67.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T10:18:42+00:00",
+        "ValueDateTime": "2026-11-28T10:18:42+00:00",
+        "TransactionInformation": "CARD 2345 SOUTH CROYDON FORECOURT",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "South Croydon Forecourt",
+          "MerchantCategoryCode": "5541"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8117.20",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0067",
+        "TransactionReference": "PRK-202611-20",
+        "Amount": {
+          "Amount": "4.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T17:31:59+00:00",
+        "ValueDateTime": "2026-11-28T17:31:59+00:00",
+        "TransactionInformation": "CARD 2345 SUTTON PAYBYPHONE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Sutton Council Parking",
+          "MerchantCategoryCode": "7523"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8113.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0068",
+        "TransactionReference": "FBFEE-2026-11",
+        "Amount": {
+          "Amount": "5.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-30T14:44:16+00:00",
+        "ValueDateTime": "2026-11-30T14:44:16+00:00",
+        "TransactionInformation": "FOUNDRY BANK MONTHLY ACCOUNT FEE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "CHG",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "8108.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "hug-acc-001",
+        "TransactionId": "hug-ob-202611-0069",
+        "TransactionReference": "TM-88412-2026-11",
+        "Amount": {
+          "Amount": "1284.60",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-30T11:57:33+00:00",
+        "ValueDateTime": "2026-11-30T11:57:33+00:00",
+        "TransactionInformation": "TRADEMILL MERCHANTS TM-88412 2026-11",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "6823.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      }
+    ]
+  },
+  "Links": {
+    "Self": "https://api.foundrybank.test/open-banking/v3.1/aisp/accounts/hug-acc-001/transactions?fromBookingDateTime=2026-11-01T00:00:00Z&toBookingDateTime=2026-11-30T23:59:59Z"
+  },
+  "Meta": {
+    "TotalPages": 1,
+    "FirstAvailableDateTime": "2026-11-01T00:00:00Z",
+    "LastAvailableDateTime": "2026-11-30T23:59:59Z"
+  }
+}
