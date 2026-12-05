@@ -52,8 +52,8 @@ Tests: `.venv/bin/python -m pytest -q tests person1_rules/tests` — 209 passed,
 
 | | Owned |
 |---|---|
+| **Shanel Fernandez** ([@shanell11](https://github.com/shanell11)) | Frontend and UI setup |
 | **Pushkar Ambastha** ([@Pushkar1853](https://github.com/Pushkar1853)) | Backend and adversarial layer: self-play harness (`adversarial/`: adversary, defender, oracle, evaluator, zero-sum scoring with an over-refusal penalty, faithfulness shaping, exploit archive), ReconEval seed source, checker hardening, self-play report panel, Call Sam (voice) tab |
-| **Shanel Fernandez** ([@shanell11](https://github.com/shanell11)) | Frontend |
 | **Isabella DeClue** ([@ideclue](https://github.com/ideclue)) | Backend and review workspace: evidence intake, draft recheck-before-approve, demo sign-in and client navigation, signed ElevenLabs post-call webhook, accountant-facing case workspace |
 | **Artem Goriunov** ([@Goruarty](https://github.com/Goruarty)) | Finance logic and setup, rate-card and CIS decision UI, connector sync, demo reset script, unit and end-to-end tests |
 
