@@ -1,0 +1,54 @@
+{
+  "company_name": "LARKHALL COFFEE ROASTERS LTD",
+  "company_number": "98412031",
+  "company_status": "active",
+  "date_of_creation": "2019-05-14",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "can_file": true,
+  "has_been_liquidated": false,
+  "has_charges": false,
+  "has_insolvency_history": false,
+  "etag": "a1b2c3d4e5f60001larkhall",
+  "registered_office_address": {
+    "address_line_1": "Arch 7, Mordaunt Yard",
+    "locality": "London",
+    "postal_code": "SW9 7CK",
+    "country": "England"
+  },
+  "sic_codes": [
+    "10831"
+  ],
+  "accounts": {
+    "accounting_reference_date": {
+      "day": "31",
+      "month": "03"
+    },
+    "last_accounts": {
+      "made_up_to": "2025-03-31",
+      "period_start_on": "2024-04-01",
+      "period_end_on": "2025-03-31",
+      "type": "micro-entity"
+    },
+    "next_accounts": {
+      "period_start_on": "2025-04-01",
+      "period_end_on": "2026-03-31",
+      "due_on": "2026-12-31",
+      "overdue": false
+    },
+    "next_made_up_to": "2026-03-31",
+    "next_due": "2026-12-31",
+    "overdue": false
+  },
+  "confirmation_statement": {
+    "last_made_up_to": "2026-05-14",
+    "next_made_up_to": "2027-05-14",
+    "next_due": "2027-05-28",
+    "overdue": false
+  },
+  "links": {
+    "self": "/company/98412031",
+    "filing_history": "/company/98412031/filing-history",
+    "officers": "/company/98412031/officers"
+  }
+}

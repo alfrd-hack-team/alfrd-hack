@@ -6,7 +6,6 @@ __pycache__/
 .env
 chase.db
 chase.db-*
-keane-keith-pack-full/
 intake/*
 !intake/.gitkeep
 .devin/

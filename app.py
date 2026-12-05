@@ -289,7 +289,8 @@ if "last_import" in st.session_state:
 with outcome:
     show_payment_outcome(conn)
 
-items = db.all_items(conn)
+items = sorted(db.all_items(conn),
+               key=lambda i: (i["expected_value"] or 0), reverse=True)
 last = conn.execute("SELECT MAX(at) AS m FROM events").fetchone()["m"]
 st.caption(f"Last activity: {last or '—'} · {len(items)} items")
 
@@ -387,6 +388,28 @@ with right:
     for e in db.recent_events(conn, 10):
         actor = "accountant" if e["actor"] == "fiona" else e["actor"]
         st.caption(f"{e['at']} · {actor} · {e['change']}")
+
+st.sidebar.subheader("Deliver client files")
+st.sidebar.caption("Simulates Sam's reply arriving: staged files are imported "
+                   "and rechecked instantly, the same path as uploads and the "
+                   "terminal intake/ watcher.")
+staging = PACK_PATH / "this-week" / "hughes"
+candidates = sorted(p for p in staging.rglob("*") if p.is_file()) \
+    if staging.exists() else []
+pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
+choices = {p.name: p for p in pending}
+picked = st.sidebar.multiselect("Pending client files", list(choices))
+if st.sidebar.button("Deliver and recheck", disabled=not picked):
+    imported = []
+    for name in picked:
+        try:
+            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                        name, choices[name].read_bytes())
+            imported.append(f"{name} ({kind})")
+        except (OSError, ValueError) as exc:
+            st.sidebar.error(f"{name}: {exc}")
+    if imported:
+        st.sidebar.success("Imported " + ", ".join(imported))
 
 st.sidebar.caption("Uploads run the checker directly; the terminal file "
                    "watcher remains optional for folder drops. Refresh by "
