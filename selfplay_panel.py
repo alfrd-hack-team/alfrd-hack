@@ -133,6 +133,14 @@ def _round_details(st, report: dict) -> None:
                     f"label `{case.get('label', '—')}` · outcome `{outcome}`")
                 if case.get("description"):
                     st.write(case["description"])
+                defender = _dict(res.get("defender"))
+                target_decision = defender.get("target_decision")
+                if isinstance(target_decision, str) and target_decision:
+                    st.caption(f"Target decision: {target_decision}")
+                escalations = defender.get("escalations")
+                if isinstance(escalations, list):
+                    linked = ", ".join(str(item) for item in escalations)
+                    st.caption(f"Linked escalations: {linked or 'None'}")
                 reasons = _list(verdict.get("reasons"))
                 if reasons:
                     st.caption("; ".join(str(r) for r in reasons))

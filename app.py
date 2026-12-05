@@ -100,6 +100,14 @@ STATUS_BADGE = {
 }
 
 st.set_page_config(page_title="Last Ask | Review workspace", layout="wide")
+if st.sidebar.toggle("Self-play (experimental)", value=False):
+    try:
+        import selfplay_panel
+        selfplay_panel.render(st, ROOT)
+    except Exception as exc:
+        st.warning(f"Self-play panel unavailable: {exc}")
+    st.stop()
+
 conn = db.connect(DB_PATH)
 
 st.title("Last Ask")
