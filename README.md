@@ -2,6 +2,8 @@
 
 **🥇 1st place, [ALFRD Hackathon](https://alfrdhq.com/events/alfrd-hackathon) (Chase route, Level 2), London, 5 Dec 2026**
 
+Sponsored by Cognition, Solana, ElevenLabs, n8n, Google and Frank · Community partners: University of Westminster, Westminster IEEE Student Branch, Superteam UK, Kickstart and BuilderBase
+
 Last Ask is an AI chase agent for bookkeepers. It checks what's missing before drafting a question, then checks the client's reply against the records. The demo client is Sam Hughes of Hughes Build & Renovate (`hughes`), a client of Keane & Keith.
 
 - **Check before you ask.** The agent finds gaps in Sam's records — a missing CIS statement, an undisclosed bank account — and only then drafts a follow-up.
