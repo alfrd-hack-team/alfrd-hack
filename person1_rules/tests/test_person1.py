@@ -86,3 +86,18 @@ def test_items_match_fionas_query_list(items):
 def test_expected_total():
     item = {i.id: i for i in r.run(PACK)}["hughes:brixmoor:unpaid"]
     assert item.expected_value == "5924.00"
+
+
+def test_challenge_confirms_paid_amount(items):
+    """Challenge cites the statement's paid figure matching the 20% net."""
+    item = items["hughes:brixmoor:unpaid"]
+    assert "1,120.00" in item.reason
+    assert "20% net" in item.reason
+
+
+def test_cis_rate_sourced_from_hmrc_letter():
+    rate, source = r.registered_cis_rate(PACK)
+    assert rate == Decimal("0.20")
+    assert source.endswith("HMRC_CIS_Registration_2022-03-14.pdf")
+    item = {i.id: i for i in r.run(PACK)}["hughes:brixmoor:unpaid"]
+    assert source in item.evidence
