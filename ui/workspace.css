@@ -1,0 +1,30 @@
+:root {
+  --la-accent: #176c6f;
+  --la-rule: #9eb2b7;
+  --la-paper: #e6efee;
+}
+
+.st-key-next_action {
+  background: var(--la-paper);
+  border: 1px solid var(--la-rule);
+  border-radius: 0.375rem;
+  padding: 1rem 1.4rem;
+}
+
+.st-key-next_action h3 { text-wrap: balance; }
+.st-key-next_action a:focus-visible,
+.st-key-client_register button:focus-visible {
+  outline: 2px solid var(--la-accent);
+  outline-offset: 3px;
+}
+
+.st-key-client_register [class*="st-key-register_"] {
+  border-block-start: 1px solid var(--la-rule);
+  padding-block: 0.65rem;
+}
+
+.st-key-reference_detail code { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .st-key-next_action { padding: 0.85rem; }
+}
