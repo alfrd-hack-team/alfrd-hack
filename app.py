@@ -1,4 +1,4 @@
-"""Fiona's review page. Reads the same SQLite db the worker writes.
+"""Accountant review workspace. Reads the same SQLite db the worker writes.
 
 Run: .venv/bin/streamlit run app.py -- --db chase.db
 Keep the worker running in another terminal; drop files into intake/ to see
@@ -41,16 +41,17 @@ STATUS_BADGE = {
     "open": "🔴 open", "challenged": "🟠 challenged", "asked": "🟡 asked",
     "follow_up": "🟡 follow-up", "expected": "⚪ expected",
     "claimed_no_evidence": "🟠 claimed, no evidence",
-    "for_fiona": "🟣 for fiona", "verified": "🟢 verified",
+    "for_fiona": "🟣 Needs accountant review", "verified": "🟢 verified",
     "withdrawn": "⚫ withdrawn", "closed": "🟢 closed",
 }
 
-st.set_page_config(page_title="Last Ask — Keane & Keith", layout="wide")
+st.set_page_config(page_title="Last Ask | Review workspace", layout="wide")
 conn = db.connect(DB_PATH)
 
-st.title("Last Ask — Sam Hughes")
-st.caption("Chase agent · Keane & Keith. Every figure links to the file and row "
-           "it came from. Fiona decides anything the agent can't prove.")
+st.title("Last Ask")
+st.caption("Accountant workspace | Review evidence and follow up on unresolved "
+           "items.")
+st.caption("Demo client: Sam Hughes · Keane & Keith data pack")
 
 items = db.all_items(conn)
 last = conn.execute("SELECT MAX(at) AS m FROM events").fetchone()["m"]
@@ -63,12 +64,13 @@ queue = [{
     "Why": i["reason"][:140] + ("…" if len(i["reason"]) > 140 else ""),
     "Updated": i["updated_at"],
 } for i in items]
+st.subheader("Review queue")
 st.dataframe(queue, use_container_width=True, hide_index=True)
 
 left, right = st.columns([3, 2])
 
 with left:
-    st.subheader("Evidence")
+    st.subheader("Item evidence")
     choice = st.selectbox("Open an item", [i["id"] for i in items],
                           format_func=lambda i: next(
                               x["title"] for x in items if x["id"] == i))
@@ -104,20 +106,24 @@ with left:
                     st.json(data)
 
 with right:
-    st.subheader("Fiona decides")
+    st.subheader("Review actions")
     if item:
-        note = st.text_input("Decision note", key=f"note-{item['id']}")
+        st.caption("These actions update the selected item. They do not "
+                   "contact the client.")
+        note = st.text_input("Review note (optional)", key=f"note-{item['id']}")
         c1, c2 = st.columns(2)
-        if c1.button("Accept / close", key=f"acc-{item['id']}"):
+        if item["status"] != "closed" and \
+                c1.button("Close item", key=f"acc-{item['id']}"):
             db.decide(conn, item["id"], "accept", note, "closed")
             conn.commit()
             st.rerun()
-        if c2.button("Reject / reopen", key=f"rej-{item['id']}"):
+        if item["status"] != "open" and \
+                c2.button("Reopen item", key=f"rej-{item['id']}"):
             db.decide(conn, item["id"], "reject", note, "open")
             conn.commit()
             st.rerun()
 
-    st.subheader("Drafts")
+    st.subheader("Follow-up drafts")
     result = st.session_state.pop("approval_result", None)
     if result == "approved":
         st.info("Approved locally. No message was sent.")
@@ -138,7 +144,8 @@ with right:
 
     st.subheader("Activity")
     for e in db.recent_events(conn, 10):
-        st.caption(f"{e['at']} · {e['actor']} · {e['change']}")
+        actor = "accountant" if e["actor"] == "fiona" else e["actor"]
+        st.caption(f"{e['at']} · {actor} · {e['change']}")
 
 auto = st.sidebar.toggle("Live refresh (2s)", value=True)
 if auto:

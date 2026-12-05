@@ -153,7 +153,8 @@ def check(conn, pack: Path) -> None:
             reason = (f"{refs}: implied deduction rate(s) {rates} on "
                       f"{len(wrong_rate)} invoice(s), £{over:,.2f} aggregate "
                       "shortfall against expected net at 20% (negative means "
-                      "more cash than expected). Ask Fiona to verify the "
+                      "more cash than expected). Ask the reviewing accountant "
+                      "to verify the "
                       "contractor's rate and obtain the CIS statements.")
             old = db.get_item(conn, ITEM_RATE)
             db.upsert_item(
@@ -193,7 +194,7 @@ def check(conn, pack: Path) -> None:
             if old is None:
                 db.log(conn, item_id, "checker",
                        f"New account {meta['sort_code']} {meta['account']} not in "
-                       "accounts.json - flagged for Fiona.")
+                       "accounts.json - flagged for accountant review.")
 
     # --- 4. CIS statements now expected, per contractor --------------------
     for short, key in CONTRACTORS.items():
@@ -248,7 +249,8 @@ def check(conn, pack: Path) -> None:
             _set(conn, item_id, "for_fiona",
                  "Sam says this was tiles and adhesive for the Bennett bathroom in "
                  "Norbury. Plausible - HB-0423/HB-0428 bracket the date - but there "
-                 "is no receipt. Fiona to decide whether to accept it or ask for "
+                 "is no receipt. The reviewing accountant can accept the "
+                 "explanation or ask for "
                  "the photo.", source_ref=item_id)
 
     # --- 6. Items the reply did not cover stay open -> follow_up -----------
