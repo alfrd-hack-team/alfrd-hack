@@ -561,6 +561,10 @@ for src, detail in [
     st.sidebar.markdown(f"🟢 **{src}**")
     st.sidebar.caption(detail)
 
+synced = st.session_state.pop("sync_result", None)
+if synced:
+    st.sidebar.success(synced)
+
 staging = PACK_PATH / "this-week" / "hughes"
 candidates = sorted(p for p in staging.rglob("*")
                     if p.is_file()
@@ -582,7 +586,8 @@ if pending:
             except (OSError, ValueError) as exc:
                 st.sidebar.error(f"{name}: {exc}")
         if imported:
-            st.sidebar.success("Synced " + ", ".join(imported))
+            st.session_state["sync_result"] = "Synced " + ", ".join(imported)
+            st.rerun()
 else:
     st.sidebar.caption("All sources up to date.")
 
