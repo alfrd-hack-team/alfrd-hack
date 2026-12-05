@@ -268,27 +268,32 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert any("Fiona Keane" in m.value for m in at.sidebar.markdown)
     sb = at.sidebar.selectbox(key="client-switch")
-    # Home option first, Sam (attention items) next, rest alphabetical
-    assert sb.options[0] == "All client cases"
+    # Inbox option first, Sam (attention items) next, rest alphabetical
+    assert sb.options[0] == "Claim inbox"
     assert sb.options[1].startswith("Sam Hughes")
     assert [o.split(" · ")[0] for o in sb.options[2:]] == [
         "Ellie Marsh", "Helen Carter", "Jordan Lee", "Maya Fernandes"]
     assert "need attention" in sb.format_func("hughes")
 
     assert at.title[0].value == "Last Ask"
+    assert any(h.value == "Claim inbox" for h in at.header)
+    assert any(m.value == "**0 of 5 bank payments matched**"
+               for m in at.markdown)
+    assert any(m.value == "Ask which account received the payment"
+               for m in at.markdown)
     assert not at.dataframe
 
-    # Profile-only client case via card
-    at.button(key="case-larkhall").click().run()
+    # Profile-only client case via the priority dropdown
+    at.sidebar.selectbox(key="client-switch").set_value("larkhall").run()
     assert not at.exception
     assert at.title[0].value == "Maya Fernandes"
     assert any("not enabled for this client" in i.value for i in at.info)
     assert not at.dataframe
 
     at.button(key="back-to-cases").click().run()
-    assert at.title[0].value == "Last Ask"
+    assert any(h.value == "Claim inbox" for h in at.header)
 
-    # Same profile via the priority dropdown - still no Sam details
+    # Same profile via a different dropdown pick - still no Sam details
     at.sidebar.selectbox(key="client-switch").set_value("carter").run()
     assert not at.exception
     assert at.title[0].value == "Helen Carter"
@@ -302,8 +307,9 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert any("missing from the main account" in i.value for i in at.info)
     assert [t.label for t in at.tabs] == [
         "Review queue", "Evidence", "Follow-up drafts", "Activity"]
-    assert any(h.value == "Ask which account received the payment"
-               for h in at.header)
+    assert any(h.value == "Claim review" for h in at.header)
+    assert any(s.value == "Ask which account received the payment"
+               for s in at.subheader)
 
     intake = tmp_path / "intake"
     worker.import_upload(conn, PACK, intake, TRANSCRIPT.name,
@@ -311,8 +317,8 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     at.run()
     assert not at.exception
     assert any("No payments verified yet" in i.value for i in at.info)
-    assert any(h.value == "Wait for the bank statement"
-               for h in at.header)
+    assert any(s.value == "Wait for the bank statement"
+               for s in at.subheader)
 
     worker.import_upload(conn, PACK, intake, THAMESIDE_CSV.name,
                          THAMESIDE_CSV.read_bytes())
@@ -320,7 +326,8 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert any("5 payments matched" in s.value for s in at.success)
     assert any("£578.00 below expected net" in w.value for w in at.warning)
-    assert any(h.value == "Review the CIS deduction" for h in at.header)
+    assert any(s.value == "Review the CIS deduction"
+               for s in at.subheader)
 
     at.button(key="sign-out").click().run()
     assert not at.exception
@@ -356,6 +363,69 @@ def test_app_signin_gate(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert any("Fiona Keane" in m.value for m in at.sidebar.markdown)
     assert any(s.key == "client-switch" for s in at.sidebar.selectbox)
+
+
+def test_app_claim_review_overclaim(conn, tmp_path, monkeypatch):
+    """Partial-evidence state: claim quote shown, unsupported rows marked."""
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.delenv("LAST_ASK_PASSWORD", raising=False)
+    monkeypatch.setattr(sys, "argv", [
+        "app.py", "--db", str(tmp_path / "chase.db"), "--pack", str(PACK),
+        "--intake", str(tmp_path / "intake")])
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.run()
+    at.button(key="demo-sign-in").click().run()
+    at.button(key="case-hughes").click().run()
+
+    # deliver the synthetic reply then the partial statement via demo controls
+    at.button(key="deliver-overclaim").click().run()
+    at.button(key="deliver-partial").click().run()
+    assert not at.exception
+    assert any(h.value == "Claim review" for h in at.header)
+    # Sam's actual claim is quoted, not invented by the UI
+    assert any("paid everything" in t.value.lower() for t in at.text)
+    assert any("1 of 5 payments matched" in w.value for w in at.warning)
+    assert any("does not prove they went unpaid" in w.value
+               for w in at.warning)
+    # the per-invoice table marks the four unsupported claims
+    claim_table = next(
+        d.value for d in at.dataframe if "Bank evidence" in d.value.columns)
+    unsupported = claim_table[
+        claim_table["Bank evidence"] == "No matching bank credit"]
+    assert len(unsupported) == 4
+    assert set(unsupported["Invoice"]) == {
+        "HB-0425", "HB-0430", "HB-0435", "HB-0440"}
+
+    # inspector on an unsupported invoice says exactly what it means
+    at.selectbox(key="claim-invoice").set_value("HB-0425").run()
+    assert not at.exception
+    assert any("does not establish nonpayment" in c.value
+               for c in at.caption)
+
+    # the follow-up draft is visible with a local-approval affordance
+    assert any("Approval is recorded locally" in c.value for c in at.caption)
+    assert any(b.key.startswith("claim-approve-") for b in at.button)
+
+    # delivering the full statement resolves the chase
+    at.button(key="deliver-full").click().run()
+    assert not at.exception
+    assert any("5 payments matched" in s.value for s in at.success)
+    assert any("£578.00 below expected net" in w.value for w in at.warning)
+    assert all(not (b.key or "").startswith("claim-approve") for b in at.button)
+
+    # inspector now shows the real credit on the same invoice
+    at.selectbox(key="claim-invoice").set_value("HB-0425").run()
+    assert not at.exception
+    assert any("1,150.00" in m.value for m in at.markdown)
+    assert any("BRIXMOOR" in t.value for t in at.text)
+
+    # back at the inbox, the same derived model reports the resolved claim
+    at.button(key="back-to-cases").click().run()
+    assert not at.exception
+    assert any(h.value == "Claim inbox" for h in at.header)
+    assert any(m.value == "**5 of 5 bank payments matched**"
+               for m in at.markdown)
+    assert any(m.value == "Review the CIS deduction" for m in at.markdown)
 
 
 def test_approval_refuses_updated_draft(conn, tmp_path):
