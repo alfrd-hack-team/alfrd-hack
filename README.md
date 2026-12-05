@@ -15,6 +15,10 @@ Built for the [ALFRD Hackathon](https://alfrd-hack.vercel.app/) [Chase track](ht
 
 ## Demo
 
+[![Watch the Last Ask demo](assets/demo/last-ask-demo-poster.jpg)](https://www.loom.com/share/1b9fc878ff2c4f9eada4b272b03255de)
+
+▶️ Watch on [Loom](https://www.loom.com/share/1b9fc878ff2c4f9eada4b272b03255de) · or [play the MP4 on GitHub](assets/demo/last-ask-demo.mp4) (GitHub's file viewer plays repo mp4s).
+
 | | |
 |---|---|
 | Demo video | [AI Assistant Prevents Costly Client Chasing](https://www.loom.com/share/1b9fc878ff2c4f9eada4b272b03255de) (Loom) |
