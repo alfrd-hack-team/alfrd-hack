@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/last-ask-logo.png" alt="Last Ask" width="320"></p>
+<p align="center"><img src="assets/brand/last-ask-logo.png" alt="Last Ask · Finality · Clarity" width="520"></p>
 
 # Last Ask
 
