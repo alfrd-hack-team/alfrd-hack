@@ -1,0 +1,76 @@
+code,name,type,default_vat_treatment,notes
+0020,Plant and Machinery - Cost,Fixed Asset,20%,"Roasting, grinding, workshop and commercial equipment"
+0021,Plant and Machinery - Depreciation,Fixed Asset,No VAT,Accumulated depreciation on plant and machinery
+0030,Office and Computer Equipment - Cost,Fixed Asset,20%,"Workstations, laptops, printers and studio equipment"
+0031,Office and Computer Equipment - Depreciation,Fixed Asset,No VAT,Accumulated depreciation on office and computer equipment
+0050,Motor Vehicles - Cost,Fixed Asset,20%,Commercial vans and business vehicles
+0051,Motor Vehicles - Depreciation,Fixed Asset,No VAT,Accumulated depreciation on motor vehicles
+0060,Investment Property Improvements,Fixed Asset,No VAT,Capital improvements and planning/design fees on let property
+1001,Stock and Inventory,Current Asset,No VAT,Closing stock valued at lower of cost (including freight and duty) and NRV
+1100,Trade Debtors,Current Asset,No VAT,"Amounts owed by wholesale, B2B and trade customers"
+1103,Prepayments,Current Asset,No VAT,Expenses paid in advance such as annual insurance policies
+1105,Other Debtors and Agent Balances,Current Asset,No VAT,Amounts held by managing agents or awaiting settlement
+1200,Current Bank Account,Current Asset,No VAT,"Primary business current account (Thameside, Foundry or Hartwell)"
+1201,Second Bank Account,Current Asset,No VAT,Secondary UK business bank account (e.g. Sam's Thameside account)
+1202,USD Bank Account,Current Asset,No VAT,Foreign currency USD account (e.g. Jordan's Creekway FX USD account)
+1205,Business Credit Card,Current Liability,No VAT,"Business credit card control account, cleared monthly by direct debit"
+1210,Cash Float and Petty Cash,Current Asset,No VAT,Market stall change float and cash tin awaiting banking
+1215,Personal Savings Held for Deposit,Current Asset,No VAT,Tenant deposit funds transferred to landlord savings pending scheme protection
+1220,Stripe Clearing Account,Current Asset,No VAT,"Gross Stripe sales less refunds, disputes and fees awaiting payout"
+1221,Shopify Payments Clearing Account,Current Asset,No VAT,"Gross Shopify sales less refunds, chargebacks and fees awaiting payout"
+1222,Etsy Clearing Account,Current Asset,No VAT,"Gross Etsy sales less fees, ads and credits awaiting Monday deposit"
+1223,Card Reader (TillPoint) Clearing Account,Current Asset,No VAT,Market stall card takings net of fees awaiting next-working-day settlement
+2100,Trade Creditors,Current Liability,No VAT,Amounts owed to suppliers
+2109,Accruals,Current Liability,No VAT,Costs incurred in the period not yet invoiced
+2120,Tenant Deposits Held,Current Liability,No VAT,Liability for residential tenant deposits received and required to be protected
+2200,VAT Output Control,Current Liability,No VAT,VAT charged on sales and reverse-charge output VAT (Box 1)
+2201,VAT Input Control,Current Asset,No VAT,"VAT recoverable on purchases, imports and reverse-charge input VAT (Box 4)"
+2202,VAT Liability Control,Current Liability,No VAT,Net quarterly VAT payable to or repayable from HMRC
+2203,Postponed Import VAT Control,Current Liability,No VAT,Postponed VAT accounting control (Box 1 output matched by Box 4 input)
+2210,PAYE and National Insurance Control,Current Liability,No VAT,Monthly PAYE income tax and employee/employer NI payable to HMRC
+2220,Net Wages Control,Current Liability,No VAT,Net salaries payable to employees on last working day
+2230,CIS Suffered,Current Asset,No VAT,Construction Industry Scheme tax deducted by contractors on subcontractor labour
+2250,Corporation Tax Control,Current Liability,No VAT,Estimated and payable corporation tax
+2300,Business Loan,Non-Current Liability,No VAT,Long-term business loan principal balance (e.g. Alderway Business Finance)
+2305,Vehicle Finance / Hire Purchase,Non-Current Liability,No VAT,Finance balance on commercial vehicle (e.g. Kestrel Vehicle Finance)
+2310,Buy-to-Let Mortgages,Non-Current Liability,No VAT,Mortgage principal balances on rental properties
+2320,Director's Loan Account,Current Liability,No VAT,"Amounts owed to or from the company director, including personal items on company card"
+3000,Ordinary Share Capital,Equity,No VAT,Issued share capital for limited companies
+3100,Owner's Capital / Retained Earnings,Equity,No VAT,Accumulated profits brought forward or sole trader/landlord capital introduced
+3200,Owner's Drawings / Personal Transactions,Equity,No VAT,"Sole trader or landlord personal drawings, personal spending and transfers from savings"
+4000,Sales - Standard Rated (20%),Income,20%,"Standard-rated goods, services, hot drinks, online homeware, homeowner building work"
+4001,Sales - Zero Rated (0%),Income,0%,"Zero-rated coffee beans (wholesale, online bags, market stall bean bags)"
+4002,Sales - Export / Outside Scope of UK VAT,Income,0% / Outside Scope,Zero-rated goods exported outside UK (Halfmoon) and B2B services outside UK scope (Parallax)
+4003,Sales - CIS Domestic Reverse Charge,Income,Reverse Charge,Construction services to VAT and CIS registered contractors (customer accounts for VAT)
+4010,Equipment Rental Income,Income,20%,Monthly espresso machine rental billed to wholesale cafes
+4020,Residential Rental Income,Income,Exempt,Gross residential flat rent before managing agent fees and repair deductions
+4030,Freelance Services Income (Non-VAT Registered),Income,No VAT,UK freelance motion design income prior to VAT registration
+4090,"Sales Returns, Refunds and Chargebacks",Income,20%,"Customer refunds, credit notes and card chargebacks reducing net sales"
+5000,Cost of Goods Purchased - Zero Rated,Cost of Sales,0%,Green coffee beans purchased in UK or imported
+5001,Cost of Goods Purchased - Standard Rated,Cost of Sales,20%,"UK stock, prints, builders' merchant materials and resale items"
+5002,Imported Stock Purchases,Cost of Sales,Postponed / C79,"Overseas ceramics, linen and textiles imported for resale"
+5010,Packaging and Labels,Cost of Sales,20%,"Coffee bags, boxes, labels and shipping supplies"
+5020,"Freight, Customs Duty and Couriers",Cost of Sales,0% / 20%,"Import freight, UK Global Tariff customs duty, outbound postage and export couriers"
+5030,Opening / Closing Stock Adjustment,Cost of Sales,No VAT,Movement in stock valuation between accounting periods
+5100,Tool Hire and Site Costs,Cost of Sales,20%,"Hired plant, skips and direct construction job costs"
+6100,Platform and Payment Processing Fees,Overhead,Exempt / Reverse Charge,"Stripe, Shopify Payments, Etsy, TillPoint card fees and chargeback fees"
+6200,Advertising and Marketing,Overhead,20% / Reverse Charge,"Etsy Ads, Offsite Ads, expo pitch fees and promotional spend"
+7000,Gross Wages and Salaries,Overhead,No VAT,Employee gross pay
+7006,Employer National Insurance,Overhead,No VAT,Employer Class 1 secondary NI net of Employment Allowance
+7100,Rent and Workspace,Overhead,Exempt / 20%,"Roastery arch rent (no option to tax), studio rent, coworking desk, market pitch fees"
+7200,"Electricity, Gas and Utilities",Overhead,20%,Roastery and studio energy supplies
+7300,Motor Expenses and Fuel,Overhead,20%,"Van fuel, MOT, servicing, parking and business mileage"
+7400,Travel and Subsistence,Overhead,0% / 20%,"Train fares, business hotels and allowable client travel"
+7500,"Software, Telephone and IT",Overhead,20%,"Subscriptions, mobile phone, accounting and design software"
+7600,Insurance,Overhead,Exempt (IPT),"Business, public liability and landlord insurance including IPT (no recoverable VAT)"
+7610,Letting Agent Management and Setup Fees,Overhead,20% (Non-recoverable),Managing agent percentage fees and tenancy setup charges on residential lets
+7620,Property Repairs and Maintenance,Overhead,20% (Non-recoverable),"Revenue repairs, boiler replacement, gas safety, cleaning and locks on let flats"
+7630,Equipment Repairs and Servicing,Overhead,20%,"Roaster, espresso machine and workshop equipment servicing"
+7650,Accountancy and Professional Fees,Overhead,20%,Keane & Keith monthly accountancy fees
+7700,Stationery and General Office Expenses,Overhead,20%,"Small consumables, printer supplies and miscellaneous business purchases"
+7901,Bank Charges and International Payment Fees,Overhead,Exempt,"Monthly account fees, £9.50 outgoing and £7.00 incoming international transfer fees"
+7902,Foreign Exchange Gains and Losses,Overhead,No VAT,Realised exchange differences between HMRC monthly rate and bank settlement rate
+7905,Loan and Finance Interest,Overhead,Exempt,Interest element of business loan and vehicle finance repayments
+7906,Residential Property Finance Costs (Section 24),Other,Exempt,Buy-to-let mortgage interest restricted to 20% basic-rate tax credit (22% from 2027-28)
+8000,Depreciation Charge,Overhead,No VAT,Periodic depreciation expense on fixed assets
+9998,Suspense Account,Suspense,No VAT,Unidentified transactions pending client clarification (must clear before sign-off)

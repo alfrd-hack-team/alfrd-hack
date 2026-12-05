@@ -1,0 +1,13 @@
+{
+  "periodKey": "26A2",
+  "vatDueSales": 10223.9,
+  "vatDueAcquisitions": 0.0,
+  "totalVatDue": 10223.9,
+  "vatReclaimedCurrPeriod": 4198.7,
+  "netVatDue": 6025.2,
+  "totalValueSalesExVAT": 41139,
+  "totalValuePurchasesExVAT": 21035,
+  "totalValueGoodsSuppliedExVAT": 0,
+  "totalAcquisitionsExVAT": 0,
+  "finalised": true
+}
