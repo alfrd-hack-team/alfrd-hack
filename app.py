@@ -191,7 +191,7 @@ def show_claim_review(conn) -> None:
             st.write(next_draft["text"])
             st.caption("Approval is recorded locally. No message is sent.")
             if next_draft["status"] == "draft":
-                st.button("Recheck + approve locally",
+                st.button("Approve - figures are re-checked first",
                           key=f"claim-approve-{next_draft['id']}",
                           type="primary", on_click=approve_draft,
                           args=(dict(next_draft),))
@@ -205,8 +205,7 @@ def show_claim_review(conn) -> None:
             delta = Decimal(str(anomaly["expected_value"]))
             relation = "below" if delta > 0 else "above"
             st.warning(f"CIS difference: £{abs(delta):,.2f} {relation} "
-                       "expected net. Check the deduction rate before "
-                       "closing.")
+                       "expected net - see the decision card below.")
         if matched:
             with st.expander("Compare expected and actual payments"):
                 inv_sources = {}
@@ -583,6 +582,19 @@ if case not in CLIENTS:
         st.title("Last Ask")
         st.write("The claim inbox for Keane & Keith.")
     st.header("Claim inbox")
+    c = {r["status"]: r["n"] for r in conn.execute(
+        "SELECT status, COUNT(*) n FROM items GROUP BY status")}
+    needing = c.get("for_fiona", 0) + c.get("follow_up", 0)
+    open_ = c.get("open", 0) + c.get("challenged", 0)
+    verified = c.get("verified", 0)
+    parts = []
+    if needing:
+        parts.append(f"{needing} need{'s' if needing == 1 else ''} you")
+    if open_:
+        parts.append(f"{open_} still open")
+    if verified:
+        parts.append(f"{verified} verified")
+    st.caption(" · ".join(parts) if parts else "Nothing to review yet.")
     claim = payment_claim(conn)
     if claim is None:
         st.info("No claims in the inbox yet. Seed the Hughes case to "
@@ -812,7 +824,7 @@ with drafts_tab:
         with st.expander(f"{label} · to {d['to_whom']} · {d['id']}"):
             st.write(d["text"])
             if d["status"] == "draft":
-                st.button("Recheck + approve locally", key=d["id"],
+                st.button("Approve - re-checks first", key=d["id"],
                           on_click=approve_draft, args=(dict(d),))
 
 with activity_tab:
