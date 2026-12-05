@@ -30,10 +30,10 @@ STATUS_BADGE = {
     "withdrawn": "⚫ withdrawn", "closed": "🟢 closed",
 }
 
-st.set_page_config(page_title="Keane & Keith — Sam Hughes chase", layout="wide")
+st.set_page_config(page_title="Last Ask — Keane & Keith", layout="wide")
 conn = db.connect(DB_PATH)
 
-st.title("Sam Hughes — what's still open")
+st.title("Last Ask — Sam Hughes")
 st.caption("Chase agent · Keane & Keith. Every figure links to the file and row "
            "it came from. Fiona decides anything the agent can't prove.")
 
