@@ -122,16 +122,21 @@ def check(conn, pack: Path) -> None:
                  f"{len(matched)} credits found in account {', '.join(accts)}, "
                  "matched to invoices by payment reference.",
                  source_ref=matched[0][4]["evidence_id"])
-            if db.get_draft(conn, f"{ITEM_UNPAID}:ask-account"):
-                conn.execute("UPDATE drafts SET status='withdrawn' WHERE id=?",
-                             (f"{ITEM_UNPAID}:ask-account",))
-            db.log(conn, ITEM_UNPAID, "checker",
-                   "Draft to Sam withdrawn: payments located, question answered.")
+            cur = conn.execute(
+                "UPDATE drafts SET status='withdrawn' WHERE id IN (?, ?) "
+                "AND status IN ('draft', 'approved')",
+                (f"{ITEM_UNPAID}:ask-account", f"{ITEM_UNPAID}:followup"))
+            if cur.rowcount:
+                db.log(conn, ITEM_UNPAID, "checker",
+                       "Drafts to Sam withdrawn: payments located, "
+                       "question answered.")
         elif matched and missing:
             dates = ", ".join(m["ref"] for m in missing)
+            claim_note = (" despite the reply claiming all were paid"
+                          if all_claimed else "")
             _set(conn, ITEM_UNPAID, "follow_up",
-                 f"{len(matched)} payment(s) verified; no credit found for {dates} "
-                 "despite the reply claiming all were paid.",
+                 f"{len(matched)} payment(s) verified; no credit found for "
+                 f"{dates}{claim_note}.",
                  source_ref=matched[0][4]["evidence_id"])
             db.upsert_draft(
                 conn, id=f"{ITEM_UNPAID}:followup", item_id=ITEM_UNPAID,
@@ -147,23 +152,22 @@ def check(conn, pack: Path) -> None:
             over = sum(paid - (inv.total - cis_rate * inv.cis_labour)
                        for _, inv, paid, _ in wrong_rate) * -1
             refs = ", ".join(r for r, *_ in wrong_rate)
-            rates = "/".join(f"{(w * 100):.0f}"
-                             for w in sorted({w[3] for w in wrong_rate}))
+            rates = ", ".join(f"{r:.0%}" for r in
+                              sorted({rate for _, _, _, rate in wrong_rate}))
             src_note = (f" ({Path(rate_src).name})" if rate_src else "")
-            reason = (f"{refs}: implied deduction rate {rates}% on "
-                      f"{len(wrong_rate)} invoices, over-deducted "
-                      f"£{abs(over):,.2f} since October. Sam is registered at "
-                      f"{cis_rate * 100:.0f}%{src_note} - "
-                      "possible HMRC verification failure by Brixmoor. "
-                      "He can reclaim the difference, but needs the CIS "
-                      "statements to prove it.")
+            reason = (f"{refs}: implied deduction rate(s) {rates} on "
+                      f"{len(wrong_rate)} invoice(s), £{over:,.2f} aggregate "
+                      f"shortfall against expected net at {cis_rate:.0%}"
+                      f"{src_note} (negative means more cash than expected). "
+                      "Ask the reviewing accountant to verify the "
+                      "contractor's rate and obtain the CIS statements.")
             old = db.get_item(conn, ITEM_RATE)
             db.upsert_item(
                 conn, id=ITEM_RATE, client=CLIENT,
-                title=f"Brixmoor deducted {rates}% CIS "
-                      f"instead of Sam's registered {cis_rate * 100:.0f}%",
+                title=f"Brixmoor payment differs from expected net at "
+                      f"{cis_rate:.0%} CIS",
                 status="for_fiona", reason=reason,
-                expected_value=f"{abs(over):.2f}",
+                expected_value=f"{over:.2f}",
                 expected_note="; ".join(
                     f"{r}: paid £{p:,.2f} vs expected £{(i.total - cis_rate*i.cis_labour):,.2f}"
                     for r, i, p, _ in wrong_rate),
@@ -172,8 +176,8 @@ def check(conn, pack: Path) -> None:
                               + ([rate_src] if rate_src else []))
             if old is None or old["reason"] != reason:
                 db.log(conn, ITEM_RATE, "checker",
-                       f"Raised: 30% implied rate on {len(wrong_rate)} payments, "
-                       f"£{abs(over):,.2f} over-deducted.")
+                       f"Raised: {rates} implied rate(s), £{over:,.2f} "
+                       "aggregate shortfall against expected net.")
 
     # --- 3. Undisclosed bank accounts --------------------------------------
     known = readers.known_accounts(Path(pack), CLIENT)
@@ -197,7 +201,7 @@ def check(conn, pack: Path) -> None:
             if old is None:
                 db.log(conn, item_id, "checker",
                        f"New account {meta['sort_code']} {meta['account']} not in "
-                       "accounts.json - flagged for Fiona.")
+                       "accounts.json - flagged for accountant review.")
 
     # --- 4. CIS statements now expected, per contractor --------------------
     for short, key in CONTRACTORS.items():
@@ -252,7 +256,8 @@ def check(conn, pack: Path) -> None:
             _set(conn, item_id, "for_fiona",
                  "Sam says this was tiles and adhesive for the Bennett bathroom in "
                  "Norbury. Plausible - HB-0423/HB-0428 bracket the date - but there "
-                 "is no receipt. Fiona to decide whether to accept it or ask for "
+                 "is no receipt. The reviewing accountant can accept the "
+                 "explanation or ask for "
                  "the photo.", source_ref=item_id)
 
     # --- 6. Items the reply did not cover stay open -> follow_up -----------
@@ -264,5 +269,3 @@ def check(conn, pack: Path) -> None:
                  "Sam's reply did not cover the Calloway & Pike statement. "
                  "Chase again - the payment of 23/10/2026 sits in a tax month "
                  "whose statement was due 19/11/2026.")
-
-    conn.commit()
