@@ -134,23 +134,18 @@ def show_rate_decision_card(conn, item) -> None:
                 "since October")
     wrong = [t for t in pays
              if t.get("rate") and Decimal(t["rate"]) != CIS_RATE]
-    line = (f"{len(wrong)} payments since "
-            f"{first_wrong['date'] if first_wrong else '?'} "
-            "were deducted at 30%, not Sam's verified 20%")
+    line = (f"{len(wrong)} payments at 30%, not Sam's verified 20%")
     if email_row:
-        line += " - right after they switched accounts systems"
+        line += " - right after Brixmoor switched systems"
     st.write(line + ".")
     if detail.get("hypothesis"):
         st.info("Likely cause (hypothesis, please check): "
                 + detail["hypothesis"])
     vnum = detail.get("verification") or "his number on file"
-    st.write(f"Suggested fix: Brixmoor re-verifies Sam with HMRC "
-             f"(verification {vnum}) and corrects the £{over:,.2f} "
-             "over-deduction.")
-    st.caption("CIS: tax a contractor deducts from a builder's pay and "
-               "passes to HMRC. Sam is verified for 20%.")
-    st.caption("Sam can reclaim this on his tax return, but sooner if "
-               "Brixmoor corrects it now.")
+    st.write(f"**Fix:** Brixmoor re-verifies Sam with HMRC ({vnum}) and "
+             f"refunds £{over:,.2f}.")
+    st.caption("CIS: tax a contractor deducts and passes to HMRC. Sam can "
+               "reclaim it, sooner if Brixmoor fixes it now.")
 
     draft = db.get_draft(conn, f"{checker.ITEM_RATE}:brixmoor-fix")
     result = st.session_state.pop("fix_result", None)
