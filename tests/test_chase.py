@@ -119,3 +119,43 @@ def test_draft_withdrawn_when_item_resolves(conn, tmp_path):
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "draft"
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "withdrawn"
+
+
+# ------------------------------------------------------------- hostile intake
+
+def test_malformed_files_do_not_crash_intake(conn, tmp_path):
+    """A bad file must log an event and let the rest of the batch through."""
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    header = ("Transaction Date,Transaction Type,Sort Code,Account Number,"
+              "Transaction Description,Debit Amount,Credit Amount,Balance\n")
+    (intake / "bad_date.csv").write_text(
+        header + "not-a-date,BAC,12-34-59,45678123,BRIXMOOR HB-0445,,£abc,1.00\n")
+    (intake / "header_only.csv").write_text(header)
+    (intake / "empty.csv").write_text("")
+    (intake / "notes.md").write_text("# not a bank file\n")
+    done = worker.process_intake(conn, PACK, intake)
+    assert "bad_date.csv:error" in done
+    assert "header_only.csv:empty" in done
+    assert "empty.csv:skipped" in done
+    assert "notes.md:skipped" in done
+    s = statuses(conn)
+    # no phantom undisclosed-account item from the empty statement
+    assert not any(i.startswith("hughes:account:-") for i in s)
+    # seed items untouched by the garbage
+    assert s["hughes:brixmoor:unpaid"] == "challenged"
+
+
+def test_overlapping_statement_does_not_double_count(conn, tmp_path):
+    """A second file with the same transactions must not inflate matches."""
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    shutil.copy(THAMESIDE_CSV, intake / "a.csv")
+    variant = THAMESIDE_CSV.read_text().replace("BRIXMOOR", "BRIXMOOR LTD")
+    (intake / "b.csv").write_text(variant)
+    worker.process_intake(conn, PACK, intake)
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    inv = json.loads(item["detail_json"])["invoices"]
+    assert all(r["status"] == "verified" for r in inv)
+    rate_item = db.get_item(conn, "hughes:brixmoor:deduction-rate")
+    assert rate_item["expected_value"] == pytest.approx(578.00)
