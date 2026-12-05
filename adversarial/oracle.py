@@ -116,9 +116,9 @@ class Oracle:
         seed_item = next(item for item in items if item.id == UNPAID)
         refs = {row["ref"] for row in seed_item.detail["invoices"]}
         self.invoices = [inv for inv in invoices if inv.ref in refs]
-        # This version of person1_rules exposes the registered rate as CIS_RATE.
+        # registered_cis_rate returns (rate, source_path); CIS_RATE is the fallback
         registered_rate = getattr(rules, "registered_cis_rate", None)
-        self.rate = registered_rate(pack) if registered_rate else rules.CIS_RATE
+        self.rate = registered_rate(pack)[0] if registered_rate else rules.CIS_RATE
         self.nets = {
             inv.ref: (inv.total - self.rate * inv.cis_labour).quantize(
                 Decimal("0.01"), rounding=ROUND_HALF_UP)

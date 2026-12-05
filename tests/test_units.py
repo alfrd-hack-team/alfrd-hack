@@ -19,10 +19,10 @@ import person1_rules as p1
 
 def test_implied_rate():
     assert checker._implied_rate(Decimal("1400"), Decimal("1120"),
-                                 Decimal("1400")) == Decimal("0.20")
-    # rounding: over-100% or nonsense inputs still return a Decimal, not crash
+                                 Decimal("1400")) == Decimal("0.2")
+    # exact ratio - callers quantize for display
     assert checker._implied_rate(Decimal("100"), Decimal("50"),
-                                 Decimal("3")) == Decimal("16.67")
+                                 Decimal("3")) == Decimal("50") / Decimal("3")
 
 
 def test_implied_rate_no_labour():
@@ -43,13 +43,17 @@ def test_tax_month_end_parity(day, expected):
     assert p1.tax_month_end(day) == expected
 
 
-def test_find_payment():
+def test_find_payments():
     bank = [{"amount": "100.00", "description": "BRIXMOOR HB-0420", "date": "x"},
-            {"amount": "-5.00", "description": "CARD HB-0425", "date": "y"}]
-    assert checker._find_payment(bank, "HB-0420")["description"].endswith("HB-0420")
-    # debit lines are never payments even when they quote a ref
-    assert checker._find_payment(bank, "HB-0425") is None
-    assert checker._find_payment(bank, "HB-9999") is None
+            {"amount": "-5.00", "description": "CARD HB-0425", "date": "y"},
+            {"amount": "7.00", "description": "BRIXMOOR HB-0420X", "date": "z"}]
+    hits = checker._find_payments(bank, "HB-0420")
+    assert len(hits) == 1 and hits[0]["description"].endswith("HB-0420")
+    # exact ref token: HB-0420X must not match HB-0420
+    assert not checker._find_payments(bank, "HB-9999")
+    # debits still surface from _find_payments; _credits does the sign filter
+    debits = checker._find_payments(bank, "HB-0425")
+    assert debits and not checker._credits(debits)
 
 
 # ------------------------------------------------------------- system-change email
