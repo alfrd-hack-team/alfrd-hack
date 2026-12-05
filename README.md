@@ -12,7 +12,7 @@ Showcase: yes
 
 **Who did what**
 - **Shanel:** Frontend
-- **Pushkar and Isabella:** Frontend and adversarial layer
+- **Pushkar and Isabella:** Backend and adversarial layer
 - **Artem:** Finance logic and setup
 
 [Setup and demo instructions](RUNBOOK.md)
