@@ -52,8 +52,19 @@ def show_payment_outcome(conn) -> None:
     matched = [row for row in rows if row.get("status") == "verified"]
     reply = bool(db.evidence_where(conn, kind="transcript",
                                    client=checker.CLIENT))
-    st.subheader("Payment chase | Brixmoor")
     ask = db.get_draft(conn, f"{checker.ITEM_UNPAID}:ask-account")
+    anomaly = db.get_item(conn, checker.ITEM_RATE)
+    if anomaly and anomaly["status"] == "for_fiona":
+        headline = "Review the CIS deduction"
+    elif len(matched) == len(rows):
+        headline = "Payment evidence complete"
+    elif reply or matched:
+        headline = ("Get the missing statement lines" if matched
+                    else "Wait for the bank statement")
+    else:
+        headline = "Ask which account received the payment"
+    st.header(headline)
+    st.caption("Brixmoor payment chase")
     if len(matched) == len(rows):
         if ask and ask["status"] == "withdrawn":
             st.success(f"Payment chase withdrawn: {len(matched)} payments "
@@ -69,12 +80,15 @@ def show_payment_outcome(conn) -> None:
     else:
         st.info(f"{len(rows)} payments are missing from the main account. "
                 "Check the draft before contacting anyone.")
-    anomaly = db.get_item(conn, checker.ITEM_RATE)
-    if anomaly and anomaly["expected_value"]:
+    if anomaly and anomaly["expected_value"] \
+            and anomaly["status"] == "for_fiona":
         delta = Decimal(str(anomaly["expected_value"]))
         relation = "below" if delta > 0 else "above"
         st.warning(f"CIS difference: £{abs(delta):,.2f} {relation} expected "
                    "net. Check the deduction rate before closing.")
+    if not matched and not reply and ask and ask["status"] == "draft":
+        st.caption("Review the prepared question in Follow-up drafts before "
+                   "contacting the client.")
     if matched:
         with st.expander("Compare expected and actual payments"):
             table = []
@@ -91,7 +105,7 @@ def show_payment_outcome(conn) -> None:
                     "Amount below expected": f"£{expected - paid:,.2f}",
                     "Bank source": source,
                 })
-            st.dataframe(table, use_container_width=True, hide_index=True)
+            st.dataframe(table, width="stretch", hide_index=True)
 
 CLIENTS = {
     "hughes": ("Sam Hughes", "Hughes Build & Renovate"),
@@ -148,27 +162,29 @@ def client_priority(conn):
 
 
 STATUS_BADGE = {
-    "open": "🔴 open", "challenged": "🟠 challenged", "asked": "🟡 asked",
-    "follow_up": "🟡 follow-up", "expected": "⚪ expected",
-    "claimed_no_evidence": "🟠 claimed, no evidence",
-    "for_fiona": "🟣 Needs accountant review", "verified": "🟢 verified",
-    "withdrawn": "⚫ withdrawn", "closed": "🟢 closed",
+    "open": "Open", "challenged": "Challenged", "asked": "Asked",
+    "follow_up": "Follow-up", "expected": "Expected",
+    "claimed_no_evidence": "Claimed, no evidence",
+    "for_fiona": "Needs accountant review", "verified": "Verified",
+    "withdrawn": "Withdrawn", "closed": "Closed",
 }
 
 st.set_page_config(page_title="Last Ask | Review workspace", layout="wide")
+st.html(ROOT / "ui" / "workspace.css")
 
 # Single-account sign-in for the local demo - not a production auth system.
 if not st.session_state.get("accountant_signed_in"):
-    st.caption("KEANE & KEITH / PRACTICE WORKSPACE")
     st.title("Last Ask")
     st.caption("Keane & Keith | Accountant workspace")
-    st.subheader("Sign in")
+    st.header("Sign in")
     password = os.environ.get("LAST_ASK_PASSWORD")
     if password:
         with st.form("sign_in"):
-            email = st.text_input("Work email", key="login_email")
+            email = st.text_input("Work email", key="login_email",
+                                  autocomplete="username")
             entered = st.text_input("Password", type="password",
-                                    key="login_password")
+                                    key="login_password",
+                                    autocomplete="current-password")
             submitted = st.form_submit_button("Sign in", type="primary")
         if submitted:
             email_ok = email.strip().casefold() == FIONA_EMAIL
@@ -179,8 +195,8 @@ if not st.session_state.get("accountant_signed_in"):
                 st.rerun()
             st.error("That email and password do not match.")
     else:
-        st.info("Local demo mode. Continue as Fiona without a password. "
-                "Do not use this mode with real client data.")
+        st.info("Use synthetic data only. Demo sign-in does not ask for a "
+                "password.")
         if st.button("Continue as Fiona Keane", key="demo-sign-in",
                      type="primary"):
             st.session_state["accountant_signed_in"] = True
@@ -216,21 +232,18 @@ if st.sidebar.toggle("Self-play (experimental)", value=False, key="selfplay-togg
 
 case = st.session_state.get("active_case")
 if case not in CLIENTS:
-    st.caption("KEANE & KEITH / PRACTICE WORKSPACE")
     st.title("Last Ask")
-    st.subheader("Client cases")
-    st.write("Choose a client to review their case, evidence and follow-ups.")
-    entries = list(CLIENTS.items())
-    for start in range(0, len(entries), 2):
-        for column, (slug, (name, practice)) in zip(
-                st.columns(2), entries[start:start + 2]):
-            with column, st.container(border=True):
-                st.markdown(f"**{practice}**")
-                st.caption(client_labels[slug].split(" · ", 1)[1]
-                           if slug == checker.CLIENT else "Case overview only")
+    st.caption("Keane & Keith practice workspace")
+    st.header("Client cases")
+    st.write("Clients needing attention appear first.")
+    with st.container(key="client_register"):
+        for slug in ordered:
+            name, practice = CLIENTS[slug]
+            with st.container(key=f"register_{slug}"):
+                st.markdown(f"**{name}**")
+                st.caption(f"{practice} · {client_labels[slug].split(' · ', 1)[1]}")
                 st.button(f"Open {name}", key=f"case-{slug}",
-                          type="primary" if slug == checker.CLIENT
-                          else "secondary", width="stretch",
+                          type="primary" if slug == checker.CLIENT else "tertiary",
                           on_click=open_case, args=(slug,))
     st.stop()
 
@@ -246,41 +259,51 @@ if case != checker.CLIENT:
 
 st.caption("Demo mode: messaging is simulated. Uploaded evidence is "
            "processed live.")
-st.subheader("Add evidence")
-with st.form("evidence_upload", clear_on_submit=True):
-    upload = st.file_uploader("Reply transcript (.txt) or bank statement (.csv)",
-                              type=["txt", "csv"])
-    submit = st.form_submit_button("Import and recheck", type="primary")
-if submit:
-    st.session_state.pop("last_import", None)
-    if upload is None:
-        st.warning("Choose a file first.")
-    else:
-        try:
-            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
-                                        upload.name, upload.getvalue())
-        except (OSError, ValueError) as exc:
-            st.error(str(exc))
+outcome = st.container(key="next_action")
+st.header("Case file")
+queue_tab, evidence_tab, drafts_tab, activity_tab = st.tabs(
+    ["Review queue", "Evidence", "Follow-up drafts", "Activity"])
+
+with evidence_tab:
+    st.subheader("Add evidence")
+    st.caption("Import a client reply or statement if it has not arrived "
+               "automatically.")
+    with st.form("evidence_upload", clear_on_submit=True):
+        upload = st.file_uploader(
+            "Reply transcript (.txt) or bank statement (.csv)",
+            type=["txt", "csv"])
+        submit = st.form_submit_button("Import and recheck", type="primary")
+    if submit:
+        st.session_state.pop("last_import", None)
+        if upload is None:
+            st.warning("Choose a file first.")
         else:
-            st.session_state["last_import"] = (upload.name, kind)
-if "last_import" in st.session_state:
-    name, kind = st.session_state["last_import"]
-    if kind == "transcript":
-        st.success(f"{name}: reply recorded. A reply does not verify "
-                   "payments.")
-    elif kind == "bank_csv":
-        st.success(f"{name}: bank statement imported. The review queue was "
-                   "rechecked.")
-    elif kind == "duplicate":
-        st.info(f"{name}: already imported.")
-    else:
-        st.warning(f"{name}: no evidence imported ({kind}).")
+            try:
+                kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                            upload.name, upload.getvalue())
+            except (OSError, ValueError) as exc:
+                st.error(str(exc))
+            else:
+                st.session_state["last_import"] = (upload.name, kind)
+    if "last_import" in st.session_state:
+        name, kind = st.session_state["last_import"]
+        if kind == "transcript":
+            st.success(f"{name}: reply recorded. A reply does not verify "
+                       "payments.")
+        elif kind == "bank_csv":
+            st.success(f"{name}: bank statement imported. The review queue "
+                       "was rechecked.")
+        elif kind == "duplicate":
+            st.info(f"{name}: already imported.")
+        else:
+            st.warning(f"{name}: no evidence imported ({kind}).")
 
-show_payment_outcome(conn)
+with outcome:
+    show_payment_outcome(conn)
 
-items = db.all_items(conn)
+items = sorted(db.all_items(conn),
+               key=lambda i: (i["expected_value"] or 0), reverse=True)
 last = conn.execute("SELECT MAX(at) AS m FROM events").fetchone()["m"]
-st.caption(f"Last activity: {last or '—'} · {len(items)} items")
 
 badge = lambda s: STATUS_BADGE.get(s, s)
 queue = [{
@@ -289,17 +312,22 @@ queue = [{
     "Why": i["reason"][:140] + ("…" if len(i["reason"]) > 140 else ""),
     "Updated": i["updated_at"],
 } for i in items]
-st.subheader("Review queue")
-st.dataframe(queue, use_container_width=True, hide_index=True)
-
-left, right = st.columns([3, 2])
-
-with left:
-    st.subheader("Item evidence")
+with queue_tab:
+    st.subheader("Open and completed items")
+    if queue:
+        st.dataframe(queue, width="stretch", hide_index=True)
+    else:
+        st.info("No review items yet. Seed the case before importing evidence.")
+    st.caption(f"Last activity: {last or '—'} · {len(items)} items")
     choice = st.selectbox("Open an item", [i["id"] for i in items],
                           format_func=lambda i: next(
                               x["title"] for x in items if x["id"] == i))
-    item = db.get_item(conn, choice)
+
+item = db.get_item(conn, choice)
+
+with evidence_tab:
+    st.subheader("Selected item evidence")
+    st.caption("Choose an item in Review queue to see its sources here.")
     if item:
         st.markdown(f"**{item['title']}** — {badge(item['status'])}")
         st.write(item["reason"])
@@ -308,29 +336,31 @@ with left:
         detail = json.loads(item["detail_json"])
         if detail.get("invoices"):
             st.markdown("**Invoice check**")
-            st.dataframe(detail["invoices"], use_container_width=True,
+            st.dataframe(detail["invoices"], width="stretch",
                          hide_index=True)
         if detail.get("withdrawn_draft"):
             w = detail["withdrawn_draft"]
             st.markdown(f"~~Draft to {w['to']}: {w['text']}~~  *(withdrawn)*")
-        for eid in json.loads(item["evidence_ids"]):
-            e = db.evidence_by_id(conn, eid)
-            if e is None:
-                st.markdown(f"- `{eid}`")
-                continue
-            data = json.loads(e["data_json"])
-            with st.expander(f"{e['kind']} · {e['source_file']} {e['source_ref']}"):
-                if e["kind"] == "bank_line":
-                    st.code(f"{data.get('date')}  {data.get('description')}  "
-                            f"£{data.get('amount')}  "
-                            f"({data.get('sort_code')} {data.get('account')})")
-                elif e["kind"] == "transcript":
-                    st.write(data.get("text", ""))
-                    st.json(data.get("claims", []))
-                else:
-                    st.json(data)
+        with st.container(key="reference_detail"):
+            for eid in json.loads(item["evidence_ids"]):
+                e = db.evidence_by_id(conn, eid)
+                if e is None:
+                    st.markdown(f"- `{eid}`")
+                    continue
+                data = json.loads(e["data_json"])
+                with st.expander(f"{e['kind']} · {e['source_file']} "
+                                 f"{e['source_ref']}"):
+                    if e["kind"] == "bank_line":
+                        st.code(f"{data.get('date')}  {data.get('description')}  "
+                                f"£{data.get('amount')}  "
+                                f"({data.get('sort_code')} {data.get('account')})")
+                    elif e["kind"] == "transcript":
+                        st.write(data.get("text", ""))
+                        st.json(data.get("claims", []))
+                    else:
+                        st.json(data)
 
-with right:
+with queue_tab:
     st.subheader("Review actions")
     if item:
         st.caption("These actions update the selected item. They do not "
@@ -348,7 +378,7 @@ with right:
             conn.commit()
             st.rerun()
 
-    st.subheader("Follow-up drafts")
+with drafts_tab:
     result = st.session_state.pop("approval_result", None)
     if result == "approved":
         st.info("Approved locally. No message was sent.")
@@ -358,19 +388,41 @@ with right:
     elif result:
         st.info(f"Recheck result: {result}. No message was sent.")
     for d in db.drafts_for(conn):
-        label = {"draft": "🟡 draft", "sent": "🟢 sent",
-                 "withdrawn": "⚫ withdrawn", "superseded": "🟠 superseded",
-                 "approved": "🟢 approved"}.get(d["status"], d["status"])
+        label = {"draft": "Draft", "sent": "Sent",
+                 "withdrawn": "Withdrawn", "superseded": "Superseded",
+                 "approved": "Approved"}.get(d["status"], d["status"])
         with st.expander(f"{label} · to {d['to_whom']} · {d['id']}"):
             st.write(d["text"])
             if d["status"] == "draft":
                 st.button("Recheck + approve locally", key=d["id"],
                           on_click=approve_draft, args=(dict(d),))
 
-    st.subheader("Activity")
+with activity_tab:
     for e in db.recent_events(conn, 10):
         actor = "accountant" if e["actor"] == "fiona" else e["actor"]
         st.caption(f"{e['at']} · {actor} · {e['change']}")
+
+st.sidebar.subheader("Deliver client files")
+st.sidebar.caption("Simulates Sam's reply arriving: staged files are imported "
+                   "and rechecked instantly, the same path as uploads and the "
+                   "terminal intake/ watcher.")
+staging = PACK_PATH / "this-week" / "hughes"
+candidates = sorted(p for p in staging.rglob("*") if p.is_file()) \
+    if staging.exists() else []
+pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
+choices = {p.name: p for p in pending}
+picked = st.sidebar.multiselect("Pending client files", list(choices))
+if st.sidebar.button("Deliver and recheck", disabled=not picked):
+    imported = []
+    for name in picked:
+        try:
+            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                        name, choices[name].read_bytes())
+            imported.append(f"{name} ({kind})")
+        except (OSError, ValueError) as exc:
+            st.sidebar.error(f"{name}: {exc}")
+    if imported:
+        st.sidebar.success("Imported " + ", ".join(imported))
 
 st.sidebar.caption("Uploads run the checker directly; the terminal file "
                    "watcher remains optional for folder drops. Refresh by "
