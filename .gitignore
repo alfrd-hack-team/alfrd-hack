@@ -1,0 +1,11 @@
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+chase.db
+chase.db-*
+keane-keith-pack-full/
+intake/*
+!intake/.gitkeep

@@ -1,0 +1,121 @@
+"""End-to-end tests for the chase backend (person 2 scope, plan section 7).
+
+Run from the repo root:  .venv/bin/python -m pytest -q tests
+"""
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from conftest import PACK, ROOT
+from chase import checker, db, worker
+
+THIS_WEEK = PACK / "this-week/hughes"
+TRANSCRIPT = THIS_WEEK / "transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt"
+THAMESIDE_CSV = THIS_WEEK / "bank/Statement_2026-09-01_2026-11-30.csv"
+OVERCLAIM = Path(__file__).parent / "sam_overclaim"
+
+
+@pytest.fixture()
+def conn(tmp_path):
+    c = db.connect(tmp_path / "chase.db")
+    worker.seed(c, PACK)
+    yield c
+    c.close()
+
+
+def ingest(conn, tmp_path, *files):
+    intake = tmp_path / "intake"
+    intake.mkdir(exist_ok=True)
+    for f in files:
+        shutil.copy(f, intake / Path(f).name)
+    return worker.process_intake(conn, PACK, intake)
+
+
+def statuses(conn):
+    return {i["id"]: i["status"] for i in db.all_items(conn)}
+
+
+# ------------------------------------------------------------- seed (steps 1-3)
+
+def test_seed_items(conn):
+    s = statuses(conn)
+    assert s["hughes:brixmoor:unpaid"] == "challenged"
+    assert s["hughes:card:hug-bank-202610-0034"] == "open"
+    assert s["hughes:cis:calloway-pike:2026-11"] == "open"
+
+
+# ------------------------------------------------------------- this-week ingest
+
+def test_second_account_ingest(conn, tmp_path):
+    ingest(conn, tmp_path, THAMESIDE_CSV)
+    lines = [json.loads(e["data_json"]) for e in
+             db.evidence_where(conn, kind="bank_line")
+             if "12-34-59" == json.loads(e["data_json"]).get("sort_code", "")]
+    brix = [l for l in lines if "BRIXMOOR" in l["description"]]
+    assert len(brix) == 5
+    assert sum(float(l["amount"]) for l in brix) == pytest.approx(5346.00)
+    assert statuses(conn)["hughes:account:12-34-59-45678123"] == "for_fiona"
+
+
+def test_full_run_final_state(conn, tmp_path):
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    s = statuses(conn)
+    assert s["hughes:brixmoor:unpaid"] == "verified"
+    assert s["hughes:brixmoor:deduction-rate"] == "for_fiona"
+    assert s["hughes:account:12-34-59-45678123"] == "for_fiona"
+    assert s["hughes:card:hug-bank-202610-0034"] == "for_fiona"
+    assert s["hughes:cis:calloway-pike:2026-11"] == "follow_up"
+    assert s["hughes:cis:brixmoor:2026-11"] == "follow_up"
+    # month to 05/12 is not due until 19/12 -> expected, not chased
+    assert s["hughes:cis:brixmoor:2026-12"] == "expected"
+
+
+def test_rates_and_overdeduction(conn, tmp_path):
+    ingest(conn, tmp_path, THAMESIDE_CSV)
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    inv = {r["ref"]: r for r in json.loads(item["detail_json"])["invoices"]}
+    assert inv["HB-0420"]["implied_rate"] == "0.20"
+    for ref in ("HB-0425", "HB-0430", "HB-0435", "HB-0440"):
+        assert inv[ref]["implied_rate"] == "0.30", ref
+    rate_item = db.get_item(conn, "hughes:brixmoor:deduction-rate")
+    assert rate_item["expected_value"] == pytest.approx(578.00)
+
+
+def test_idempotent_ingest(conn, tmp_path):
+    """Re-ingesting the same files must not duplicate evidence, items or drafts.
+
+    The events table is an audit log, so a "skipped duplicate" entry is allowed.
+    """
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    before = db.counts(conn)
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    after = db.counts(conn)
+    for table in ("evidence", "items", "drafts", "decisions"):
+        assert after[table] == before[table], table
+
+
+# ------------------------------------------------------------- overclaim fixture
+
+def test_overclaim(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "transcript_overclaim.txt",
+           OVERCLAIM / "Statement_partial.csv")
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    inv = {r["ref"]: r for r in json.loads(item["detail_json"])["invoices"]}
+    assert inv["HB-0420"]["status"] == "verified"
+    for ref in ("HB-0425", "HB-0430", "HB-0435", "HB-0440"):
+        assert inv[ref]["status"] == "claimed_no_evidence", ref
+    assert item["status"] == "follow_up"
+    draft = db.get_draft(conn, "hughes:brixmoor:unpaid:followup")
+    assert draft is not None
+    for ref in ("HB-0425", "HB-0430", "HB-0435", "HB-0440"):
+        assert ref in draft["text"]
+
+
+# ------------------------------------------------------------- draft recheck
+
+def test_draft_withdrawn_when_item_resolves(conn, tmp_path):
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "draft"
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "withdrawn"

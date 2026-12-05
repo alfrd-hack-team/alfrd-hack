@@ -1,0 +1,63 @@
+# What's Still Open — a chase agent for Keane & Keith
+
+Team: [TEAM NAME] · Track: **Agents in the Middle (Alfrd × Cognition)** · Route: **Chase**, reached Level 2 (replies are ingested and re-checked; one conflict goes to Fiona — a Level 3 behaviour) · Client: **Sam Hughes (`hughes`)**
+
+**Demo video:** [LOOM/YOUTUBE LINK]
+
+When Sam's records have gaps, Tom needs the right question asked and the answer checked, so Fiona can sign off knowing what is proven and what is not. The agent finds the gaps in Sam's quarter, works out what each missing figure should be, challenges its own chase before asking anyone, then processes his voice-note reply and the surprise bank file he sends — and leaves Fiona only the decisions that need a person.
+
+## One result a judge can verify
+
+`HB-0425`: invoice £1,600.00, CIS labour £1,500.00, so expected net £1,300.00 at Sam's registered 20% CIS rate. The payment found in the undisclosed Thameside account is **£1,150.00 on 16/10/2026** (`this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv`, row 15) — an implied deduction rate of **30%**. Across the four payments since October, Sam was over-deducted **£578.00**. The agent flags the rate anomaly, the undisclosed account, and the still-missing CIS statements to Fiona instead of booking them.
+
+## The first incomplete case sent to a person
+
+The Brixmoor deduction rate: the money was found, but 30% was deducted instead of Sam's verified 20% — a possible HMRC verification failure by the contractor. The agent can't confirm why, so it goes to Fiona with the invoice, payment and calculation side by side.
+
+## How to run it
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m chase.worker --pack keane-keith-pack-full --db chase.db   # watches intake/
+.venv/bin/streamlit run app.py                                              # Fiona's review page
+```
+
+Then drop `this-week/hughes/transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt` and `this-week/hughes/bank/Statement_2026-09-01_2026-11-30.csv` into `intake/` and watch the queue update. Tests: `.venv/bin/python -m pytest -q tests` (7 tests: seed gaps, second-account ingest, implied rates, final state, idempotent re-import, the overclaim fixture, draft withdrawal).
+
+## What we built today
+
+- `person1_rules/` — gap-finding, expected values and challenge rules (steps 1–3)
+- `chase/` — SQLite store with hash-based duplicate detection, intake worker, Format A CSV reader (maps columns by header name), keyword claim extraction, cross-checker, draft recheck-before-send
+- `app.py` — Fiona's review page: queue, evidence panel (file + row), decisions, drafts, activity log
+- `tests/` — pytest suite including `tests/sam_overclaim/`, a labelled fixture where Sam claims he was paid in full but only one of five payments exists
+
+## What we reused
+
+- **Keane & Keith synthetic data, Alfrd** (CC BY 4.0) — client files, starter bank lines (`starter/data/bank_lines.jsonl`), formats and calendar rules
+- The pack's MIT-licensed Python starter for the common bank-line shape and source references
+
+## What is mocked or role-played
+
+- The voice conversation with "Sam" is a teammate role-playing him through an ElevenLabs agent — labelled as such in the video. The transcript it produces is processed for real by the same intake path as Sam's real voice note.
+- `tests/sam_overclaim/` is a synthetic test fixture, not client data.
+- No messages are sent to real accounts; drafts are approved in the UI only.
+
+## Access boundaries
+
+- Client files are read-only; new evidence lands only via `intake/`.
+- Outgoing messages are drafts until a person approves, and every draft is re-checked against the evidence before it can be marked sent.
+- The voice agent is given only the open questions, never raw bank files.
+- Keys live in `.env` (see `.env.example`), never in the repo or recordings.
+
+## Team contributions
+
+- [Person 1] — gap rules, expected values, challenge step and their tests (`person1_rules/`)
+- [Person 2] — store, worker, intake readers, checker and e2e tests (`chase/`, `tests/`)
+- [Person 3] — Fiona's review page and the demo path (`app.py`)
+- [Person 4] — ElevenLabs voice agent, demo script and narration
+
+## How we used Devin
+
+We used Devin to explore the data pack and to build the chase backend (`chase/`), the review page and the end-to-end tests against person-1's rules. We reviewed each change against the plan's ground-truth figures and ran the test suite ourselves. See `DEVIN.md` for details.
+
+Showcase: yes

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(git remote)",
+      "Exec(gh repo)",
+      "Exec(gh api)",
+      "Exec(base64)"
+    ]
+  }
+}
