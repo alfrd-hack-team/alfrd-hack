@@ -7,6 +7,7 @@ the queue update live.
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -147,6 +148,21 @@ with right:
     for e in db.recent_events(conn, 10):
         actor = "accountant" if e["actor"] == "fiona" else e["actor"]
         st.caption(f"{e['at']} · {actor} · {e['change']}")
+
+st.sidebar.subheader("Deliver client files")
+st.sidebar.caption("Simulates Sam's reply arriving. Files go into intake/ and "
+                   "the running worker ingests them - same path as a real drop.")
+staging = PACK_PATH / "this-week" / "hughes"
+candidates = sorted(p for p in staging.rglob("*") if p.is_file()) \
+    if staging.exists() else []
+pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
+choices = {p.name: p for p in pending}
+picked = st.sidebar.multiselect("Pending client files", list(choices))
+if st.sidebar.button("Deliver to intake", disabled=not picked):
+    INTAKE_PATH.mkdir(exist_ok=True)
+    for name in picked:
+        shutil.copy(choices[name], INTAKE_PATH / name)
+    st.sidebar.success(f"Delivered {len(picked)} file(s) - watch the queue.")
 
 auto = st.sidebar.toggle("Live refresh (2s)", value=True)
 if auto:
