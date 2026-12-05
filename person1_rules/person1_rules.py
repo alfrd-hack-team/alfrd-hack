@@ -178,11 +178,29 @@ class Item:
     detail: dict = field(default_factory=dict)
 
 
-def expected_net(inv: Invoice) -> tuple[Decimal, str]:
-    """Step 2: expected payment = invoice total minus 20% CIS on the labour element."""
+def registered_cis_rate(pack: Path) -> tuple[Decimal, str | None]:
+    """Read the client's CIS deduction rate from their HMRC registration letter.
+
+    Returns (rate, source_path). Falls back to the standard 20% with no source
+    if the letter is missing or unreadable.
+    """
+    hmrc_dir = pack / f"clients/{CLIENT}/hmrc"
+    for p in sorted(hmrc_dir.glob("HMRC_CIS_Registration_*.pdf")) if hmrc_dir.exists() else []:
+        try:
+            m = re.search(r"standard rate of (\d+)%", pdf_text(p))
+        except Exception as e:
+            print(f"warning: could not parse {p.name}: {e}", file=sys.stderr)
+            continue
+        if m:
+            return Decimal(m.group(1)) / 100, str(p.relative_to(pack))
+    return CIS_RATE, None
+
+
+def expected_net(inv: Invoice, rate: Decimal = CIS_RATE) -> tuple[Decimal, str]:
+    """Step 2: expected payment = invoice total minus CIS on the labour element."""
     labour = inv.cis_labour or Decimal("0")
-    net = (inv.total - CIS_RATE * labour).quantize(PENNY, ROUND_HALF_UP)
-    return net, f"£{inv.total:,.2f} - 20% x £{labour:,.2f} labour = £{net:,.2f} (estimate)"
+    net = (inv.total - rate * labour).quantize(PENNY, ROUND_HALF_UP)
+    return net, f"£{inv.total:,.2f} - {rate * 100:.0f}% x £{labour:,.2f} labour = £{net:,.2f} (estimate)"
 
 
 def tax_month_end(day: date) -> date:
@@ -193,7 +211,8 @@ def tax_month_end(day: date) -> date:
     return nxt
 
 
-def find_gaps(invoices, statements, bank, receipts, trade_dates) -> list[Item]:
+def find_gaps(invoices, statements, bank, receipts, trade_dates,
+              cis_rate: Decimal = CIS_RATE) -> list[Item]:
     items: list[Item] = []
     credits = [b for b in bank if b.amount > 0]
 
@@ -209,7 +228,7 @@ def find_gaps(invoices, statements, bank, receipts, trade_dates) -> list[Item]:
                 unpaid.append(inv)
         if unpaid:
             last_paid = max((c.date for c in credits if short.split()[0].upper() in c.description.upper()), default=None)
-            total_expected = sum(expected_net(i)[0] for i in unpaid)
+            total_expected = sum(expected_net(i, cis_rate)[0] for i in unpaid)
             items.append(Item(
                 id=f"{CLIENT}:{short.lower().replace(' & ', '-')}:unpaid",
                 client=CLIENT,
@@ -217,12 +236,12 @@ def find_gaps(invoices, statements, bank, receipts, trade_dates) -> list[Item]:
                 status="open",
                 reason=f"No {short} credit in the Foundry account after {last_paid:%d/%m/%Y}." if last_paid else "No credits found.",
                 expected_value=f"{total_expected:.2f}",
-                expected_note="; ".join(f"{i.ref}: {expected_net(i)[1]}" for i in unpaid),
+                expected_note="; ".join(f"{i.ref}: {expected_net(i, cis_rate)[1]}" for i in unpaid),
                 evidence=[i.source for i in unpaid],
                 draft_to=short,
                 draft_text=f"Could you confirm payment of invoices {', '.join(i.ref for i in unpaid)}?",
                 detail={"invoices": [{"ref": i.ref, "date": i.date.isoformat(), "total": f"{i.total:.2f}",
-                                      "cis_labour": f"{i.cis_labour:.2f}", "expected_net": f"{expected_net(i)[0]:.2f}"}
+                                      "cis_labour": f"{i.cis_labour:.2f}", "expected_net": f"{expected_net(i, cis_rate)[0]:.2f}"}
                                      for i in unpaid]},
             ))
 
@@ -272,10 +291,20 @@ def challenge(items: list[Item], statements: list[CisStatement], bank: list[Bank
                 if l.ref in refs and l.pay_date and l.ref not in credit_text]
         if hits:
             s, l = hits[0]
+            expected = {r["ref"]: Decimal(r["expected_net"])
+                        for r in item.detail.get("invoices", [])}
+            amount_note = ""
+            if l.net_paid is not None and l.ref in expected:
+                if l.net_paid == expected[l.ref]:
+                    amount_note = (f" at £{l.net_paid:,.2f} - exactly the "
+                                   f"{CIS_RATE * 100:.0f}% net we expected")
+                else:
+                    amount_note = (f" at £{l.net_paid:,.2f} against the "
+                                   f"£{expected[l.ref]:,.2f} we expected")
             item.status = "challenged"
             item.reason += (f" Challenge: {s.contractor}'s CIS statement for the month ended "
                             f"{s.tax_month_end:%d/%m/%Y} shows {l.ref} paid on {l.pay_date:%d/%m/%Y}"
-                            f" (£{l.net_paid:,.2f}), but it is not in the Foundry account."
+                            f"{amount_note}, but it is not in the Foundry account."
                             f" The money was probably paid into another account.")
             item.evidence.append(s.source)
             item.detail["withdrawn_draft"] = {"to": item.draft_to, "text": item.draft_text}
@@ -290,7 +319,14 @@ def run(pack: Path) -> list[Item]:
     invoices = read_invoices(pack)
     statements = read_cis_statements(pack)
     bank = read_main_bank(pack)
-    items = find_gaps(invoices, statements, bank, receipt_dates(pack), trade_statement_dates(pack))
+    rate, rate_source = registered_cis_rate(pack)
+    items = find_gaps(invoices, statements, bank, receipt_dates(pack),
+                      trade_statement_dates(pack), rate)
+    if rate_source:
+        for it in items:
+            it.detail["cis_rate_source"] = rate_source
+            if it.id.endswith(":unpaid"):
+                it.evidence.append(rate_source)
     return challenge(items, statements, bank)
 
 

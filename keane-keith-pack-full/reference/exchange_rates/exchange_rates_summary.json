@@ -1,0 +1,209 @@
+{
+  "source": "HMRC Monthly Exchange Rates (UK Integrated Online Tariff)",
+  "source_url": "https://www.trade-tariff.service.gov.uk/exchange_rates/monthly",
+  "direction": "Currency units per 1 GBP (divide foreign amount by rate to obtain GBP)",
+  "fallback_rates": {
+    "USD": "1.33",
+    "EUR": "1.16"
+  },
+  "months": {
+    "2025-03": {
+      "USD": "1.2585",
+      "EUR": "1.2073",
+      "start_date": "01/03/2025",
+      "end_date": "31/03/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-03.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-3.csv"
+    },
+    "2025-04": {
+      "USD": "1.2978",
+      "EUR": "1.1897",
+      "start_date": "01/04/2025",
+      "end_date": "30/04/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-04.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-4.csv"
+    },
+    "2025-05": {
+      "USD": "1.3271",
+      "EUR": "1.1680",
+      "start_date": "01/05/2025",
+      "end_date": "31/05/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-05.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-5.csv"
+    },
+    "2025-06": {
+      "USD": "1.3412",
+      "EUR": "1.1846",
+      "start_date": "01/06/2025",
+      "end_date": "30/06/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-06.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-6.csv"
+    },
+    "2025-07": {
+      "USD": "1.3451",
+      "EUR": "1.1689",
+      "start_date": "01/07/2025",
+      "end_date": "31/07/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-07.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-7.csv"
+    },
+    "2025-08": {
+      "USD": "1.3541",
+      "EUR": "1.1547",
+      "start_date": "01/08/2025",
+      "end_date": "31/08/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-08.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-8.csv"
+    },
+    "2025-09": {
+      "USD": "1.3473",
+      "EUR": "1.1573",
+      "start_date": "01/09/2025",
+      "end_date": "30/09/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-09.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-9.csv"
+    },
+    "2025-10": {
+      "USD": "1.3647",
+      "EUR": "1.1528",
+      "start_date": "01/10/2025",
+      "end_date": "31/10/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-10.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-10.csv"
+    },
+    "2025-11": {
+      "USD": "1.3328",
+      "EUR": "1.1506",
+      "start_date": "01/11/2025",
+      "end_date": "30/11/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-11.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-11.csv"
+    },
+    "2025-12": {
+      "USD": "1.3126",
+      "EUR": "1.1328",
+      "start_date": "01/12/2025",
+      "end_date": "31/12/2025",
+      "status": "downloaded",
+      "file": "monthly_csv_2025-12.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2025-12.csv"
+    },
+    "2026-01": {
+      "USD": "1.3329",
+      "EUR": "1.1382",
+      "start_date": "01/01/2026",
+      "end_date": "31/01/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-01.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-1.csv"
+    },
+    "2026-02": {
+      "USD": "1.3410",
+      "EUR": "1.1448",
+      "start_date": "01/02/2026",
+      "end_date": "28/02/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-02.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-2.csv"
+    },
+    "2026-03": {
+      "USD": "1.3573",
+      "EUR": "1.1469",
+      "start_date": "01/03/2026",
+      "end_date": "31/03/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-03.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-3.csv"
+    },
+    "2026-04": {
+      "USD": "1.3361",
+      "EUR": "1.1570",
+      "start_date": "01/04/2026",
+      "end_date": "30/04/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-04.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-4.csv"
+    },
+    "2026-05": {
+      "USD": "1.3502",
+      "EUR": "1.1506",
+      "start_date": "01/05/2026",
+      "end_date": "31/05/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-05.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-5.csv"
+    },
+    "2026-06": {
+      "USD": "1.3399",
+      "EUR": "1.1550",
+      "start_date": "01/06/2026",
+      "end_date": "30/06/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-06.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-6.csv"
+    },
+    "2026-07": {
+      "USD": "1.3404",
+      "EUR": "1.1564",
+      "start_date": "01/07/2026",
+      "end_date": "31/07/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-07.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-7.csv"
+    },
+    "2026-08": {
+      "USD": "1.3367",
+      "EUR": "1.1719",
+      "start_date": "01/08/2026",
+      "end_date": "31/08/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-08.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-8.csv"
+    },
+    "2026-09": {
+      "USD": "1.3554",
+      "EUR": "1.1681",
+      "start_date": "01/09/2026",
+      "end_date": "30/09/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-09.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-9.csv"
+    },
+    "2026-10": {
+      "USD": "1.3456",
+      "EUR": "1.1665",
+      "start_date": "01/10/2026",
+      "end_date": "31/10/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-10.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-10.csv"
+    },
+    "2026-11": {
+      "USD": "1.3396",
+      "EUR": "1.1930",
+      "start_date": "01/11/2026",
+      "end_date": "30/11/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-11.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-11.csv"
+    },
+    "2026-12": {
+      "USD": "1.3158",
+      "EUR": "1.2003",
+      "start_date": "01/12/2026",
+      "end_date": "31/12/2026",
+      "status": "downloaded",
+      "file": "monthly_csv_2026-12.csv",
+      "url": "https://www.trade-tariff.service.gov.uk/exchange_rates/view/files/monthly_csv_2026-12.csv"
+    }
+  }
+}

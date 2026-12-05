@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keane-keith.test/schema/message.schema.json",
+  "title": "Keane & Keith Common Message Record",
+  "type": "object",
+  "required": [
+    "id",
+    "client",
+    "channel",
+    "source",
+    "timestamp",
+    "sender",
+    "body",
+    "attachments"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "client": {
+      "type": "string",
+      "enum": ["larkhall", "hughes", "carter", "marram-moth", "jordan-lee", "firm"]
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["email", "whatsapp", "voice_note"]
+    },
+    "source": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "message_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "timestamp": { "type": "string" },
+    "sender": { "type": "string" },
+    "recipients": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "subject": { "type": ["string", "null"] },
+    "body": { "type": "string" },
+    "attachments": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "transcript_file": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

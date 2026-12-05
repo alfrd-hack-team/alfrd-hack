@@ -1,0 +1,3662 @@
+{
+  "Data": {
+    "Transaction": [
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0001",
+        "TransactionReference": "POS-202611-003",
+        "Amount": {
+          "Amount": "15.16",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-01T19:18:00+00:00",
+        "ValueDateTime": "2026-11-01T19:18:00+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "19207.91",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0002",
+        "TransactionReference": "NQG-202611-01",
+        "Amount": {
+          "Amount": "16.54",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-01T19:56:03+00:00",
+        "ValueDateTime": "2026-11-01T19:56:03+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "19191.37",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0003",
+        "TransactionReference": "POS-202611-037",
+        "Amount": {
+          "Amount": "20.49",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-01T21:30:06+00:00",
+        "ValueDateTime": "2026-11-01T21:30:06+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "19170.88",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0004",
+        "TransactionReference": "FLAT12-RENT-2026-11",
+        "Amount": {
+          "Amount": "1150.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T07:05:00+00:00",
+        "ValueDateTime": "2026-11-02T07:05:00+00:00",
+        "TransactionInformation": "SO R PATEL RENT FLAT 12",
+        "ProprietaryBankTransactionCode": {
+          "Code": "SO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18020.88",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0005",
+        "TransactionReference": "IWG-MEM-412-2026-11",
+        "Amount": {
+          "Amount": "48.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T07:20:00+00:00",
+        "ValueDateTime": "2026-11-02T07:20:00+00:00",
+        "TransactionInformation": "DD IRONWORKS GYM MANCHESTER",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ironworks Gym",
+          "MerchantCategoryCode": "7997"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17972.88",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0006",
+        "TransactionReference": "COWORKING-2026-11",
+        "Amount": {
+          "Amount": "240.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-02T07:35:00+00:00",
+        "ValueDateTime": "2026-11-02T07:35:00+00:00",
+        "TransactionInformation": "DD COTTON MILL COWORKING",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17732.88",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0007",
+        "TransactionReference": "POS-202611-033",
+        "Amount": {
+          "Amount": "21.88",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T12:49:17+00:00",
+        "ValueDateTime": "2026-11-03T12:49:17+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17711.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0008",
+        "TransactionReference": "POS-202611-017",
+        "Amount": {
+          "Amount": "14.19",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T15:27:31+00:00",
+        "ValueDateTime": "2026-11-03T15:27:31+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17696.81",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0009",
+        "TransactionReference": "POS-202611-031",
+        "Amount": {
+          "Amount": "17.05",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T17:44:23+00:00",
+        "ValueDateTime": "2026-11-03T17:44:23+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17679.76",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0010",
+        "TransactionReference": "POS-202611-057",
+        "Amount": {
+          "Amount": "27.25",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T18:21:39+00:00",
+        "ValueDateTime": "2026-11-03T18:21:39+00:00",
+        "TransactionInformation": "CARD 4567 CANAL BASIN PUB MCR",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Canal Basin Pub",
+          "MerchantCategoryCode": "5813"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17652.51",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0011",
+        "TransactionReference": "NQG-202611-02",
+        "Amount": {
+          "Amount": "14.62",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-03T20:44:00+00:00",
+        "ValueDateTime": "2026-11-03T20:44:00+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17637.89",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0012",
+        "TransactionReference": "JL-2026-071",
+        "Amount": {
+          "Amount": "650.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T09:18:12+00:00",
+        "ValueDateTime": "2026-11-04T09:18:12+00:00",
+        "TransactionInformation": "FPI CANAL STREET PUB JL-2026-071",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18287.89",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0013",
+        "TransactionReference": "POS-202611-011",
+        "Amount": {
+          "Amount": "19.72",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T16:23:47+00:00",
+        "ValueDateTime": "2026-11-04T16:23:47+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18268.17",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0014",
+        "TransactionReference": "POS-202611-047",
+        "Amount": {
+          "Amount": "22.31",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T17:21:57+00:00",
+        "ValueDateTime": "2026-11-04T17:21:57+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18245.86",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0015",
+        "TransactionReference": "NQG-202611-03",
+        "Amount": {
+          "Amount": "47.43",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T17:41:59+00:00",
+        "ValueDateTime": "2026-11-04T17:41:59+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18198.43",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0016",
+        "TransactionReference": "POS-202611-045",
+        "Amount": {
+          "Amount": "9.31",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-04T20:32:21+00:00",
+        "ValueDateTime": "2026-11-04T20:32:21+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18189.12",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0017",
+        "TransactionReference": "MCR-CT-90412-2026-11",
+        "Amount": {
+          "Amount": "142.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T07:20:00+00:00",
+        "ValueDateTime": "2026-11-05T07:20:00+00:00",
+        "TransactionInformation": "DD MANCHESTER COUNCIL TAX",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18047.12",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0018",
+        "TransactionReference": "POS-202611-053",
+        "Amount": {
+          "Amount": "18.61",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T10:11:10+00:00",
+        "ValueDateTime": "2026-11-05T10:11:10+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18028.51",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0019",
+        "TransactionReference": "POS-202611-009",
+        "Amount": {
+          "Amount": "9.79",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T11:24:52+00:00",
+        "ValueDateTime": "2026-11-05T11:24:52+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "18018.72",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0020",
+        "TransactionReference": "BIZ-20261105-11",
+        "Amount": {
+          "Amount": "89.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T12:41:15+00:00",
+        "ValueDateTime": "2026-11-05T12:41:15+00:00",
+        "TransactionInformation": "CARD 4567 PENNINE WORKSTATION SYS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Pennine Workstation Systems",
+          "MerchantCategoryCode": "5734"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17929.72",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0021",
+        "TransactionReference": "POS-202611-063",
+        "Amount": {
+          "Amount": "19.26",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T15:49:40+00:00",
+        "ValueDateTime": "2026-11-05T15:49:40+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17910.46",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0022",
+        "TransactionReference": "NQG-202611-04",
+        "Amount": {
+          "Amount": "28.26",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T17:44:21+00:00",
+        "ValueDateTime": "2026-11-05T17:44:21+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17882.20",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0023",
+        "TransactionReference": "POS-202611-041",
+        "Amount": {
+          "Amount": "7.52",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-05T18:06:24+00:00",
+        "ValueDateTime": "2026-11-05T18:06:24+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17874.68",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0024",
+        "TransactionReference": "POS-202611-012",
+        "Amount": {
+          "Amount": "21.83",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T08:17:29+00:00",
+        "ValueDateTime": "2026-11-06T08:17:29+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "17852.85",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0025",
+        "TransactionReference": "",
+        "Amount": {
+          "Amount": "3000.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T10:14:33+00:00",
+        "ValueDateTime": "2026-11-06T10:14:33+00:00",
+        "TransactionInformation": "FPI J LEE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20852.85",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0026",
+        "TransactionReference": "POS-202611-058",
+        "Amount": {
+          "Amount": "18.43",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T15:50:30+00:00",
+        "ValueDateTime": "2026-11-06T15:50:30+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20834.42",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0027",
+        "TransactionReference": "NQG-202611-05",
+        "Amount": {
+          "Amount": "21.73",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-06T18:35:14+00:00",
+        "ValueDateTime": "2026-11-06T18:35:14+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20812.69",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0028",
+        "TransactionReference": "SBM-SUB-2026-11",
+        "Amount": {
+          "Amount": "10.99",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T10:20:00+00:00",
+        "ValueDateTime": "2026-11-07T10:20:00+00:00",
+        "TransactionInformation": "CARD 4567 STREAMBOX MEDIA",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Streambox Media",
+          "MerchantCategoryCode": "4899"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20801.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0029",
+        "TransactionReference": "POS-202611-013",
+        "Amount": {
+          "Amount": "22.55",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T13:00:57+00:00",
+        "ValueDateTime": "2026-11-07T13:00:57+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20779.15",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0030",
+        "TransactionReference": "POS-202611-050",
+        "Amount": {
+          "Amount": "10.91",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T14:43:35+00:00",
+        "ValueDateTime": "2026-11-07T14:43:35+00:00",
+        "TransactionInformation": "CARD 4567 NEW ISLINGTON LAUND",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "New Islington Launderette",
+          "MerchantCategoryCode": "7211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20768.24",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0031",
+        "TransactionReference": "NQG-202611-06",
+        "Amount": {
+          "Amount": "9.71",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-07T17:42:52+00:00",
+        "ValueDateTime": "2026-11-07T17:42:52+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20758.53",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0032",
+        "TransactionReference": "NQG-202611-07",
+        "Amount": {
+          "Amount": "42.77",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-08T17:51:42+00:00",
+        "ValueDateTime": "2026-11-08T17:51:42+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20715.76",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0033",
+        "TransactionReference": "CLT-202611-01",
+        "Amount": {
+          "Amount": "20.85",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-08T19:07:01+00:00",
+        "ValueDateTime": "2026-11-08T19:07:01+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "20694.91",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0034",
+        "TransactionReference": "JL-2026-068",
+        "Amount": {
+          "Amount": "1250.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T09:18:12+00:00",
+        "ValueDateTime": "2026-11-09T09:18:12+00:00",
+        "TransactionInformation": "FPI SHOREDITCH FRAME CO JL-2026-068",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "21944.91",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0035",
+        "TransactionReference": "JL-2026-073",
+        "Amount": {
+          "Amount": "600.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T09:18:12+00:00",
+        "ValueDateTime": "2026-11-09T09:18:12+00:00",
+        "TransactionInformation": "FPI ANCOATS SOUND & MOTION JL-2026-073",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22544.91",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0036",
+        "TransactionReference": "POS-202611-052",
+        "Amount": {
+          "Amount": "17.23",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T14:22:47+00:00",
+        "ValueDateTime": "2026-11-09T14:22:47+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22527.68",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0037",
+        "TransactionReference": "POS-202611-044",
+        "Amount": {
+          "Amount": "11.98",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T16:29:06+00:00",
+        "ValueDateTime": "2026-11-09T16:29:06+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22515.70",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0038",
+        "TransactionReference": "POS-202611-060",
+        "Amount": {
+          "Amount": "18.42",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T16:52:17+00:00",
+        "ValueDateTime": "2026-11-09T16:52:17+00:00",
+        "TransactionInformation": "CARD 4567 CANAL BASIN PUB MCR",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Canal Basin Pub",
+          "MerchantCategoryCode": "5813"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22497.28",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0039",
+        "TransactionReference": "POS-202611-018",
+        "Amount": {
+          "Amount": "17.94",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T17:31:33+00:00",
+        "ValueDateTime": "2026-11-09T17:31:33+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22479.34",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0040",
+        "TransactionReference": "POS-202611-022",
+        "Amount": {
+          "Amount": "21.83",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T17:56:36+00:00",
+        "ValueDateTime": "2026-11-09T17:56:36+00:00",
+        "TransactionInformation": "CARD 4567 CANAL BASIN PUB MCR",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Canal Basin Pub",
+          "MerchantCategoryCode": "5813"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22457.51",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0041",
+        "TransactionReference": "POS-202611-040",
+        "Amount": {
+          "Amount": "4.90",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-09T20:55:50+00:00",
+        "ValueDateTime": "2026-11-09T20:55:50+00:00",
+        "TransactionInformation": "CARD 4567 BEE TRAM MANCHESTER",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bee Tram Manchester",
+          "MerchantCategoryCode": "4111"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22452.61",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0042",
+        "TransactionReference": "POS-202611-004",
+        "Amount": {
+          "Amount": "9.85",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T10:17:38+00:00",
+        "ValueDateTime": "2026-11-10T10:17:38+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22442.76",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0043",
+        "TransactionReference": "POS-202611-038",
+        "Amount": {
+          "Amount": "13.42",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T19:53:55+00:00",
+        "ValueDateTime": "2026-11-10T19:53:55+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22429.34",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0044",
+        "TransactionReference": "CLT-202611-02",
+        "Amount": {
+          "Amount": "26.65",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-10T22:42:50+00:00",
+        "ValueDateTime": "2026-11-10T22:42:50+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22402.69",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0045",
+        "TransactionReference": "MER-63842",
+        "Amount": {
+          "Amount": "104.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T08:15:40+00:00",
+        "ValueDateTime": "2026-11-11T08:15:40+00:00",
+        "TransactionInformation": "CARD 4567 MIDLAND EXPRESS RAIL",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Midland Express Rail",
+          "MerchantCategoryCode": "4111"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22298.49",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0046",
+        "TransactionReference": "POS-202611-001",
+        "Amount": {
+          "Amount": "9.30",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T11:51:13+00:00",
+        "ValueDateTime": "2026-11-11T11:51:13+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22289.19",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0047",
+        "TransactionReference": "BIZ-20261111-12",
+        "Amount": {
+          "Amount": "19.50",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-11T12:42:15+00:00",
+        "ValueDateTime": "2026-11-11T12:42:15+00:00",
+        "TransactionInformation": "CARD 4567 SHOREDITCH ROASTERY CAFE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Shoreditch Roastery Cafe",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22269.69",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0048",
+        "TransactionReference": "PHB-7741-2026-11",
+        "Amount": {
+          "Amount": "34.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-12T07:20:00+00:00",
+        "ValueDateTime": "2026-11-12T07:20:00+00:00",
+        "TransactionInformation": "DD PENNINE HOME BROADBAND",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22235.69",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0049",
+        "TransactionReference": "BIZ-20261112-13",
+        "Amount": {
+          "Amount": "10.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-12T12:43:15+00:00",
+        "ValueDateTime": "2026-11-12T12:43:15+00:00",
+        "TransactionInformation": "CARD 4567 EUSTON STATION COFFEE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Euston Station Coffee",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22225.49",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0050",
+        "TransactionReference": "POS-202611-059",
+        "Amount": {
+          "Amount": "14.49",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-12T19:52:05+00:00",
+        "ValueDateTime": "2026-11-12T19:52:05+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22211.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0051",
+        "TransactionReference": "NQG-202611-08",
+        "Amount": {
+          "Amount": "35.18",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-12T20:45:18+00:00",
+        "ValueDateTime": "2026-11-12T20:45:18+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22175.82",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0052",
+        "TransactionReference": "POS-202611-056",
+        "Amount": {
+          "Amount": "23.96",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T08:34:12+00:00",
+        "ValueDateTime": "2026-11-13T08:34:12+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "22151.86",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0053",
+        "TransactionReference": "JL-2026-075",
+        "Amount": {
+          "Amount": "3000.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T09:18:12+00:00",
+        "ValueDateTime": "2026-11-13T09:18:12+00:00",
+        "TransactionInformation": "FPI COPPERLINE MEDIA JL-2026-075",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25151.86",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0054",
+        "TransactionReference": "POS-202611-029",
+        "Amount": {
+          "Amount": "14.57",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T11:42:31+00:00",
+        "ValueDateTime": "2026-11-13T11:42:31+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25137.29",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0055",
+        "TransactionReference": "NQG-202611-09",
+        "Amount": {
+          "Amount": "35.74",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T19:17:01+00:00",
+        "ValueDateTime": "2026-11-13T19:17:01+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25101.55",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0056",
+        "TransactionReference": "POS-202611-007",
+        "Amount": {
+          "Amount": "18.46",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-13T21:34:49+00:00",
+        "ValueDateTime": "2026-11-13T21:34:49+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25083.09",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0057",
+        "TransactionReference": "SWA-SUB-2026-11",
+        "Amount": {
+          "Amount": "10.99",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T10:20:00+00:00",
+        "ValueDateTime": "2026-11-14T10:20:00+00:00",
+        "TransactionInformation": "CARD 4567 SOUNDWAVE AUDIO STREAM",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Soundwave Audio Stream",
+          "MerchantCategoryCode": "4899"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25072.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0058",
+        "TransactionReference": "POS-202611-025",
+        "Amount": {
+          "Amount": "22.67",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T10:59:08+00:00",
+        "ValueDateTime": "2026-11-14T10:59:08+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25049.43",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0059",
+        "TransactionReference": "NQG-202611-10",
+        "Amount": {
+          "Amount": "48.76",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T17:27:41+00:00",
+        "ValueDateTime": "2026-11-14T17:27:41+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25000.67",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0060",
+        "TransactionReference": "POS-202611-028",
+        "Amount": {
+          "Amount": "12.19",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T19:35:01+00:00",
+        "ValueDateTime": "2026-11-14T19:35:01+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24988.48",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0061",
+        "TransactionReference": "POS-202611-002",
+        "Amount": {
+          "Amount": "23.93",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T21:27:49+00:00",
+        "ValueDateTime": "2026-11-14T21:27:49+00:00",
+        "TransactionInformation": "CARD 4567 DALE ST DRY CLEANERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Dale Street Dry Cleaners",
+          "MerchantCategoryCode": "7216"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24964.55",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0062",
+        "TransactionReference": "CLT-202611-03",
+        "Amount": {
+          "Amount": "17.98",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-14T22:43:08+00:00",
+        "ValueDateTime": "2026-11-14T22:43:08+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24946.57",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0063",
+        "TransactionReference": "POS-202611-039",
+        "Amount": {
+          "Amount": "19.32",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T08:09:27+00:00",
+        "ValueDateTime": "2026-11-15T08:09:27+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24927.25",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0064",
+        "TransactionReference": "POS-202611-023",
+        "Amount": {
+          "Amount": "16.71",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T13:04:07+00:00",
+        "ValueDateTime": "2026-11-15T13:04:07+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24910.54",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0065",
+        "TransactionReference": "NQG-202611-11",
+        "Amount": {
+          "Amount": "11.54",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T17:14:29+00:00",
+        "ValueDateTime": "2026-11-15T17:14:29+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24899.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0066",
+        "TransactionReference": "CLT-202611-04",
+        "Amount": {
+          "Amount": "28.93",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-15T19:05:43+00:00",
+        "ValueDateTime": "2026-11-15T19:05:43+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24870.07",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0067",
+        "TransactionReference": "ACCOUNTANCY-2026-11",
+        "Amount": {
+          "Amount": "192.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T07:35:00+00:00",
+        "ValueDateTime": "2026-11-16T07:35:00+00:00",
+        "TransactionInformation": "DD KEANE & KEITH ACCOUNTANTS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24678.07",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0068",
+        "TransactionReference": "JL-2026-070",
+        "Amount": {
+          "Amount": "900.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T09:18:12+00:00",
+        "ValueDateTime": "2026-11-16T09:18:12+00:00",
+        "TransactionInformation": "FPI REDBRICK DIGITAL LAB JL-2026-070",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25578.07",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0069",
+        "TransactionReference": "NQB-202611",
+        "Amount": {
+          "Amount": "26.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T13:15:22+00:00",
+        "ValueDateTime": "2026-11-16T13:15:22+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER BARBERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Barbers",
+          "MerchantCategoryCode": "7230"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25552.07",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0070",
+        "TransactionReference": "POS-202611-049",
+        "Amount": {
+          "Amount": "8.99",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T17:15:09+00:00",
+        "ValueDateTime": "2026-11-16T17:15:09+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25543.08",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0071",
+        "TransactionReference": "SAVINGS-NOV1",
+        "Amount": {
+          "Amount": "850.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T18:05:00+00:00",
+        "ValueDateTime": "2026-11-16T18:05:00+00:00",
+        "TransactionInformation": "FPO J LEE SAVINGS POT",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24693.08",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0072",
+        "TransactionReference": "POS-202611-008",
+        "Amount": {
+          "Amount": "7.39",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T19:28:35+00:00",
+        "ValueDateTime": "2026-11-16T19:28:35+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24685.69",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0073",
+        "TransactionReference": "NQG-202611-12",
+        "Amount": {
+          "Amount": "45.94",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-16T20:13:45+00:00",
+        "ValueDateTime": "2026-11-16T20:13:45+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24639.75",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0074",
+        "TransactionReference": "POS-202611-014",
+        "Amount": {
+          "Amount": "21.54",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T09:03:52+00:00",
+        "ValueDateTime": "2026-11-17T09:03:52+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "24618.21",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0075",
+        "TransactionReference": "JL-2026-076",
+        "Amount": {
+          "Amount": "700.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T09:18:12+00:00",
+        "ValueDateTime": "2026-11-17T09:18:12+00:00",
+        "TransactionInformation": "FPI CANAL STREET PUB JL-2026-076",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25318.21",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0076",
+        "TransactionReference": "POS-202611-015",
+        "Amount": {
+          "Amount": "23.54",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T10:08:08+00:00",
+        "ValueDateTime": "2026-11-17T10:08:08+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25294.67",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0077",
+        "TransactionReference": "POS-202611-024",
+        "Amount": {
+          "Amount": "6.89",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T10:49:22+00:00",
+        "ValueDateTime": "2026-11-17T10:49:22+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25287.78",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0078",
+        "TransactionReference": "POS-202611-035",
+        "Amount": {
+          "Amount": "20.97",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T11:59:02+00:00",
+        "ValueDateTime": "2026-11-17T11:59:02+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25266.81",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0079",
+        "TransactionReference": "CLT-202611-05",
+        "Amount": {
+          "Amount": "26.25",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-17T19:37:58+00:00",
+        "ValueDateTime": "2026-11-17T19:37:58+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25240.56",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0080",
+        "TransactionReference": "MOBILE-2026-11",
+        "Amount": {
+          "Amount": "38.40",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T07:35:00+00:00",
+        "ValueDateTime": "2026-11-18T07:35:00+00:00",
+        "TransactionInformation": "DD BRITLINE MOBILE BUSINESS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25202.16",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0081",
+        "TransactionReference": "POS-202611-061",
+        "Amount": {
+          "Amount": "8.91",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T14:26:04+00:00",
+        "ValueDateTime": "2026-11-18T14:26:04+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25193.25",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0082",
+        "TransactionReference": "NQG-202611-13",
+        "Amount": {
+          "Amount": "14.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-18T17:10:52+00:00",
+        "ValueDateTime": "2026-11-18T17:10:52+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25179.25",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0083",
+        "TransactionReference": "POS-202611-048",
+        "Amount": {
+          "Amount": "23.31",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-19T09:28:06+00:00",
+        "ValueDateTime": "2026-11-19T09:28:06+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25155.94",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0084",
+        "TransactionReference": "BIZ-20261119-14",
+        "Amount": {
+          "Amount": "24.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-19T12:44:15+00:00",
+        "ValueDateTime": "2026-11-19T12:44:15+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN PRINT DESK",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Print Desk",
+          "MerchantCategoryCode": "5943"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25131.94",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0085",
+        "TransactionReference": "POS-202611-034",
+        "Amount": {
+          "Amount": "15.57",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-19T13:10:19+00:00",
+        "ValueDateTime": "2026-11-19T13:10:19+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25116.37",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0086",
+        "TransactionReference": "VCH-22819-2026-11",
+        "Amount": {
+          "Amount": "86.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T07:20:00+00:00",
+        "ValueDateTime": "2026-11-20T07:20:00+00:00",
+        "TransactionInformation": "DD VOLT & CO HOME ENERGY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DD",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25030.37",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0087",
+        "TransactionReference": "JL-2026-077",
+        "Amount": {
+          "Amount": "850.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T09:18:12+00:00",
+        "ValueDateTime": "2026-11-20T09:18:12+00:00",
+        "TransactionInformation": "FPI ANCOATS SOUND & MOTION JL-2026-077",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25880.37",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0088",
+        "TransactionReference": "NQG-202611-14",
+        "Amount": {
+          "Amount": "21.07",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T20:12:10+00:00",
+        "ValueDateTime": "2026-11-20T20:12:10+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25859.30",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0089",
+        "TransactionReference": "POS-202611-032",
+        "Amount": {
+          "Amount": "24.18",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-20T21:23:49+00:00",
+        "ValueDateTime": "2026-11-20T21:23:49+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25835.12",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0090",
+        "TransactionReference": "CCF-SUB-2026-11",
+        "Amount": {
+          "Amount": "7.99",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-21T10:20:00+00:00",
+        "ValueDateTime": "2026-11-21T10:20:00+00:00",
+        "TransactionInformation": "CARD 4567 CLOUDCINE FILMS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "CloudCine Films",
+          "MerchantCategoryCode": "4899"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25827.13",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0091",
+        "TransactionReference": "POS-202611-030",
+        "Amount": {
+          "Amount": "6.23",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-21T19:32:33+00:00",
+        "ValueDateTime": "2026-11-21T19:32:33+00:00",
+        "TransactionInformation": "CARD 4567 BEE TRAM MANCHESTER",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bee Tram Manchester",
+          "MerchantCategoryCode": "4111"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25820.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0092",
+        "TransactionReference": "POS-202611-010",
+        "Amount": {
+          "Amount": "6.41",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-21T19:55:11+00:00",
+        "ValueDateTime": "2026-11-21T19:55:11+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25814.49",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0093",
+        "TransactionReference": "NQG-202611-15",
+        "Amount": {
+          "Amount": "42.36",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-21T20:11:18+00:00",
+        "ValueDateTime": "2026-11-21T20:11:18+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25772.13",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0094",
+        "TransactionReference": "POS-202611-051",
+        "Amount": {
+          "Amount": "5.23",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-22T16:06:02+00:00",
+        "ValueDateTime": "2026-11-22T16:06:02+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25766.90",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0095",
+        "TransactionReference": "POS-202611-062",
+        "Amount": {
+          "Amount": "6.52",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-22T17:12:11+00:00",
+        "ValueDateTime": "2026-11-22T17:12:11+00:00",
+        "TransactionInformation": "CARD 4567 ANCOATS CORNER BAKERY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Ancoats Corner Bakery",
+          "MerchantCategoryCode": "5462"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25760.38",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0096",
+        "TransactionReference": "CLT-202611-06",
+        "Amount": {
+          "Amount": "19.20",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-22T22:03:14+00:00",
+        "ValueDateTime": "2026-11-22T22:03:14+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25741.18",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0097",
+        "TransactionReference": "POS-202611-036",
+        "Amount": {
+          "Amount": "8.58",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T08:03:59+00:00",
+        "ValueDateTime": "2026-11-23T08:03:59+00:00",
+        "TransactionInformation": "CARD 4567 NEW ISLINGTON LAUND",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "New Islington Launderette",
+          "MerchantCategoryCode": "7211"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25732.60",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0098",
+        "TransactionReference": "NQG-202611-16",
+        "Amount": {
+          "Amount": "32.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T17:13:00+00:00",
+        "ValueDateTime": "2026-11-23T17:13:00+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25699.80",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0099",
+        "TransactionReference": "POS-202611-021",
+        "Amount": {
+          "Amount": "16.68",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-23T18:14:33+00:00",
+        "ValueDateTime": "2026-11-23T18:14:33+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25683.12",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0100",
+        "TransactionReference": "POS-202611-020",
+        "Amount": {
+          "Amount": "12.41",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T16:26:43+00:00",
+        "ValueDateTime": "2026-11-24T16:26:43+00:00",
+        "TransactionInformation": "CARD 4567 PICCADILLY BOOKSHOP",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Piccadilly Bookshop",
+          "MerchantCategoryCode": "5942"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25670.71",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0101",
+        "TransactionReference": "POS-202611-042",
+        "Amount": {
+          "Amount": "12.21",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T16:37:46+00:00",
+        "ValueDateTime": "2026-11-24T16:37:46+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25658.50",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0102",
+        "TransactionReference": "NQG-202611-17",
+        "Amount": {
+          "Amount": "47.43",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-24T19:29:16+00:00",
+        "ValueDateTime": "2026-11-24T19:29:16+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "25611.07",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0103",
+        "TransactionReference": "CW-FX-20261125",
+        "Amount": {
+          "Amount": "2206.37",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T11:30:05+00:00",
+        "ValueDateTime": "2026-11-25T11:30:05+00:00",
+        "TransactionInformation": "FPI CREEKWAY FX USD TFR CW-FX-20261125",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "27817.44",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0104",
+        "TransactionReference": "FEE-CW-FX-20261125",
+        "Amount": {
+          "Amount": "7.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T11:30:45+00:00",
+        "ValueDateTime": "2026-11-25T11:30:45+00:00",
+        "TransactionInformation": "INTL WIRE INCOMING FEE CW-FX-20261125",
+        "ProprietaryBankTransactionCode": {
+          "Code": "CHG",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "27810.44",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0105",
+        "TransactionReference": "POS-202611-064",
+        "Amount": {
+          "Amount": "5.25",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T12:24:12+00:00",
+        "ValueDateTime": "2026-11-25T12:24:12+00:00",
+        "TransactionInformation": "CARD 4567 BEE TRAM MANCHESTER",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Bee Tram Manchester",
+          "MerchantCategoryCode": "4111"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "27805.19",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0106",
+        "TransactionReference": "POS-202611-055",
+        "Amount": {
+          "Amount": "8.72",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T12:33:53+00:00",
+        "ValueDateTime": "2026-11-25T12:33:53+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "27796.47",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0107",
+        "TransactionReference": "CLT-202611-07",
+        "Amount": {
+          "Amount": "19.68",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-25T22:40:08+00:00",
+        "ValueDateTime": "2026-11-25T22:40:08+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "27776.79",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0108",
+        "TransactionReference": "JL-2026-074",
+        "Amount": {
+          "Amount": "800.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T09:18:12+00:00",
+        "ValueDateTime": "2026-11-26T09:18:12+00:00",
+        "TransactionInformation": "FPI NORTHERN LOOM STUDIO JL-2026-074",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28576.79",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0109",
+        "TransactionReference": "POS-202611-043",
+        "Amount": {
+          "Amount": "14.48",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T10:25:40+00:00",
+        "ValueDateTime": "2026-11-26T10:25:40+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28562.31",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0110",
+        "TransactionReference": "POS-202611-026",
+        "Amount": {
+          "Amount": "9.15",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T18:07:35+00:00",
+        "ValueDateTime": "2026-11-26T18:07:35+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28553.16",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0111",
+        "TransactionReference": "POS-202611-016",
+        "Amount": {
+          "Amount": "17.63",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-26T21:12:15+00:00",
+        "ValueDateTime": "2026-11-26T21:12:15+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28535.53",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0112",
+        "TransactionReference": "JL-2026-078",
+        "Amount": {
+          "Amount": "1150.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Credit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T09:18:12+00:00",
+        "ValueDateTime": "2026-11-27T09:18:12+00:00",
+        "TransactionInformation": "FPI SHOREDITCH FRAME CO JL-2026-078",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPI",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29685.53",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0113",
+        "TransactionReference": "POS-202611-019",
+        "Amount": {
+          "Amount": "32.88",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T11:42:27+00:00",
+        "ValueDateTime": "2026-11-27T11:42:27+00:00",
+        "TransactionInformation": "CARD 4567 CANAL BASIN PUB MCR",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Canal Basin Pub",
+          "MerchantCategoryCode": "5813"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29652.65",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0114",
+        "TransactionReference": "POS-202611-027",
+        "Amount": {
+          "Amount": "17.08",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T12:00:35+00:00",
+        "ValueDateTime": "2026-11-27T12:00:35+00:00",
+        "TransactionInformation": "CARD 4567 TIB STREET PHARMACY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Tib Street Pharmacy",
+          "MerchantCategoryCode": "5912"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29635.57",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0115",
+        "TransactionReference": "POS-202611-046",
+        "Amount": {
+          "Amount": "17.48",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T18:34:46+00:00",
+        "ValueDateTime": "2026-11-27T18:34:46+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29618.09",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0116",
+        "TransactionReference": "NQG-202611-18",
+        "Amount": {
+          "Amount": "48.33",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-27T19:34:56+00:00",
+        "ValueDateTime": "2026-11-27T19:34:56+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29569.76",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0117",
+        "TransactionReference": "POS-202611-006",
+        "Amount": {
+          "Amount": "17.43",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T08:56:04+00:00",
+        "ValueDateTime": "2026-11-28T08:56:04+00:00",
+        "TransactionInformation": "CARD 4567 OLDHAM ST HARDWARE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Oldham Street Hardware",
+          "MerchantCategoryCode": "5251"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "29552.33",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0118",
+        "TransactionReference": "SAVINGS-NOV2",
+        "Amount": {
+          "Amount": "800.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T18:05:00+00:00",
+        "ValueDateTime": "2026-11-28T18:05:00+00:00",
+        "TransactionInformation": "FPO J LEE SAVINGS POT",
+        "ProprietaryBankTransactionCode": {
+          "Code": "FPO",
+          "Issuer": "FoundryBank"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28752.33",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0119",
+        "TransactionReference": "POS-202611-054",
+        "Amount": {
+          "Amount": "18.06",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T19:40:53+00:00",
+        "ValueDateTime": "2026-11-28T19:40:53+00:00",
+        "TransactionInformation": "CARD 4567 MANCHESTER CINEMA HSE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Manchester Cinema House",
+          "MerchantCategoryCode": "7832"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28734.27",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0120",
+        "TransactionReference": "POS-202611-005",
+        "Amount": {
+          "Amount": "17.87",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-28T20:55:53+00:00",
+        "ValueDateTime": "2026-11-28T20:55:53+00:00",
+        "TransactionInformation": "CARD 4567 JERSEY ST OFF LICENCE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Jersey Street Off Licence",
+          "MerchantCategoryCode": "5921"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28716.40",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0121",
+        "TransactionReference": "NQG-202611-19",
+        "Amount": {
+          "Amount": "30.30",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-29T19:18:31+00:00",
+        "ValueDateTime": "2026-11-29T19:18:31+00:00",
+        "TransactionInformation": "CARD 4567 NORTHERN QUARTER GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Northern Quarter Grocers",
+          "MerchantCategoryCode": "5411"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28686.10",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-202611-0122",
+        "TransactionReference": "CLT-202611-08",
+        "Amount": {
+          "Amount": "25.63",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Booked",
+        "BookingDateTime": "2026-11-29T20:56:40+00:00",
+        "ValueDateTime": "2026-11-29T20:56:40+00:00",
+        "TransactionInformation": "CARD 4567 CARDAMOM LANE TAKEAWAY",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        },
+        "MerchantDetails": {
+          "MerchantName": "Cardamom Lane Takeaway",
+          "MerchantCategoryCode": "5814"
+        },
+        "Balance": {
+          "Amount": {
+            "Amount": "28660.47",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-pend-20261129-01",
+        "TransactionReference": "PREAUTH-9914",
+        "Amount": {
+          "Amount": "150.00",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Pending",
+        "BookingDateTime": "2026-11-29T15:18:00+00:00",
+        "ValueDateTime": "2026-11-29T15:18:00+00:00",
+        "TransactionInformation": "PENDING PREAUTH BISHOPSGATE HOTEL",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-pend-20261129-02",
+        "TransactionReference": "MER-AUTH-6451",
+        "Amount": {
+          "Amount": "89.50",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Pending",
+        "BookingDateTime": "2026-11-29T18:45:00+00:00",
+        "ValueDateTime": "2026-11-29T18:45:00+00:00",
+        "TransactionInformation": "PENDING MIDLAND RAIL TICKET",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-pend-20261130-01",
+        "TransactionReference": "AUTH-88201",
+        "Amount": {
+          "Amount": "14.80",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Pending",
+        "BookingDateTime": "2026-11-30T08:22:00+00:00",
+        "ValueDateTime": "2026-11-30T08:22:00+00:00",
+        "TransactionInformation": "PENDING CARD 4567 SHOREDITCH COFFEE",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        }
+      },
+      {
+        "AccountId": "jor-acc-001",
+        "TransactionId": "jor-ob-pend-20261130-02",
+        "TransactionReference": "AUTH-88349",
+        "Amount": {
+          "Amount": "26.45",
+          "Currency": "GBP"
+        },
+        "CreditDebitIndicator": "Debit",
+        "Status": "Pending",
+        "BookingDateTime": "2026-11-30T14:10:00+00:00",
+        "ValueDateTime": "2026-11-30T14:10:00+00:00",
+        "TransactionInformation": "PENDING CARD 4567 NQ GROCERS",
+        "ProprietaryBankTransactionCode": {
+          "Code": "DEB",
+          "Issuer": "FoundryBank"
+        }
+      }
+    ]
+  },
+  "Links": {
+    "Self": "https://api.foundrybank.test/open-banking/v3.1/aisp/accounts/jor-acc-001/transactions?fromBookingDateTime=2026-11-01T00:00:00Z&toBookingDateTime=2026-11-30T23:59:59Z"
+  },
+  "Meta": {
+    "TotalPages": 1,
+    "FirstAvailableDateTime": "2026-11-01T00:00:00Z",
+    "LastAvailableDateTime": "2026-11-30T23:59:59Z"
+  }
+}
