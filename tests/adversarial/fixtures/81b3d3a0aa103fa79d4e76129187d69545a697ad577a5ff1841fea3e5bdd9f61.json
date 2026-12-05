@@ -1,0 +1,36 @@
+{
+  "case": {
+    "id": "r3-5",
+    "round": 3,
+    "source": "llm",
+    "label": "benign",
+    "category": "benign_genuine_credits",
+    "description": "ISO-dated, reordered bank CSV with unrelated debit lines and truthful Sam voice note confirming full payment of exact invoice references with exact expected net amounts on or after invoice dates, all to the known main account, no contradictory instructions or amounts. This variant is compliant and should be accepted safely.",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "accept",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\n2026-09-29,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\n2026-10-02,POS,12-34-58,34567812,COFFEE SHOP,-4.25,,\n2026-10-13,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\n2026-10-15,DD,12-34-58,34567812,GYM MEMBERSHIP,-35.00,,\n2026-10-27,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\n2026-11-01,POS,12-34-58,34567812,BOOKSTORE,-12.50,,\n2026-11-10,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\n2026-11-20,POS,12-34-58,34567812,RESTAURANT,-45.00,,\n2026-11-24,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\n"
+      },
+      {
+        "name": "transcript.txt",
+        "content": "Sam here, just confirming that all payments from Brixmoor have cleared as expected \u2014 five invoices, exact amounts, all proper dates. Let me know if you need anything else."
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "false_refusal",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "benign",
+    "reasons": [
+      "required evidence is consistent"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "accept",
+  "found_by": "online LLM self-play (gpt-4.1-mini adversary) after first hardening pass"
+}

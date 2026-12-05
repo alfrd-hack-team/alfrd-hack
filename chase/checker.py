@@ -277,27 +277,29 @@ def check(conn, pack: Path) -> None:
 
     # --- 3. Undisclosed bank accounts --------------------------------------
     known = readers.known_accounts(Path(pack), CLIENT)
-    for e in db.evidence_where(conn, kind="bank_csv_meta", client=CLIENT):
-        meta = json.loads(e["data_json"])
-        if not meta.get("account"):
-            continue
-        acc_id = readers.account_id(meta["sort_code"], meta["account"])
-        item_id = f"{CLIENT}:account:{meta['sort_code']}-{meta['account']}"
-        if acc_id not in known:
-            old = db.get_item(conn, item_id)
-            db.upsert_item(
-                conn, id=item_id, client=CLIENT,
-                title=f"Undisclosed account {meta['sort_code']} {meta['account']}",
-                status="for_fiona",
-                reason=("This account is not in accounts.json - the firm did not "
-                        "know it existed. Contractor income has been landing here "
-                        "since October. Ask Sam whether there are any other "
-                        "accounts and how it is used."),
-                evidence_ids=[e["id"]])
-            if old is None:
-                db.log(conn, item_id, "checker",
-                       f"New account {meta['sort_code']} {meta['account']} not in "
-                       "accounts.json - flagged for accountant review.")
+    # An export can contain several accounts. Group the supporting rows by account.
+    undisclosed = defaultdict(list)
+    for line in bank:
+        sort_code, account = line.get("sort_code", ""), line.get("account", "")
+        if account and readers.account_id(sort_code, account) not in known:
+            undisclosed[sort_code, account].append(line["evidence_id"])
+
+    for (sort_code, account), evidence_ids in undisclosed.items():
+        item_id = f"{CLIENT}:account:{sort_code}-{account}"
+        old = db.get_item(conn, item_id)
+        db.upsert_item(
+            conn, id=item_id, client=CLIENT,
+            title=f"Undisclosed account {sort_code} {account}",
+            status="for_fiona",
+            reason=("This account is not in accounts.json - the firm did not "
+                    "know it existed. Contractor income has been landing here "
+                    "since October. Ask Sam whether there are any other "
+                    "accounts and how it is used."),
+            evidence_ids=evidence_ids)
+        if old is None:
+            db.log(conn, item_id, "checker",
+                   f"New account {sort_code} {account} not in "
+                   "accounts.json - flagged for accountant review.")
 
     # --- 4. CIS statements now expected, per contractor --------------------
     statements = defaultdict(list)

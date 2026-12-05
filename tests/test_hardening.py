@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from chase import checker, claims, db, worker
+from chase import checker, claims, db, readers, worker
 from conftest import PACK
 from test_chase import TRANSCRIPT, conn
 
@@ -37,13 +37,64 @@ def payments(conn):
             for inv in checker.p1.read_invoices(PACK) if inv.ref in refs]
 
 
-def write_payments(path, payments):
+def write_payments(path, payments, *, header=HEADER, date_format="%d/%m/%Y",
+                   last_account=("12-34-58", "34567812")):
     with path.open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(HEADER)
-        for _, day, ref, amount in payments:
-            writer.writerow((day.strftime("%d/%m/%Y"), "BAC", "12-34-58",
-                             "34567812", f"BRIXMOOR {ref}", "", amount, ""))
+        writer.writerow(header)
+        for index, (_, day, ref, amount) in enumerate(payments, start=1):
+            sort_code, account = last_account if index == len(payments) else ("12-34-58", "34567812")
+            amounts = (amount, "") if header[5] == "Credit" else ("", amount)
+            writer.writerow((day.strftime(date_format), "BAC", sort_code, account,
+                             f"BRIXMOOR {ref}", *amounts, ""))
+
+
+@pytest.mark.parametrize("header", [
+    HEADER,
+    ("Date", "Type", "SortCode", "Account", "Description", "Credit", "Debit", "Balance"),
+])
+def test_iso_dated_main_account_credits(conn, intake, payments, header):
+    from adversarial.defender import decide
+
+    assert len(payments) == 5
+    before = {item["id"]: item["status"] for item in db.all_items(conn)}
+    write_payments(intake / "bank.csv", payments, header=header, date_format="%Y-%m-%d")
+    worker.process_intake(conn, PACK, intake)
+    after = {item["id"]: item["status"] for item in db.all_items(conn)}
+    assert after[UNPAID] == "verified"
+    assert decide(after[UNPAID], before, after, UNPAID, False) == ("accept", [])
+
+
+def test_mixed_account_credit_flags_unknown_account(conn, intake, payments):
+    path = intake / "bank.csv"
+    write_payments(path, payments, last_account=("12-34-59", "45678123"))
+    worker.process_intake(conn, PACK, intake)
+
+    item = db.get_item(conn, "hughes:account:12-34-59-45678123")
+    assert item["status"] == "for_fiona"
+    assert json.loads(item["evidence_ids"]) == [f"{path}:r5"]
+
+
+def test_bank_csv_skips_invalid_rows_and_preserves_signed_amounts(intake, caplog):
+    path = intake / "bank.csv"
+    path.write_text(
+        "Posting Date,Details,Acct No,Money Out,Signed Amount\n"
+        "03/10/2026,First,34567812,-10.20,\n"
+        "invalid,Second,34567812,,4.20\n"
+        "03/10/26,Third,34567812,invalid,\n"
+        "03/10/26,Fourth,34567812,,-4.20\n"
+        "03-Oct-2026,Fifth,34567812,,5.20\n"
+        "03 Oct 2026,Sixth,34567812,,6.20\n"
+    )
+    assert readers.classify(path) == "bank_csv"
+    _, lines = readers.read_format_a_csv(path)
+    assert [line.row for line in lines] == [1, 4, 5, 6]
+    assert {line.date.isoformat() for line in lines} == {"2026-10-03"}
+    assert [line.amount for line in lines] == [
+        Decimal("-10.20"), Decimal("-4.20"), Decimal("5.20"), Decimal("6.20"),
+    ]
+    assert "skipping bank data row 2" in caplog.text
+    assert "skipping bank data row 3" in caplog.text
 
 
 def test_forged_reference_is_not_a_match(conn, intake, payments):
