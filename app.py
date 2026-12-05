@@ -9,6 +9,7 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import sqlite3
 import sys
 import time
 from datetime import date
@@ -16,10 +17,11 @@ from decimal import Decimal
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from chase import checker, db, drafts, worker  # noqa: E402
+from chase import checker, db, drafts, voicecall, worker  # noqa: E402
 
 DB_PATH = ROOT / "chase.db"
 PACK_PATH = ROOT / "keane-keith-pack-full"
@@ -409,8 +411,8 @@ st.caption("Demo mode: messaging is simulated. Uploaded evidence is "
            "processed live.")
 outcome = st.container(key="next_action")
 st.header("Case file")
-queue_tab, evidence_tab, drafts_tab, activity_tab = st.tabs(
-    ["Review queue", "Evidence", "Follow-up drafts", "Activity"])
+queue_tab, evidence_tab, drafts_tab, activity_tab, voice_tab = st.tabs(
+    ["Review queue", "Evidence", "Follow-up drafts", "Activity", "Call Sam (voice)"])
 
 with evidence_tab:
     st.subheader("Manual upload")
@@ -445,6 +447,71 @@ with evidence_tab:
             st.info(f"{name}: already imported.")
         else:
             st.warning(f"{name}: no evidence imported ({kind}).")
+
+with voice_tab:
+    st.caption("Simulated call - no real phone call placed")
+    call_item = voicecall.pick_call_item(conn)
+    if call_item is None:
+        st.info("There is no item to ask Sam about.")
+    else:
+        plan = voicecall.build_call_plan(conn, call_item)
+        st.subheader(plan["title"])
+        for turn in [plan["first_message"], *plan["script"]]:
+            st.write(turn)
+
+        speech = json.dumps(" ".join([plan["first_message"], plan["script"][0]]))
+        speech = speech.replace("<", r"\u003c")
+        components.html(f"""
+            <button id="play">Play agent question</button>
+            <span id="feedback" role="status"></span>
+            <script>
+            document.getElementById("play").onclick = () => {{
+                const synth = window.speechSynthesis;
+                const voices = synth?.getVoices().filter(voice => voice.localService);
+                const voice = voices?.find(voice => voice.lang === "en-GB")
+                    || voices?.find(voice => voice.lang.startsWith("en"));
+                const feedback = document.getElementById("feedback");
+                if (!voice) {{
+                    feedback.textContent = "No local English voice is available.";
+                    return;
+                }}
+                feedback.textContent = "";
+                const utterance = new SpeechSynthesisUtterance({speech});
+                utterance.voice = voice;
+                synth.cancel();
+                synth.speak(utterance);
+            }};
+            </script>
+        """, height=45)
+
+        reply = st.selectbox("Canned reply", list(voicecall.SIMULATED_REPLIES),
+                             key="voice-reply")
+        transcript = st.text_area("Sam's transcript", voicecall.SIMULATED_REPLIES[reply],
+                                  key=f"voice-transcript-{reply}")
+        if st.button("Ingest call transcript and recheck", type="primary",
+                     disabled=not transcript.strip(), key="voice-ingest"):
+            before = voicecall.status_snapshot(conn)
+            try:
+                kind = voicecall.import_call_transcript(
+                    conn, PACK_PATH, INTAKE_PATH, transcript, f"sim-{time.time_ns()}")
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                st.error(f"Could not import the transcript. {exc}")
+            else:
+                after = voicecall.status_snapshot(conn)
+                changes = voicecall.diff_snapshots(before, after)
+                st.caption(f"Intake result: {kind}")
+                st.dataframe(changes or [{
+                    "Item": call_item["id"],
+                    "Before": before[call_item["id"]][0],
+                    "After": after[call_item["id"]][0],
+                    "Reason before": before[call_item["id"]][1],
+                    "Reason after": after[call_item["id"]][1],
+                }], hide_index=True)
+                if any(change["Before"] != "verified" and change["After"] == "verified"
+                       for change in changes):
+                    st.success("At least one item became verified after rechecking.")
+                else:
+                    st.warning("No item became verified after rechecking.")
 
 with outcome:
     show_decisions_for_today(conn)
