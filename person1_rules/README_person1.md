@@ -2,9 +2,9 @@
 
 `person1_rules.py` reads Sam Hughes's invoices, CIS statements and main bank lines from the Keane & Keith pack and outputs the seed queue as JSON.
 
-    pip install pypdf pytest
-    python person1_rules.py path/to/alfrd-keane-keith-pack > items.json
-    PACK=path/to/alfrd-keane-keith-pack python -m pytest -q tests
+    python3 -m venv .venv && .venv/bin/pip install pypdf pytest
+    .venv/bin/python person1_rules.py path/to/alfrd-keane-keith-pack > items.json
+    PACK=path/to/alfrd-keane-keith-pack .venv/bin/python -m pytest -q tests
 
 Output today: 3 items.
 1. Brixmoor: 5 invoices (HB-0420 to HB-0440) with no payment in the main account, expected £5,924.00 at 20% CIS. Status `challenged`: Brixmoor's CIS statement shows HB-0420 paid on 02/10/2026, so the reminder to Brixmoor is withdrawn and the question goes to Sam.

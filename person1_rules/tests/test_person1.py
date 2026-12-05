@@ -53,3 +53,35 @@ def test_tax_month_end():
 def test_rerun_is_stable():
     first = [i.id for i in r.run(PACK)]
     assert first == [i.id for i in r.run(PACK)]
+
+
+def _query_list_questions():
+    """Read Fiona's Hughes rows from the firm query list xlsx (stdlib only)."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    z = zipfile.ZipFile(PACK / "firm/query-lists/Query lists Nov 2026.xlsx")
+    root = ET.fromstring(z.read("xl/sharedStrings.xml"))
+    strings = ["".join(t.text or "" for t in si.iter(f"{ns}t")) for si in root]
+    return [s for s in strings if s and ("Brixmoor" in s or "Trademill" in s
+                                          or "Calloway" in s)]
+
+
+def test_items_match_fionas_query_list(items):
+    """The agent's gaps are the same three things Fiona actually asked about."""
+    questions = _query_list_questions()
+    assert len(questions) == 3
+    item_ids = set(items)
+    checks = [
+        ("Brixmoor", "hughes:brixmoor:unpaid"),
+        ("Trademill", "hughes:card:hug-bank-202610-0034"),
+        ("Calloway", "hughes:cis:calloway-pike:2026-11"),
+    ]
+    for keyword, item_id in checks:
+        assert any(keyword in q for q in questions), keyword
+        assert item_id in item_ids, item_id
+
+
+def test_expected_total():
+    item = {i.id: i for i in r.run(PACK)}["hughes:brixmoor:unpaid"]
+    assert item.expected_value == "5924.00"

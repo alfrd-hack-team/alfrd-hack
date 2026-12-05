@@ -81,39 +81,53 @@ class BankLine:
 def read_invoices(pack: Path) -> list[Invoice]:
     out = []
     for path in sorted((pack / f"clients/{CLIENT}/sales-invoices").glob("HB-*.pdf")):
-        t = pdf_text(path)
-        flat = " ".join(t.split())
-        ref = re.search(r"Number\s+(HB-\d{4})", t).group(1)
-        inv_date = d(re.search(r"\bDate\s+(\d\d/\d\d/\d{4})", t).group(1))
-        due = re.search(r"Payment Due\s+(\d\d/\d\d/\d{4})", t)
-        customer = re.search(r"PAYMENT DETAILS\s*\n(.+)", t)
-        total = re.search(r"Total Due \(before CIS\)\s*£([\d,\.]+)", flat) or re.search(r"Total Due\s*£([\d,\.]+)", flat)
-        labour = re.search(r"CIS applies to labour £([\d,\.]+)", flat)
-        out.append(Invoice(
-            ref=ref, date=inv_date, due=d(due.group(1)) if due else None,
-            customer=customer.group(1).strip() if customer else "",
-            total=money(total.group(1)) if total else Decimal("0"),
-            cis_labour=money(labour.group(1)) if labour else None,
-            source=str(path.relative_to(pack)),
-        ))
+        try:
+            out.append(read_invoice(pack, path))
+        except (AttributeError, ValueError) as e:
+            print(f"warning: could not parse {path.name}: {e}", file=sys.stderr)
     return out
+
+
+def read_invoice(pack: Path, path: Path) -> Invoice:
+    t = pdf_text(path)
+    flat = " ".join(t.split())
+    ref = re.search(r"Number\s+(HB-\d{4})", t).group(1)
+    inv_date = d(re.search(r"\bDate\s+(\d\d/\d\d/\d{4})", t).group(1))
+    due = re.search(r"Payment Due\s+(\d\d/\d\d/\d{4})", t)
+    customer = re.search(r"PAYMENT DETAILS\s*\n(.+)", t)
+    total = re.search(r"Total Due \(before CIS\)\s*£([\d,\.]+)", flat) or re.search(r"Total Due\s*£([\d,\.]+)", flat)
+    labour = re.search(r"CIS applies to labour £([\d,\.]+)", flat)
+    return Invoice(
+        ref=ref, date=inv_date, due=d(due.group(1)) if due else None,
+        customer=customer.group(1).strip() if customer else "",
+        total=money(total.group(1)) if total else Decimal("0"),
+        cis_labour=money(labour.group(1)) if labour else None,
+        source=str(path.relative_to(pack)),
+    )
 
 
 def read_cis_statements(pack: Path) -> list[CisStatement]:
     out = []
     for path in sorted((pack / f"clients/{CLIENT}/cis").glob("*.pdf")):
-        t = pdf_text(path)
-        contractor = "Brixmoor" if path.name.startswith("Brixmoor") else "Calloway & Pike"
-        month_end = datetime.strptime(path.stem.split("_")[-1], "%Y-%m-%d").date()
-        lines = []
-        for m in re.finditer(r"(\d\d/\d\d/\d{4})\s+(HB-\d{4})\s+([^\n]+)", t):
-            amounts = re.findall(r"£([\d,\.]+)", m.group(3))
-            lines.append(CisLine(m.group(2), d(m.group(1)), money(amounts[-1]) if amounts else None))
-        if not lines:  # Calloway layout: one invoice reference, no pay date column
-            for ref in re.findall(r"HB-\d{4}", t):
-                lines.append(CisLine(ref, None, None))
-        out.append(CisStatement(contractor, month_end, lines, str(path.relative_to(pack))))
+        try:
+            out.append(read_cis_statement(pack, path))
+        except (AttributeError, ValueError) as e:
+            print(f"warning: could not parse {path.name}: {e}", file=sys.stderr)
     return out
+
+
+def read_cis_statement(pack: Path, path: Path) -> CisStatement:
+    t = pdf_text(path)
+    contractor = "Brixmoor" if path.name.startswith("Brixmoor") else "Calloway & Pike"
+    month_end = datetime.strptime(path.stem.split("_")[-1], "%Y-%m-%d").date()
+    lines = []
+    for m in re.finditer(r"(\d\d/\d\d/\d{4})\s+(HB-\d{4})\s+([^\n]+)", t):
+        amounts = re.findall(r"£([\d,\.]+)", m.group(3))
+        lines.append(CisLine(m.group(2), d(m.group(1)), money(amounts[-1]) if amounts else None))
+    if not lines:  # Calloway layout: one invoice reference, no pay date column
+        for ref in re.findall(r"HB-\d{4}", t):
+            lines.append(CisLine(ref, None, None))
+    return CisStatement(contractor, month_end, lines, str(path.relative_to(pack)))
 
 
 def read_main_bank(pack: Path) -> list[BankLine]:
