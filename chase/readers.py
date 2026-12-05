@@ -112,17 +112,17 @@ def read_transcript(path: str | Path) -> str:
 def classify(path: Path) -> str:
     """Detect a dropped file's kind: bank_csv, transcript, document, other."""
     name = path.name.lower()
-    if path.suffix == ".csv":
+    if path.suffix.lower() == ".csv":
         try:
             first = path.open(encoding="utf-8-sig", errors="replace").readline()
         except OSError:
             return "other"
         return "bank_csv" if looks_like_format_a(next(csv.reader([first]))) else "other"
-    if path.suffix == ".txt":
+    if path.suffix.lower() == ".txt":
         if "audio" in name or "transcript" in name or "conversation" in name \
                 or "transcripts" in str(path.parent).lower():
             return "transcript"
         return "transcript"  # intake .txt files are treated as message text
-    if path.suffix == ".pdf":
+    if path.suffix.lower() == ".pdf":
         return "document"
     return "other"

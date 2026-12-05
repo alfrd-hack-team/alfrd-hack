@@ -1,22 +1,24 @@
 """Accountant review workspace. Reads the same SQLite db the worker writes.
 
 Run: .venv/bin/streamlit run app.py -- --db chase.db
-Keep the worker running in another terminal; drop files into intake/ to see
-the queue update live.
+Uploads via Add evidence are ingested and rechecked directly - no worker
+needed. Optionally keep the worker running to also watch intake/ drops.
 """
 from __future__ import annotations
 
+import hmac
 import json
-import shutil
+import os
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from chase import db, drafts  # noqa: E402
+from chase import checker, db, drafts, worker  # noqa: E402
 
 DB_PATH = ROOT / "chase.db"
 PACK_PATH = ROOT / "keane-keith-pack-full"
@@ -38,6 +40,113 @@ def approve_draft(reviewed: dict) -> None:
     finally:
         approval_conn.close()
 
+
+def show_payment_outcome(conn) -> None:
+    """Summarise the Brixmoor payment chase outcome from current evidence."""
+    item = db.get_item(conn, checker.ITEM_UNPAID)
+    if not item:
+        return
+    rows = json.loads(item["detail_json"]).get("invoices", [])
+    if not rows:
+        return
+    matched = [row for row in rows if row.get("status") == "verified"]
+    reply = bool(db.evidence_where(conn, kind="transcript",
+                                   client=checker.CLIENT))
+    st.subheader("Payment chase | Brixmoor")
+    ask = db.get_draft(conn, f"{checker.ITEM_UNPAID}:ask-account")
+    if len(matched) == len(rows):
+        if ask and ask["status"] == "withdrawn":
+            st.success(f"Payment chase withdrawn: {len(matched)} payments "
+                       "matched.")
+        else:
+            st.success(f"{len(matched)} payments matched.")
+    elif matched:
+        st.warning(f"{len(matched)} of {len(rows)} payments matched. The other "
+                   f"{len(rows) - len(matched)} still need evidence.")
+    elif reply:
+        st.info("Reply received. No payments verified yet; the bank statement "
+                "is still needed.")
+    else:
+        st.info(f"{len(rows)} payments are missing from the main account. "
+                "Check the draft before contacting anyone.")
+    anomaly = db.get_item(conn, checker.ITEM_RATE)
+    if anomaly and anomaly["expected_value"]:
+        delta = Decimal(str(anomaly["expected_value"]))
+        relation = "below" if delta > 0 else "above"
+        st.warning(f"CIS difference: £{abs(delta):,.2f} {relation} expected "
+                   "net. Check the deduction rate before closing.")
+    if matched:
+        with st.expander("Compare expected and actual payments"):
+            table = []
+            for r in matched:
+                e = db.evidence_by_id(conn, r["payment_evidence"])
+                source = (f"{e['source_file']} · {e['source_ref']}"
+                          if e else r["payment_evidence"])
+                expected = Decimal(r["expected_net"])
+                paid = Decimal(r["paid"])
+                table.append({
+                    "Invoice": r["ref"],
+                    "Expected net": f"£{expected:,.2f}",
+                    "Bank credit": f"£{paid:,.2f}",
+                    "Amount below expected": f"£{expected - paid:,.2f}",
+                    "Bank source": source,
+                })
+            st.dataframe(table, use_container_width=True, hide_index=True)
+
+CLIENTS = {
+    "hughes": ("Sam Hughes", "Hughes Build & Renovate"),
+    "larkhall": ("Maya Fernandes", "Larkhall Coffee Roasters"),
+    "marram-moth": ("Ellie Marsh", "Marram & Moth"),
+    "carter": ("Helen Carter", "Property lettings"),
+    "jordan-lee": ("Jordan Lee", "Freelance motion design"),
+}
+
+FIONA_EMAIL = "fiona@keane-keith.test"
+ATTENTION_STATES = {"open", "challenged", "follow_up", "for_fiona"}
+
+
+def sign_out() -> None:
+    st.session_state.clear()
+
+
+def select_case() -> None:
+    st.session_state["active_case"] = st.session_state["client-switch"]
+
+
+def open_case(slug: str) -> None:
+    st.session_state["active_case"] = slug
+    st.session_state["client-switch"] = slug
+
+
+def client_priority(conn):
+    """Sort key + labels ordering clients by who needs attention first."""
+    needs = {}
+    for i in db.all_items(conn):
+        if i["status"] in ATTENTION_STATES:
+            needs[i["client"]] = needs.get(i["client"], 0) + 1
+    updated = {e["client"] for kind in ("transcript", "bank_csv_meta")
+               for e in db.evidence_where(conn, kind=kind)
+               if e["client"] in CLIENTS}
+
+    def key(slug):
+        n = needs.get(slug, 0)
+        return (0 if n > 0 else 1 if slug in updated else 2,
+                -n, CLIENTS[slug][0].casefold())
+
+    labels = {}
+    for slug, (name, _) in CLIENTS.items():
+        n = needs.get(slug, 0)
+        if n:
+            labels[slug] = (f"{name} · {n} need{'s' if n == 1 else ''} "
+                            "attention")
+        elif slug in updated:
+            labels[slug] = f"{name} · Evidence update"
+        else:
+            tag = "No open items" if slug == checker.CLIENT else "Overview only"
+            labels[slug] = f"{name} · {tag}"
+    return key, labels
+
+
 STATUS_BADGE = {
     "open": "🔴 open", "challenged": "🟠 challenged", "asked": "🟡 asked",
     "follow_up": "🟡 follow-up", "expected": "⚪ expected",
@@ -47,12 +156,120 @@ STATUS_BADGE = {
 }
 
 st.set_page_config(page_title="Last Ask | Review workspace", layout="wide")
+
+# Single-account sign-in for the local demo - not a production auth system.
+if not st.session_state.get("accountant_signed_in"):
+    st.caption("KEANE & KEITH / PRACTICE WORKSPACE")
+    st.title("Last Ask")
+    st.caption("Keane & Keith | Accountant workspace")
+    st.subheader("Sign in")
+    password = os.environ.get("LAST_ASK_PASSWORD")
+    if password:
+        with st.form("sign_in"):
+            email = st.text_input("Work email", key="login_email")
+            entered = st.text_input("Password", type="password",
+                                    key="login_password")
+            submitted = st.form_submit_button("Sign in", type="primary")
+        if submitted:
+            email_ok = email.strip().casefold() == FIONA_EMAIL
+            pw_ok = hmac.compare_digest(entered.encode("utf-8"),
+                                        password.encode("utf-8"))
+            if email_ok and pw_ok:
+                st.session_state["accountant_signed_in"] = True
+                st.rerun()
+            st.error("That email and password do not match.")
+    else:
+        st.info("Local demo mode. Continue as Fiona without a password. "
+                "Do not use this mode with real client data.")
+        if st.button("Continue as Fiona Keane", key="demo-sign-in",
+                     type="primary"):
+            st.session_state["accountant_signed_in"] = True
+            st.rerun()
+    st.stop()
+
 conn = db.connect(DB_PATH)
 
-st.title("Last Ask")
-st.caption("Accountant workspace | Review evidence and follow up on unresolved "
-           "items.")
-st.caption("Demo client: Sam Hughes · Keane & Keith data pack")
+st.sidebar.markdown("**Last Ask**")
+st.sidebar.caption("Logged in as")
+st.sidebar.markdown("**Fiona Keane**")
+st.sidebar.caption("Accountant · Keane & Keith")
+
+priority_key, client_labels = client_priority(conn)
+ordered = sorted(CLIENTS, key=priority_key)
+active = st.session_state.get("active_case")
+select_kwargs = {}
+if "client-switch" not in st.session_state:
+    select_kwargs["index"] = (["", *ordered].index(active)
+                              if active in CLIENTS else 0)
+st.sidebar.selectbox(
+    "Switch client", ["", *ordered],
+    format_func=lambda slug: client_labels.get(slug, "All client cases"),
+    key="client-switch", on_change=select_case, **select_kwargs)
+st.sidebar.button("Sign out", key="sign-out", on_click=sign_out)
+
+case = st.session_state.get("active_case")
+if case not in CLIENTS:
+    st.caption("KEANE & KEITH / PRACTICE WORKSPACE")
+    st.title("Last Ask")
+    st.subheader("Client cases")
+    st.write("Choose a client to review their case, evidence and follow-ups.")
+    entries = list(CLIENTS.items())
+    for start in range(0, len(entries), 2):
+        for column, (slug, (name, practice)) in zip(
+                st.columns(2), entries[start:start + 2]):
+            with column, st.container(border=True):
+                st.markdown(f"**{practice}**")
+                st.caption(client_labels[slug].split(" · ", 1)[1]
+                           if slug == checker.CLIENT else "Case overview only")
+                st.button(f"Open {name}", key=f"case-{slug}",
+                          type="primary" if slug == checker.CLIENT
+                          else "secondary", width="stretch",
+                          on_click=open_case, args=(slug,))
+    st.stop()
+
+st.button("Back to client cases", key="back-to-cases",
+          on_click=open_case, args=("",))
+name, practice = CLIENTS[case]
+st.title(name)
+st.caption(f"{practice} · Client case")
+if case != checker.CLIENT:
+    st.info("This demo includes a client profile for this case. Evidence "
+            "intake and review are not enabled for this client.")
+    st.stop()
+
+st.caption("Demo mode: messaging is simulated. Uploaded evidence is "
+           "processed live.")
+st.subheader("Add evidence")
+with st.form("evidence_upload", clear_on_submit=True):
+    upload = st.file_uploader("Reply transcript (.txt) or bank statement (.csv)",
+                              type=["txt", "csv"])
+    submit = st.form_submit_button("Import and recheck", type="primary")
+if submit:
+    st.session_state.pop("last_import", None)
+    if upload is None:
+        st.warning("Choose a file first.")
+    else:
+        try:
+            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                        upload.name, upload.getvalue())
+        except (OSError, ValueError) as exc:
+            st.error(str(exc))
+        else:
+            st.session_state["last_import"] = (upload.name, kind)
+if "last_import" in st.session_state:
+    name, kind = st.session_state["last_import"]
+    if kind == "transcript":
+        st.success(f"{name}: reply recorded. A reply does not verify "
+                   "payments.")
+    elif kind == "bank_csv":
+        st.success(f"{name}: bank statement imported. The review queue was "
+                   "rechecked.")
+    elif kind == "duplicate":
+        st.info(f"{name}: already imported.")
+    else:
+        st.warning(f"{name}: no evidence imported ({kind}).")
+
+show_payment_outcome(conn)
 
 items = sorted(db.all_items(conn),
                key=lambda i: (i["expected_value"] or 0), reverse=True)
@@ -150,21 +367,31 @@ with right:
         st.caption(f"{e['at']} · {actor} · {e['change']}")
 
 st.sidebar.subheader("Deliver client files")
-st.sidebar.caption("Simulates Sam's reply arriving. Files go into intake/ and "
-                   "the running worker ingests them - same path as a real drop.")
+st.sidebar.caption("Simulates Sam's reply arriving: staged files are imported "
+                   "and rechecked instantly, the same path as uploads and the "
+                   "terminal intake/ watcher.")
 staging = PACK_PATH / "this-week" / "hughes"
 candidates = sorted(p for p in staging.rglob("*") if p.is_file()) \
     if staging.exists() else []
 pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
 choices = {p.name: p for p in pending}
 picked = st.sidebar.multiselect("Pending client files", list(choices))
-if st.sidebar.button("Deliver to intake", disabled=not picked):
-    INTAKE_PATH.mkdir(exist_ok=True)
+if st.sidebar.button("Deliver and recheck", disabled=not picked):
+    imported = []
     for name in picked:
-        shutil.copy(choices[name], INTAKE_PATH / name)
-    st.sidebar.success(f"Delivered {len(picked)} file(s) - watch the queue.")
+        try:
+            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                        name, choices[name].read_bytes())
+            imported.append(f"{name} ({kind})")
+        except (OSError, ValueError) as exc:
+            st.sidebar.error(f"{name}: {exc}")
+    if imported:
+        st.sidebar.success("Imported " + ", ".join(imported))
 
-auto = st.sidebar.toggle("Live refresh (2s)", value=True)
+st.sidebar.caption("Uploads run the checker directly; the terminal file "
+                   "watcher remains optional for folder drops. Refresh by "
+                   "reloading the page or enabling live refresh.")
+auto = st.sidebar.toggle("Live refresh (2s)", value=False)
 if auto:
     time.sleep(2)
     st.rerun()

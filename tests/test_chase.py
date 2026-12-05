@@ -4,6 +4,7 @@ Run from the repo root:  .venv/bin/python -m pytest -q tests
 """
 import json
 import shutil
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -199,6 +200,155 @@ def test_approval_scan_keeps_transaction_after_malformed_file(
     # No valid new evidence, so the draft still approves; the rejected parse
     # must not have committed the surrounding transaction mid-scan.
     assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "approved"
+
+
+# ------------------------------------------------------------- demo uploads
+
+def test_upload_demo_progression(conn, tmp_path):
+    intake = tmp_path / "intake"
+    kind = worker.import_upload(conn, PACK, intake, TRANSCRIPT.name,
+                                TRANSCRIPT.read_bytes())
+    assert kind == "transcript"
+    e = db.evidence_by_id(conn, str(intake / TRANSCRIPT.name))
+    assert e is not None and e["kind"] == "transcript"
+    # A reply alone must not verify payments.
+    item = db.get_item(conn, checker.ITEM_UNPAID)
+    rows = json.loads(item["detail_json"])["invoices"]
+    assert not any(r.get("status") == "verified" for r in rows)
+
+    kind = worker.import_upload(conn, PACK, intake, THAMESIDE_CSV.name,
+                                THAMESIDE_CSV.read_bytes())
+    assert kind == "bank_csv"
+    item = db.get_item(conn, checker.ITEM_UNPAID)
+    assert item["status"] == "verified"
+    rows = json.loads(item["detail_json"])["invoices"]
+    matched = [r for r in rows if r.get("status") == "verified"]
+    assert len(matched) == 5
+    ev = db.evidence_by_id(conn, matched[0]["payment_evidence"])
+    assert ev["source_file"].endswith(THAMESIDE_CSV.name)
+    rate = db.get_item(conn, checker.ITEM_RATE)
+    assert rate["expected_value"] == pytest.approx(578.00)
+
+    before = db.counts(conn)
+    kind = worker.import_upload(conn, PACK, intake, "copy.csv",
+                                THAMESIDE_CSV.read_bytes())
+    assert kind == "duplicate"
+    assert db.counts(conn) == before
+
+
+def test_upload_preserves_existing_file(conn, tmp_path):
+    intake = tmp_path / "intake"
+    with pytest.raises(ValueError):
+        worker.import_upload(conn, PACK, intake, "../outside.csv", b"x")
+    worker.import_upload(conn, PACK, intake, "note.txt",
+                         TRANSCRIPT.read_bytes())
+    with pytest.raises(ValueError):
+        worker.import_upload(conn, PACK, intake, "note.txt",
+                             b"different transcript bytes\n")
+    assert (intake / "note.txt").read_bytes() == TRANSCRIPT.read_bytes()
+
+
+def test_app_smoke(conn, tmp_path, monkeypatch):
+    """One-shot AppTest run of app.py against a freshly seeded temp DB."""
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.delenv("LAST_ASK_PASSWORD", raising=False)
+    monkeypatch.setattr(sys, "argv", [
+        "app.py", "--db", str(tmp_path / "chase.db"), "--pack", str(PACK),
+        "--intake", str(tmp_path / "intake")])
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert at.title[0].value == "Last Ask"
+    # Signed out: gate only, no case UI
+    assert not at.dataframe
+    assert all(b.key != "case-hughes" for b in at.button)
+    assert all(s.key != "client-switch" for s in at.sidebar.selectbox)
+
+    at.button(key="demo-sign-in").click().run()
+    assert not at.exception
+    assert any("Fiona Keane" in m.value for m in at.sidebar.markdown)
+    sb = at.sidebar.selectbox(key="client-switch")
+    # Home option first, Sam (attention items) next, rest alphabetical
+    assert sb.options[0] == "All client cases"
+    assert sb.options[1].startswith("Sam Hughes")
+    assert [o.split(" · ")[0] for o in sb.options[2:]] == [
+        "Ellie Marsh", "Helen Carter", "Jordan Lee", "Maya Fernandes"]
+    assert "need attention" in sb.format_func("hughes")
+
+    assert at.title[0].value == "Last Ask"
+    assert not at.dataframe
+
+    # Profile-only client case via card
+    at.button(key="case-larkhall").click().run()
+    assert not at.exception
+    assert at.title[0].value == "Maya Fernandes"
+    assert any("not enabled for this client" in i.value for i in at.info)
+    assert not at.dataframe
+
+    at.button(key="back-to-cases").click().run()
+    assert at.title[0].value == "Last Ask"
+
+    # Same profile via the priority dropdown - still no Sam details
+    at.sidebar.selectbox(key="client-switch").set_value("carter").run()
+    assert not at.exception
+    assert at.title[0].value == "Helen Carter"
+    assert any("not enabled for this client" in i.value for i in at.info)
+    assert not at.dataframe
+
+    at.button(key="back-to-cases").click().run()
+    at.button(key="case-hughes").click().run()
+    assert not at.exception
+    assert at.title[0].value == "Sam Hughes"
+    assert any("missing from the main account" in i.value for i in at.info)
+
+    intake = tmp_path / "intake"
+    worker.import_upload(conn, PACK, intake, TRANSCRIPT.name,
+                         TRANSCRIPT.read_bytes())
+    at.run()
+    assert not at.exception
+    assert any("No payments verified yet" in i.value for i in at.info)
+
+    worker.import_upload(conn, PACK, intake, THAMESIDE_CSV.name,
+                         THAMESIDE_CSV.read_bytes())
+    at.run()
+    assert not at.exception
+    assert any("5 payments matched" in s.value for s in at.success)
+    assert any("£578.00 below expected net" in w.value for w in at.warning)
+
+    at.button(key="sign-out").click().run()
+    assert not at.exception
+    assert not at.dataframe
+    assert all(s.key != "client-switch" for s in at.sidebar.selectbox)
+    assert any(s.value == "Sign in" for s in at.subheader)
+
+
+def test_app_signin_gate(conn, tmp_path, monkeypatch):
+    """With LAST_ASK_PASSWORD set, only the right credentials open the app."""
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("LAST_ASK_PASSWORD", "test-only-password")
+    monkeypatch.setattr(sys, "argv", [
+        "app.py", "--db", str(tmp_path / "chase.db"), "--pack", str(PACK),
+        "--intake", str(tmp_path / "intake")])
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert all(b.key != "demo-sign-in" for b in at.button)
+    assert all(s.key != "client-switch" for s in at.sidebar.selectbox)
+
+    at.text_input(key="login_email").set_value("fiona@keane-keith.test")
+    at.text_input(key="login_password").set_value("wrong-password")
+    at.button(key="FormSubmitter:sign_in-Sign in").click().run()
+    assert not at.exception
+    assert any("do not match" in e.value for e in at.error)
+    assert not at.dataframe
+    assert all(s.key != "client-switch" for s in at.sidebar.selectbox)
+
+    at.text_input(key="login_email").set_value("  Fiona@Keane-Keith.TEST ")
+    at.text_input(key="login_password").set_value("test-only-password")
+    at.button(key="FormSubmitter:sign_in-Sign in").click().run()
+    assert not at.exception
+    assert any("Fiona Keane" in m.value for m in at.sidebar.markdown)
+    assert any(s.key == "client-switch" for s in at.sidebar.selectbox)
 
 
 def test_approval_refuses_updated_draft(conn, tmp_path):
