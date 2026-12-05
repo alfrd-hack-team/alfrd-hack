@@ -12,3 +12,7 @@ intake/*
 
 adversarial/runs/*/
 !adversarial/runs/README.md
+
+.cache/reconeval/
+**/reconeval/*.jsonl
+**/reconeval/raw/*.jsonl

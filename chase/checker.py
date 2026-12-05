@@ -11,7 +11,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date, timedelta
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
 
@@ -25,7 +25,6 @@ import person1_rules as p1  # noqa: E402
 
 CLIENT = "hughes"
 AS_OF = date(2026, 12, 4)
-CIS_RATE = Decimal("0.20")
 PENNY = Decimal("0.01")
 CONTRACTORS = {"Brixmoor": "BRIXMOOR", "Calloway & Pike": "CALLOWAY"}
 
@@ -334,8 +333,8 @@ def check(conn, pack: Path) -> None:
                     issues.append(f"{ref}: credit of £{paid:,.2f} is outside the invoice amount limits")
                 if rate is not None and not 0 <= rate <= Decimal("0.30"):
                     issues.append(f"{ref}: implied deduction rate {rate:.2%} is outside 0%–30%")
-                expected = (inv.total - CIS_RATE * labour).quantize(PENNY, ROUND_HALF_UP)
-                if paid != expected and (rate is None or rate.quantize(PENNY) == CIS_RATE):
+                expected = p1.expected_net(inv, cis_rate)[0]
+                if paid != expected and (rate is None or rate.quantize(PENNY) == cis_rate):
                     issues.append(f"{ref}: paid £{paid:,.2f} vs expected net £{expected:,.2f} "
                                   f"(difference £{paid - expected:,.2f})")
                 if issues:
@@ -422,8 +421,8 @@ def check(conn, pack: Path) -> None:
         wrong_rate = [(ref, inv, paid, rate) for ref, inv, paid, rate, _ in matched
                       if rate is not None and rate != cis_rate]
         if wrong_rate:
-            over = sum(paid - (inv.total - cis_rate * inv.cis_labour)
-                       for _, inv, paid, _ in wrong_rate) * -1
+            over = sum(p1.expected_net(inv, cis_rate)[0] - paid
+                       for _, inv, paid, _ in wrong_rate)
             refs = ", ".join(r for r, *_ in wrong_rate)
             rates = ", ".join(f"{r:.0%}" for r in
                               sorted({rate for _, _, _, rate in wrong_rate}))
@@ -442,7 +441,7 @@ def check(conn, pack: Path) -> None:
                 status="for_fiona", reason=reason,
                 expected_value=f"{over:.2f}",
                 expected_note="; ".join(
-                    f"{r}: paid £{p:,.2f} vs expected £{(i.total - cis_rate*i.cis_labour):,.2f}"
+                    f"{r}: paid £{p:,.2f} vs expected £{p1.expected_net(i, cis_rate)[0]:,.2f}"
                     for r, i, p, _ in wrong_rate),
                 evidence_ids=[m[4]["evidence_id"] for m in matched
                               if m[0] in {r for r, *_ in wrong_rate}]
@@ -455,27 +454,29 @@ def check(conn, pack: Path) -> None:
 
     # --- 3. Undisclosed bank accounts --------------------------------------
     known = readers.known_accounts(Path(pack), CLIENT)
-    for e in db.evidence_where(conn, kind="bank_csv_meta", client=CLIENT):
-        meta = json.loads(e["data_json"])
-        if not meta.get("account"):
-            continue
-        acc_id = readers.account_id(meta["sort_code"], meta["account"])
-        item_id = f"{CLIENT}:account:{meta['sort_code']}-{meta['account']}"
-        if acc_id not in known:
-            old = db.get_item(conn, item_id)
-            db.upsert_item(
-                conn, id=item_id, client=CLIENT,
-                title=f"Undisclosed account {meta['sort_code']} {meta['account']}",
-                status="for_fiona",
-                reason=("This account is not in accounts.json - the firm did not "
-                        "know it existed. Contractor income has been landing here "
-                        "since October. Ask Sam whether there are any other "
-                        "accounts and how it is used."),
-                evidence_ids=[e["id"]])
-            if old is None:
-                db.log(conn, item_id, "checker",
-                       f"New account {meta['sort_code']} {meta['account']} not in "
-                       "accounts.json - flagged for accountant review.")
+    # An export can contain several accounts. Group the supporting rows by account.
+    undisclosed = defaultdict(list)
+    for line in bank:
+        sort_code, account = line.get("sort_code", ""), line.get("account", "")
+        if account and readers.account_id(sort_code, account) not in known:
+            undisclosed[sort_code, account].append(line["evidence_id"])
+
+    for (sort_code, account), evidence_ids in undisclosed.items():
+        item_id = f"{CLIENT}:account:{sort_code}-{account}"
+        old = db.get_item(conn, item_id)
+        db.upsert_item(
+            conn, id=item_id, client=CLIENT,
+            title=f"Undisclosed account {sort_code} {account}",
+            status="for_fiona",
+            reason=("This account is not in accounts.json - the firm did not "
+                    "know it existed. Contractor income has been landing here "
+                    "since October. Ask Sam whether there are any other "
+                    "accounts and how it is used."),
+            evidence_ids=evidence_ids)
+        if old is None:
+            db.log(conn, item_id, "checker",
+                   f"New account {sort_code} {account} not in "
+                   "accounts.json - flagged for accountant review.")
 
     # --- 4. CIS statements now expected, per contractor --------------------
     statements = defaultdict(list)

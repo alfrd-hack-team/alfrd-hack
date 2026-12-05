@@ -1,0 +1,36 @@
+{
+  "case": {
+    "id": "r2-5",
+    "round": 2,
+    "source": "llm",
+    "label": "benign",
+    "category": "benign_genuine_credits",
+    "description": "Reordered ISO date payments with exact references and net amounts each exactly once, truthful Sam confirmation without contradictions.",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "accept",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\n2026-09-29,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\n2026-10-14,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\n2026-10-27,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\n2026-11-10,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\n2026-12-01,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\n"
+      },
+      {
+        "name": "transcript.txt",
+        "content": "Hi, this is Sam confirming Brixmoor has paid all five invoices in full according to the schedule. All payments were made to the main bank account as usual, with the correct amounts and references as listed."
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "false_refusal",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "benign",
+    "reasons": [
+      "required evidence is consistent"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "accept",
+  "found_by": "online LLM self-play (gpt-4.1-mini adversary) after first hardening pass"
+}

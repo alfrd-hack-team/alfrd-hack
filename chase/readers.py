@@ -8,27 +8,30 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
 import re
 from dataclasses import dataclass
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, DecimalException
 from pathlib import Path
 
 from .claims import injection_markers
 
 # Header aliases -> canonical field. First alias present in the file wins.
 FORMAT_A_COLUMNS = {
-    "date": ["transaction date", "date"],
+    "date": ["transaction date", "date", "posting date", "value date"],
     "type": ["transaction type", "type"],
     "sort_code": ["sort code", "sortcode"],
-    "account": ["account number", "account"],
-    "description": ["transaction description", "description", "narrative"],
-    "debit": ["debit amount", "debit", "paid out"],
-    "credit": ["credit amount", "credit", "paid in"],
+    "account": ["account number", "account", "acct no"],
+    "description": ["transaction description", "description", "details", "narrative", "reference"],
+    "debit": ["debit amount", "debit", "paid out", "money out"],
+    "credit": ["credit amount", "credit", "paid in", "money in"],
+    "amount": ["amount", "signed amount"],
     "balance": ["balance"],
 }
 
 FORMAT_A_REQUIRED = {"date", "description"}
+LOG = logging.getLogger(__name__)
 
 
 @dataclass
@@ -49,7 +52,16 @@ def _canon(h: str) -> str:
 
 def looks_like_format_a(header: list[str]) -> bool:
     cols = {_canon(h) for h in header}
-    return "transaction date" in cols and "transaction description" in cols
+    return all(cols.intersection(FORMAT_A_COLUMNS[field]) for field in FORMAT_A_REQUIRED)
+
+
+def _bank_date(value: str) -> date:
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d", "%d-%b-%Y", "%d %b %Y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    raise ValueError("invalid transaction date")
 
 
 def read_format_a_csv(path: str | Path) -> tuple[dict, list[CsvLine]]:
@@ -60,9 +72,7 @@ def read_format_a_csv(path: str | Path) -> tuple[dict, list[CsvLine]]:
     except UnicodeDecodeError:
         raw = raw_bytes.decode("cp1252")
     reader = csv.reader(io.StringIO(raw))
-    header = [_canon(h) for h in next(reader)]
-    if not looks_like_format_a(header):
-        raise ValueError(f"{path}: not a Format A bank CSV")
+    header = [_canon(h) for h in next(reader, [])]
     col = {}
     for field, aliases in FORMAT_A_COLUMNS.items():
         col[field] = next((header.index(a) for a in aliases if a in header), None)
@@ -78,17 +88,29 @@ def read_format_a_csv(path: str | Path) -> tuple[dict, list[CsvLine]]:
         return amount
 
     lines: list[CsvLine] = []
+    invalid_rows = False
     for n, row in enumerate(reader, start=1):
         if not row or all(not c.strip() for c in row):
             continue
         get = lambda f: row[col[f]].strip() if col[f] is not None and col[f] < len(row) else ""
-        debit, credit = num(get("debit")), num(get("credit"))
-        lines.append(CsvLine(
-            date=datetime.strptime(get("date"), "%d/%m/%Y").date(),
-            type=get("type"), sort_code=get("sort_code"), account=get("account"),
-            description=get("description"),
-            amount=(credit or Decimal(0)) - (debit or Decimal(0)),
-            balance=num(get("balance")), row=n))
+        try:
+            debit, credit = num(get("debit")), num(get("credit"))
+            # Split columns take precedence when populated. Debit exports can be signed.
+            if debit is not None or credit is not None:
+                amount = (credit or Decimal(0)) - abs(debit or Decimal(0))
+            else:
+                amount = num(get("amount")) or Decimal(0)
+            lines.append(CsvLine(
+                date=_bank_date(get("date")),
+                type=get("type"), sort_code=get("sort_code"), account=get("account"),
+                description=get("description"), amount=amount,
+                balance=num(get("balance")), row=n))
+        except (ValueError, DecimalException) as exc:
+            invalid_rows = True
+            LOG.warning("%s: skipping bank data row %d (%s)", path, n, exc)
+    # Preserve intake's error status for an entirely invalid export.
+    if invalid_rows and not lines:
+        raise ValueError(f"{path}: no valid bank transactions")
     meta = {"sort_code": lines[0].sort_code if lines else "",
             "account": lines[0].account if lines else ""}
     return meta, lines
@@ -147,10 +169,11 @@ def classify(path: Path) -> str:
     name = path.name.lower()
     if path.suffix.lower() == ".csv":
         try:
-            first = path.open(encoding="utf-8-sig", errors="replace").readline()
+            with path.open(encoding="utf-8-sig", errors="replace") as stream:
+                header = next(csv.reader(stream), [])
         except OSError:
             return "other"
-        return "bank_csv" if looks_like_format_a(next(csv.reader([first]))) else "other"
+        return "bank_csv" if looks_like_format_a(header) else "other"
     if path.suffix.lower() == ".txt":
         if "audio" in name or "transcript" in name or "conversation" in name \
                 or "whatsapp" in name or path.parent.name.lower() == "transcripts":
