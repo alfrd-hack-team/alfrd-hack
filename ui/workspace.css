@@ -1,9 +1,9 @@
 :root {
-  --la-accent: #176c6f;
-  --la-rule: #9eb2b7;
-  --la-paper: #e6efee;
-  --la-cover: #102f35;
-  --la-cover-ink: #d8e8e3;
+  --la-accent: #2563eb;
+  --la-rule: #a8b8d0;
+  --la-paper: #e8effa;
+  --la-cover: #12294d;
+  --la-cover-ink: #d8e6fb;
 }
 
 .stApp [data-testid='stCaptionContainer'],
@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0 0 0 48%;
   background: repeating-linear-gradient(0deg, transparent 0 27px,
-    #c8e0da22 27px 28px);
+    #bcd3f022 27px 28px);
   pointer-events: none;
 }
 .st-key-cover_folio h1 {

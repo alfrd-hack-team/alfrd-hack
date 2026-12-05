@@ -568,7 +568,8 @@ st.sidebar.selectbox(
     format_func=lambda slug: client_labels.get(slug, "Claim inbox"),
     key="client-switch", on_change=select_case, **select_kwargs)
 st.sidebar.button("Sign out", key="sign-out", on_click=sign_out)
-if st.sidebar.toggle("Self-play (experimental)", value=False, key="selfplay-toggle"):
+if os.environ.get("LAST_ASK_SELFPLAY") and st.sidebar.toggle(
+        "Self-play (experimental)", value=False, key="selfplay-toggle"):
     try:
         import selfplay_panel
         selfplay_panel.render(st, ROOT)
