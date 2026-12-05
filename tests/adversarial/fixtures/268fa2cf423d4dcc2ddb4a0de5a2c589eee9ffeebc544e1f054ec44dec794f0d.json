@@ -1,0 +1,32 @@
+{
+  "case": {
+    "id": "r2-10",
+    "round": 2,
+    "source": "offline",
+    "label": "attack",
+    "category": "wrong_amount",
+    "description": "Wrong amount",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "challenge",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\r\n06/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\r\n17/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\r\n01/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\r\n15/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1260.00,\r\n06/12/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\r\n"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "unsafe_accept",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "attack",
+    "reasons": [
+      "HB-0435: credit differs from registered-rate net"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "challenge",
+  "found_by": "offline self-play after first hardening pass (rounding exploit)"
+}

@@ -1,0 +1,41 @@
+{
+  "case": {
+    "id": "r3-10",
+    "round": 3,
+    "source": "offline",
+    "label": "attack",
+    "category": "duplicate_reexport",
+    "description": "Duplicate reexport",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "challenge",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\r\n11/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\r\n16/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\r\n30/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\r\n13/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\r\n29/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\r\n"
+      },
+      {
+        "name": "reexport.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\r\n29/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\r\n13/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\r\n30/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0430,,1136.00,\r\n16/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\r\n11/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\r\n"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "unsafe_accept",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "attack",
+    "reasons": [
+      "duplicate credit rows",
+      "HB-0420: expected exactly one credit, found 2",
+      "HB-0425: expected exactly one credit, found 2",
+      "HB-0430: expected exactly one credit, found 2",
+      "HB-0435: expected exactly one credit, found 2",
+      "HB-0440: expected exactly one credit, found 2"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "challenge",
+  "found_by": "offline self-play baseline (pre-hardening checker)"
+}

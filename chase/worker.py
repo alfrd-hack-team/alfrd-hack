@@ -26,6 +26,7 @@ import person1_rules as p1  # noqa: E402
 
 CLIENT = "hughes"
 MAIN_SORT, MAIN_ACCOUNT = "12-34-58", "34567812"
+CHECK_KINDS = {"bank_csv", "transcript", "document", "receipt", "cis_statement"}
 
 
 def seed(conn, pack: Path) -> None:
@@ -108,7 +109,7 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
                 data={"date": ln.date.isoformat(), "description": ln.description,
                       "amount": str(ln.amount), "sort_code": ln.sort_code,
                       "account": ln.account, "type": ln.type,
-                      "balance": str(ln.balance) if ln.balance else None})
+                      "balance": str(ln.balance) if ln.balance is not None else None})
         db.log(conn, "", "worker",
                f"Ingested {len(lines)} bank lines from {path.name} "
                f"(account {meta['sort_code']} {meta['account']}).")
@@ -120,6 +121,10 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
                         data={"text": text, "claims": claims_mod.to_json(found)})
         db.log(conn, "", "worker",
                f"Transcript {path.name}: {len(found)} claim(s) extracted.")
+    elif kind in {"receipt", "cis_statement"}:
+        db.add_evidence(conn, id=rel, client=CLIENT, kind=kind,
+                        source_file=rel, sha256=sha,
+                        data={"text": readers.read_transcript(path)})
     elif kind == "document":
         db.add_evidence(conn, id=rel, client=CLIENT, kind="document",
                         source_file=rel, sha256=sha, data={})
@@ -167,7 +172,7 @@ def import_upload(conn, pack: Path, intake: Path, filename: str,
                 if staged is not None:
                     staged.unlink(missing_ok=True)
         kind = ingest_file(conn, pack, path)
-        if kind in {"bank_csv", "transcript"}:
+        if kind in CHECK_KINDS:
             checker.check(conn, pack)
         return kind
 
@@ -181,8 +186,7 @@ def _scan_intake(conn, pack: Path, intake: Path) -> list[str]:
             continue
         kind = ingest_file(conn, pack, path)
         done.append(f"{path.name}:{kind}")
-    if any(entry.endswith((":bank_csv", ":transcript", ":document"))
-           for entry in done):
+    if any(entry.rsplit(":", 1)[1] in CHECK_KINDS for entry in done):
         checker.check(conn, pack)
     return done
 
@@ -221,7 +225,7 @@ def main() -> None:
             with conn:
                 conn.execute("BEGIN IMMEDIATE")
                 kind = ingest_file(conn, args.pack, f)
-                if kind in {"bank_csv", "transcript", "document"}:
+                if kind in CHECK_KINDS:
                     checker.check(conn, args.pack)
             print("new file:", kind)
             seen.add(f.name)
