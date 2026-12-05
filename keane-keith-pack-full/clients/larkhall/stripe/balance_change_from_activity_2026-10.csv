@@ -1,0 +1,167 @@
+available_on,balance_transaction_id,created,currency,description,fee,gross,net,reporting_category
+2026-10-02 00:00:00,txn_3TmLk010646,2026-10-01 07:24:48,gbp,Order #LK-2607 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-02 00:00:00,txn_3TmLk010625,2026-10-01 09:33:09,gbp,Order #LK-2586 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-02 00:00:00,txn_3TmLk010639,2026-10-01 12:07:35,gbp,Order #LK-2600 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-02 00:00:00,txn_3TmLk010618,2026-10-01 14:16:56,gbp,Order #LK-2579 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-02 00:00:00,txn_3TmLk010632,2026-10-01 17:50:22,gbp,Order #LK-2593 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-09 00:00:00,txn_3TmLk010677,2026-10-02 09:18:01,gbp,Order #LK-2638 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-09 00:00:00,txn_3TmLk010656,2026-10-02 11:27:22,gbp,Order #LK-2617 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-09 00:00:00,txn_3TmLk010670,2026-10-02 14:01:48,gbp,Order #LK-2631 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-09 00:00:00,txn_3TmLk010649,2026-10-02 16:10:09,gbp,Order #LK-2610 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-09 00:00:00,txn_3TmLk010684,2026-10-02 17:35:14,gbp,Order #LK-2645 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-09 00:00:00,txn_3TmLk010663,2026-10-02 19:44:35,gbp,Order #LK-2624 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-09 00:00:00,txn_3TmLk010685,2026-10-03 07:46:33,gbp,Order #LK-2646 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-09 00:00:00,txn_3TmLk010664,2026-10-03 09:55:54,gbp,Order #LK-2625 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-09 00:00:00,txn_3TmLk010678,2026-10-03 12:29:20,gbp,Order #LK-2639 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-09 00:00:00,txn_3TmLk010657,2026-10-03 14:38:41,gbp,Order #LK-2618 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-09 00:00:00,txn_3TmLk010671,2026-10-03 17:12:07,gbp,Order #LK-2632 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-09 00:00:00,txn_3TmLk010650,2026-10-03 19:21:28,gbp,Order #LK-2611 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-09 00:00:00,txn_3TmLk010672,2026-10-04 07:23:26,gbp,Order #LK-2633 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-09 00:00:00,txn_3TmLk010651,2026-10-04 09:32:47,gbp,Order #LK-2612 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-09 00:00:00,txn_3TmLk010665,2026-10-04 12:06:13,gbp,Order #LK-2626 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-09 00:00:00,txn_3TmLk010679,2026-10-04 15:40:39,gbp,Order #LK-2640 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-09 00:00:00,txn_3TmLk010658,2026-10-04 17:49:00,gbp,Order #LK-2619 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-09 00:00:00,txn_3TmLk010659,2026-10-05 07:00:19,gbp,Order #LK-2620 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-09 00:00:00,txn_3TmLk010673,2026-10-05 10:34:45,gbp,Order #LK-2634 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-09 00:00:00,txn_3TmLk010652,2026-10-05 12:43:06,gbp,Order #LK-2613 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-09 00:00:00,txn_3TmLk010666,2026-10-05 15:17:32,gbp,Order #LK-2627 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-09 00:00:00,txn_3TmLk010680,2026-10-05 18:51:58,gbp,Order #LK-2641 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-09 00:00:00,txn_3TmLk010681,2026-10-06 08:02:17,gbp,Order #LK-2642 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-09 00:00:00,txn_3TmLk010660,2026-10-06 10:11:38,gbp,Order #LK-2621 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-09 00:00:00,txn_3TmLk010674,2026-10-06 13:45:04,gbp,Order #LK-2635 - Ethiopia Guji Single Origin (1kg),0.83,42.00,41.17,charge
+2026-10-09 00:00:00,txn_3TmLk010653,2026-10-06 15:54:25,gbp,Order #LK-2614 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-09 00:00:00,txn_3TmLk010667,2026-10-06 18:28:51,gbp,Order #LK-2628 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-09 00:00:00,txn_3TmLk010668,2026-10-07 08:39:10,gbp,Order #LK-2629 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-09 00:00:00,txn_3TmLk010682,2026-10-07 11:13:36,gbp,Order #LK-2643 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-09 00:00:00,txn_3TmLk010661,2026-10-07 13:22:57,gbp,Order #LK-2622 - Roaster Discovery Trio (3 x 250g),0.62,28.00,27.38,charge
+2026-10-09 00:00:00,txn_3TmLk010675,2026-10-07 16:56:23,gbp,Order #LK-2636 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-09 00:00:00,txn_3TmLk010654,2026-10-07 18:05:44,gbp,Order #LK-2615 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-09 00:00:00,txn_3TmLk010655,2026-10-08 08:16:03,gbp,Order #LK-2616 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-09 00:00:00,txn_3TmLk010669,2026-10-08 11:50:29,gbp,Order #LK-2630 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-09 00:00:00,txn_3TmLk010683,2026-10-08 14:24:55,gbp,Order #LK-2644 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-09 00:00:00,txn_3TmLk010662,2026-10-08 16:33:16,gbp,Order #LK-2623 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-09 00:00:00,txn_3TmLk010676,2026-10-08 19:07:42,gbp,Order #LK-2637 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010707,2026-10-09 08:01:55,gbp,Order #LK-2668 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-16 00:00:00,txn_3TmLk010686,2026-10-09 10:10:16,gbp,Order #LK-2647 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-16 00:00:00,txn_3TmLk010721,2026-10-09 11:35:21,gbp,Order #LK-2682 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-16 00:00:00,txn_3TmLk010700,2026-10-09 13:44:42,gbp,Order #LK-2661 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-16 00:00:00,txn_3TmLk010714,2026-10-09 16:18:08,gbp,Order #LK-2675 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-16 00:00:00,txn_3TmLk010693,2026-10-09 18:27:29,gbp,Order #LK-2654 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-16 00:00:00,txn_3TmLk010694,2026-10-10 08:38:48,gbp,Order #LK-2655 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-16 00:00:00,txn_3TmLk010708,2026-10-10 11:12:14,gbp,Order #LK-2669 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-16 00:00:00,txn_3TmLk010687,2026-10-10 13:21:35,gbp,Order #LK-2648 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-16 00:00:00,txn_3TmLk010722,2026-10-10 14:46:40,gbp,Order #LK-2683 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-16 00:00:00,txn_3TmLk010701,2026-10-10 16:55:01,gbp,Order #LK-2662 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-16 00:00:00,txn_3TmLk010715,2026-10-10 19:29:27,gbp,Order #LK-2676 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-16 00:00:00,txn_3TmLk010716,2026-10-11 09:40:46,gbp,Order #LK-2677 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-16 00:00:00,txn_3TmLk010695,2026-10-11 11:49:07,gbp,Order #LK-2656 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-16 00:00:00,txn_3TmLk010709,2026-10-11 14:23:33,gbp,Order #LK-2670 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-16 00:00:00,txn_3TmLk010688,2026-10-11 16:32:54,gbp,Order #LK-2649 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010702,2026-10-11 19:06:20,gbp,Order #LK-2663 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-16 00:00:00,txn_3TmLk010703,2026-10-12 09:17:39,gbp,Order #LK-2664 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-16 00:00:00,txn_3TmLk010723,2026-10-12 10:15:00,gbp,Refund for order #LK-2622 (damaged postal box),0.00,-28.00,-28.00,refund
+2026-10-16 00:00:00,txn_3TmLk010717,2026-10-12 12:51:05,gbp,Order #LK-2678 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-16 00:00:00,txn_3TmLk010696,2026-10-12 14:00:26,gbp,Order #LK-2657 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010710,2026-10-12 17:34:52,gbp,Order #LK-2671 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-16 00:00:00,txn_3TmLk010689,2026-10-12 19:43:13,gbp,Order #LK-2650 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-16 00:00:00,txn_3TmLk010711,2026-10-13 07:45:11,gbp,Order #LK-2672 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-16 00:00:00,txn_3TmLk010690,2026-10-13 09:54:32,gbp,Order #LK-2651 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-16 00:00:00,txn_3TmLk010704,2026-10-13 12:28:58,gbp,Order #LK-2665 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010718,2026-10-13 15:02:24,gbp,Order #LK-2679 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-16 00:00:00,txn_3TmLk010697,2026-10-13 17:11:45,gbp,Order #LK-2658 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-16 00:00:00,txn_3TmLk010698,2026-10-14 07:22:04,gbp,Order #LK-2659 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-16 00:00:00,txn_3TmLk010712,2026-10-14 10:56:30,gbp,Order #LK-2673 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010691,2026-10-14 12:05:51,gbp,Order #LK-2652 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-16 00:00:00,txn_3TmLk010724,2026-10-14 14:40:00,gbp,Chargeback dispute for order #LK-2635 (unrecognised card charge),20.00,-42.00,-62.00,dispute
+2026-10-16 00:00:00,txn_3TmLk010705,2026-10-14 15:39:17,gbp,Order #LK-2666 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-16 00:00:00,txn_3TmLk010719,2026-10-14 18:13:43,gbp,Order #LK-2680 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-16 00:00:00,txn_3TmLk010720,2026-10-15 08:24:02,gbp,Order #LK-2681 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-16 00:00:00,txn_3TmLk010699,2026-10-15 10:33:23,gbp,Order #LK-2660 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-16 00:00:00,txn_3TmLk010713,2026-10-15 13:07:49,gbp,Order #LK-2674 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-16 00:00:00,txn_3TmLk010692,2026-10-15 15:16:10,gbp,Order #LK-2653 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-16 00:00:00,txn_3TmLk010706,2026-10-15 18:50:36,gbp,Order #LK-2667 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010739,2026-10-16 07:44:49,gbp,Order #LK-2698 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-23 00:00:00,txn_3TmLk010753,2026-10-16 10:18:15,gbp,Order #LK-2712 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-23 00:00:00,txn_3TmLk010732,2026-10-16 12:27:36,gbp,Order #LK-2691 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-23 00:00:00,txn_3TmLk010746,2026-10-16 15:01:02,gbp,Order #LK-2705 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-23 00:00:00,txn_3TmLk010725,2026-10-16 17:10:23,gbp,Order #LK-2684 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-23 00:00:00,txn_3TmLk010760,2026-10-16 18:35:28,gbp,Order #LK-2719 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010726,2026-10-17 07:21:42,gbp,Order #LK-2685 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-23 00:00:00,txn_3TmLk010761,2026-10-17 08:46:47,gbp,Order #LK-2720 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-23 00:00:00,txn_3TmLk010740,2026-10-17 10:55:08,gbp,Order #LK-2699 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-23 00:00:00,txn_3TmLk010754,2026-10-17 13:29:34,gbp,Order #LK-2713 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-23 00:00:00,txn_3TmLk010733,2026-10-17 15:38:55,gbp,Order #LK-2692 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-23 00:00:00,txn_3TmLk010747,2026-10-17 18:12:21,gbp,Order #LK-2706 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-23 00:00:00,txn_3TmLk010748,2026-10-18 08:23:40,gbp,Order #LK-2707 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-23 00:00:00,txn_3TmLk010727,2026-10-18 10:32:01,gbp,Order #LK-2686 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-23 00:00:00,txn_3TmLk010741,2026-10-18 13:06:27,gbp,Order #LK-2700 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-23 00:00:00,txn_3TmLk010755,2026-10-18 16:40:53,gbp,Order #LK-2714 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-23 00:00:00,txn_3TmLk010734,2026-10-18 18:49:14,gbp,Order #LK-2693 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-23 00:00:00,txn_3TmLk010735,2026-10-19 08:00:33,gbp,Order #LK-2694 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-23 00:00:00,txn_3TmLk010749,2026-10-19 11:34:59,gbp,Order #LK-2708 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-23 00:00:00,txn_3TmLk010728,2026-10-19 13:43:20,gbp,Order #LK-2687 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010742,2026-10-19 16:17:46,gbp,Order #LK-2701 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-23 00:00:00,txn_3TmLk010756,2026-10-19 19:51:12,gbp,Order #LK-2715 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-23 00:00:00,txn_3TmLk010757,2026-10-20 09:02:31,gbp,Order #LK-2716 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-23 00:00:00,txn_3TmLk010736,2026-10-20 11:11:52,gbp,Order #LK-2695 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010750,2026-10-20 14:45:18,gbp,Order #LK-2709 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-23 00:00:00,txn_3TmLk010729,2026-10-20 16:54:39,gbp,Order #LK-2688 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-23 00:00:00,txn_3TmLk010743,2026-10-20 19:28:05,gbp,Order #LK-2702 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-23 00:00:00,txn_3TmLk010744,2026-10-21 09:39:24,gbp,Order #LK-2703 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010758,2026-10-21 12:13:50,gbp,Order #LK-2717 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-23 00:00:00,txn_3TmLk010737,2026-10-21 14:22:11,gbp,Order #LK-2696 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-23 00:00:00,txn_3TmLk010751,2026-10-21 17:56:37,gbp,Order #LK-2710 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-23 00:00:00,txn_3TmLk010730,2026-10-21 19:05:58,gbp,Order #LK-2689 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-23 00:00:00,txn_3TmLk010752,2026-10-22 07:07:56,gbp,Order #LK-2711 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-23 00:00:00,txn_3TmLk010731,2026-10-22 09:16:17,gbp,Order #LK-2690 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-23 00:00:00,txn_3TmLk010745,2026-10-22 12:50:43,gbp,Order #LK-2704 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-23 00:00:00,txn_3TmLk010759,2026-10-22 15:24:09,gbp,Order #LK-2718 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-23 00:00:00,txn_3TmLk010738,2026-10-22 17:33:30,gbp,Order #LK-2697 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-30 00:00:00,txn_3TmLk010783,2026-10-23 09:01:09,gbp,Order #LK-2742 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-30 00:00:00,txn_3TmLk010762,2026-10-23 11:10:30,gbp,Order #LK-2721 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-30 00:00:00,txn_3TmLk010797,2026-10-23 12:35:35,gbp,Order #LK-2756 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-30 00:00:00,txn_3TmLk010776,2026-10-23 14:44:56,gbp,Order #LK-2735 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-30 00:00:00,txn_3TmLk010790,2026-10-23 17:18:22,gbp,Order #LK-2749 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-30 00:00:00,txn_3TmLk010769,2026-10-23 19:27:43,gbp,Order #LK-2728 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-30 00:00:00,txn_3TmLk010791,2026-10-24 07:29:41,gbp,Order #LK-2750 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-30 00:00:00,txn_3TmLk010770,2026-10-24 09:38:02,gbp,Order #LK-2729 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-30 00:00:00,txn_3TmLk010784,2026-10-24 12:12:28,gbp,Order #LK-2743 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-30 00:00:00,txn_3TmLk010763,2026-10-24 14:21:49,gbp,Order #LK-2722 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-30 00:00:00,txn_3TmLk010798,2026-10-24 15:46:54,gbp,Order #LK-2757 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-30 00:00:00,txn_3TmLk010777,2026-10-24 17:55:15,gbp,Order #LK-2736 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-30 00:00:00,txn_3TmLk010778,2026-10-25 08:06:34,gbp,Order #LK-2737 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-30 00:00:00,txn_3TmLk010792,2026-10-25 11:40:00,gbp,Order #LK-2751 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-30 00:00:00,txn_3TmLk010771,2026-10-25 13:49:21,gbp,Order #LK-2730 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-30 00:00:00,txn_3TmLk010785,2026-10-25 16:23:47,gbp,Order #LK-2744 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-30 00:00:00,txn_3TmLk010764,2026-10-25 18:32:08,gbp,Order #LK-2723 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-30 00:00:00,txn_3TmLk010765,2026-10-26 08:43:27,gbp,Order #LK-2724 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-30 00:00:00,txn_3TmLk010779,2026-10-26 11:17:53,gbp,Order #LK-2738 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-30 00:00:00,txn_3TmLk010793,2026-10-26 14:51:19,gbp,Order #LK-2752 - Monthly Bean Subscription (4 x 250g),0.80,40.00,39.20,charge
+2026-10-30 00:00:00,txn_3TmLk010772,2026-10-26 16:00:40,gbp,Order #LK-2731 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-30 00:00:00,txn_3TmLk010786,2026-10-26 19:34:06,gbp,Order #LK-2745 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-30 00:00:00,txn_3TmLk010787,2026-10-27 09:45:25,gbp,Order #LK-2746 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-30 00:00:00,txn_3TmLk010766,2026-10-27 11:54:46,gbp,Order #LK-2725 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-30 00:00:00,txn_3TmLk010780,2026-10-27 14:28:12,gbp,Order #LK-2739 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-30 00:00:00,txn_3TmLk010794,2026-10-27 17:02:38,gbp,Order #LK-2753 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-10-30 00:00:00,txn_3TmLk010773,2026-10-27 19:11:59,gbp,Order #LK-2732 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-30 00:00:00,txn_3TmLk010774,2026-10-28 09:22:18,gbp,Order #LK-2733 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-10-30 00:00:00,txn_3TmLk010788,2026-10-28 12:56:44,gbp,Order #LK-2747 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-30 00:00:00,txn_3TmLk010767,2026-10-28 14:05:05,gbp,Order #LK-2726 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-30 00:00:00,txn_3TmLk010781,2026-10-28 17:39:31,gbp,Order #LK-2740 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-30 00:00:00,txn_3TmLk010795,2026-10-28 20:13:57,gbp,Order #LK-2754 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-10-30 00:00:00,txn_3TmLk010796,2026-10-29 10:24:16,gbp,Order #LK-2755 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-10-30 00:00:00,txn_3TmLk010775,2026-10-29 12:33:37,gbp,Order #LK-2734 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-10-30 00:00:00,txn_3TmLk010789,2026-10-29 15:07:03,gbp,Order #LK-2748 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-10-30 00:00:00,txn_3TmLk010768,2026-10-29 17:16:24,gbp,Order #LK-2727 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-10-30 00:00:00,txn_3TmLk010782,2026-10-29 20:50:50,gbp,Order #LK-2741 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-06 00:00:00,txn_3TmLk010806,2026-10-30 09:34:19,gbp,Order #LK-2765 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge
+2026-11-06 00:00:00,txn_3TmLk010820,2026-10-30 12:08:45,gbp,Order #LK-2779 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-06 00:00:00,txn_3TmLk010834,2026-10-30 15:42:11,gbp,Order #LK-2793 - Roaster's Choice Quarterly Taster Box (4 x 250g),0.98,52.00,51.02,charge
+2026-11-06 00:00:00,txn_3TmLk010813,2026-10-30 17:51:32,gbp,Order #LK-2772 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-06 00:00:00,txn_3TmLk010827,2026-10-30 20:25:58,gbp,Order #LK-2786 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-06 00:00:00,txn_3TmLk010828,2026-10-31 10:36:17,gbp,Order #LK-2787 - Stockwell Sunrise + Ethiopia Guji Twin Pack (2 x 500g),0.86,44.00,43.14,charge
+2026-11-06 00:00:00,txn_3TmLk010807,2026-10-31 12:45:38,gbp,Order #LK-2766 - Night Bus 1kg + Slow Lane 250g Bundle,0.92,48.00,47.08,charge
+2026-11-06 00:00:00,txn_3TmLk010821,2026-10-31 15:19:04,gbp,Order #LK-2780 - Colombia Huila + Brazil Cerrado Duo (2 x 1kg),1.04,56.00,54.96,charge
+2026-11-06 00:00:00,txn_3TmLk010800,2026-10-31 17:28:25,gbp,Order #LK-2759 - Office Espresso Box (2 x 1kg Arch Rival),1.10,60.00,58.90,charge
+2026-11-06 00:00:00,txn_3TmLk010835,2026-10-31 18:53:30,gbp,Order #LK-2794 - Home Barista Bulk Pack (2 x 1kg Single Origin),1.16,64.00,62.84,charge
+2026-11-06 00:00:00,txn_3TmLk010814,2026-10-31 20:02:51,gbp,Order #LK-2773 - Arch Rival 1kg Bag,0.74,36.00,35.26,charge

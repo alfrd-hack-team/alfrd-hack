@@ -1,0 +1,14 @@
+{
+  "liabilities": [
+    {
+      "taxPeriod": {
+        "from": "2026-06-01",
+        "to": "2026-08-31"
+      },
+      "type": "VAT Return Debit Charge",
+      "originalAmount": 6025.2,
+      "outstandingAmount": 0.0,
+      "due": "2026-10-07"
+    }
+  ]
+}

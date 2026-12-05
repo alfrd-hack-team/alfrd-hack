@@ -130,6 +130,10 @@ def check(conn, pack: Path) -> None:
 
     invoices = {i.ref: i for i in p1.read_invoices(Path(pack))}
     held = {(s.contractor, s.tax_month_end) for s in p1.read_cis_statements(Path(pack))}
+    cis_rate, rate_src = p1.registered_cis_rate(Path(pack))
+    if rate_src:
+        db.add_evidence(conn, id=rate_src, client=CLIENT, kind="document",
+                        source_file=rate_src)
 
     # --- 1. Re-evaluate the unpaid-invoice item invoice by invoice ---------
     item = db.get_item(conn, ITEM_UNPAID)
@@ -246,30 +250,33 @@ def check(conn, pack: Path) -> None:
 
         # --- 2. Deduction-rate anomaly -------------------------------------
         wrong_rate = [(ref, inv, paid, rate) for ref, inv, paid, rate, _ in matched
-                      if rate is not None and rate != CIS_RATE]
+                      if rate is not None and rate != cis_rate]
         if wrong_rate:
-            over = sum(paid - (inv.total - CIS_RATE * inv.cis_labour)
+            over = sum(paid - (inv.total - cis_rate * inv.cis_labour)
                        for _, inv, paid, _ in wrong_rate) * -1
             refs = ", ".join(r for r, *_ in wrong_rate)
             rates = ", ".join(f"{r:.0%}" for r in
                               sorted({rate for _, _, _, rate in wrong_rate}))
+            src_note = (f" ({Path(rate_src).name})" if rate_src else "")
             reason = (f"{refs}: implied deduction rate(s) {rates} on "
                       f"{len(wrong_rate)} invoice(s), £{over:,.2f} aggregate "
-                      "shortfall against expected net at 20% (negative means "
-                      "more cash than expected). Ask the reviewing accountant "
-                      "to verify the "
+                      f"shortfall against expected net at {cis_rate:.0%}"
+                      f"{src_note} (negative means more cash than expected). "
+                      "Ask the reviewing accountant to verify the "
                       "contractor's rate and obtain the CIS statements.")
             old = db.get_item(conn, ITEM_RATE)
             db.upsert_item(
                 conn, id=ITEM_RATE, client=CLIENT,
-                title="Brixmoor payment differs from expected net at 20% CIS",
+                title=f"Brixmoor payment differs from expected net at "
+                      f"{cis_rate:.0%} CIS",
                 status="for_fiona", reason=reason,
                 expected_value=f"{over:.2f}",
                 expected_note="; ".join(
-                    f"{r}: paid £{p:,.2f} vs expected £{(i.total - CIS_RATE*i.cis_labour):,.2f}"
+                    f"{r}: paid £{p:,.2f} vs expected £{(i.total - cis_rate*i.cis_labour):,.2f}"
                     for r, i, p, _ in wrong_rate),
                 evidence_ids=[m[4]["evidence_id"] for m in matched
-                              if m[0] in {r for r, *_ in wrong_rate}])
+                              if m[0] in {r for r, *_ in wrong_rate}]
+                              + ([rate_src] if rate_src else []))
             if old is None or old["reason"] != reason:
                 db.log(conn, ITEM_RATE, "checker",
                        f"Raised: {rates} implied rate(s), £{over:,.2f} "
