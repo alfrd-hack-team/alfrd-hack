@@ -10,3 +10,6 @@ keane-keith-pack-full/
 intake/*
 !intake/.gitkeep
 .devin/
+
+adversarial/runs/*/
+!adversarial/runs/README.md
