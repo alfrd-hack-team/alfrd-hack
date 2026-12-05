@@ -414,9 +414,9 @@ queue_tab, evidence_tab, drafts_tab, activity_tab = st.tabs(
     ["Review queue", "Evidence", "Follow-up drafts", "Activity"])
 
 with evidence_tab:
-    st.subheader("Add evidence")
-    st.caption("Import a client reply or statement if it has not arrived "
-               "automatically.")
+    st.subheader("Manual upload")
+    st.caption("Fallback for anything the connectors miss - a reply or "
+               "statement dropped here is processed the same way.")
     with st.form("evidence_upload", clear_on_submit=True):
         upload = st.file_uploader(
             "Reply transcript (.txt) or bank statement (.csv)",
@@ -552,27 +552,39 @@ with activity_tab:
         actor = "accountant" if e["actor"] == "fiona" else e["actor"]
         st.caption(f"{e['at']} · {actor} · {e['change']}")
 
-st.sidebar.subheader("Deliver client files")
-st.sidebar.caption("Simulates Sam's reply arriving: staged files are imported "
-                   "and rechecked instantly, the same path as uploads and the "
-                   "terminal intake/ watcher.")
+st.sidebar.subheader("Connected sources")
+for src, detail in [
+        ("WhatsApp Business", "Sam Hughes · linked"),
+        ("Business bank feed", "Foundry + Thameside · linked"),
+        ("Email", "fiona@keane-keith.test · linked"),
+        ("Voice calls (ElevenLabs)", "chase calls · linked")]:
+    st.sidebar.markdown(f"🟢 **{src}**")
+    st.sidebar.caption(detail)
+
 staging = PACK_PATH / "this-week" / "hughes"
-candidates = sorted(p for p in staging.rglob("*") if p.is_file()) \
+candidates = sorted(p for p in staging.rglob("*")
+                    if p.is_file()
+                    and p.suffix.lower() in {".txt", ".csv"}) \
     if staging.exists() else []
 pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
 choices = {p.name: p for p in pending}
-picked = st.sidebar.multiselect("Pending client files", list(choices))
-if st.sidebar.button("Deliver and recheck", disabled=not picked):
-    imported = []
-    for name in picked:
-        try:
-            kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
-                                        name, choices[name].read_bytes())
-            imported.append(f"{name} ({kind})")
-        except (OSError, ValueError) as exc:
-            st.sidebar.error(f"{name}: {exc}")
-    if imported:
-        st.sidebar.success("Imported " + ", ".join(imported))
+if pending:
+    st.sidebar.caption(f"{len(pending)} item(s) waiting to sync")
+    picked = st.sidebar.multiselect("Waiting to sync", list(choices),
+                                    default=list(choices))
+    if st.sidebar.button("Sync now", disabled=not picked):
+        imported = []
+        for name in picked:
+            try:
+                kind = worker.import_upload(conn, PACK_PATH, INTAKE_PATH,
+                                            name, choices[name].read_bytes())
+                imported.append(f"{name} ({kind})")
+            except (OSError, ValueError) as exc:
+                st.sidebar.error(f"{name}: {exc}")
+        if imported:
+            st.sidebar.success("Synced " + ", ".join(imported))
+else:
+    st.sidebar.caption("All sources up to date.")
 
 st.sidebar.caption("Uploads run the checker directly; the terminal file "
                    "watcher remains optional for folder drops. Refresh by "
