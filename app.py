@@ -42,30 +42,120 @@ def approve_draft(reviewed: dict) -> None:
         approval_conn.close()
 
 
-def show_payment_outcome(conn) -> None:
-    """Summarise the Brixmoor payment chase outcome from current evidence."""
+def deliver_demo_file(path: Path) -> None:
+    delivery_conn = db.connect(DB_PATH)
+    try:
+        st.session_state["delivery_result"] = (
+            path.name, worker.import_upload(delivery_conn, PACK_PATH,
+                                            INTAKE_PATH, path.name,
+                                            path.read_bytes()))
+    except (OSError, ValueError) as exc:
+        st.session_state["delivery_result"] = (path.name, f"error: {exc}")
+    finally:
+        delivery_conn.close()
+
+
+def payment_claim(conn) -> dict | None:
+    """Derived claim model: the latest supported reply vs the records."""
     item = db.get_item(conn, checker.ITEM_UNPAID)
     if not item:
-        return
-    rows = json.loads(item["detail_json"]).get("invoices", [])
+        return None
+    detail = json.loads(item["detail_json"])
+    rows = detail.get("invoices", [])
     if not rows:
-        return
+        return None
     matched = [row for row in rows if row.get("status") == "verified"]
-    reply = bool(db.evidence_where(conn, kind="transcript",
-                                   client=checker.CLIENT))
+
+    replies = sorted(db.evidence_where(conn, kind="transcript",
+                                       client=checker.CLIENT),
+                     key=lambda e: (e["ingested_at"], e["id"]), reverse=True)
+    excerpts, excerpt_source, excerpt_at = [], "", ""
+    for e in replies:
+        claims = json.loads(e["data_json"]).get("claims", [])
+        found = [c["text"] for c in claims
+                 if isinstance(c.get("text"), str)
+                 and {"brixmoor", "account"}.intersection(
+                     c.get("subjects", []))]
+        if found:
+            excerpts = found[:2]
+            excerpt_source = Path(e["source_file"]).name
+            excerpt_at = e["ingested_at"]
+            break
+
     ask = db.get_draft(conn, f"{checker.ITEM_UNPAID}:ask-account")
+    followup = db.get_draft(conn, f"{checker.ITEM_UNPAID}:followup")
     anomaly = db.get_item(conn, checker.ITEM_RATE)
-    if anomaly and anomaly["status"] == "for_fiona":
+    inv_ids = json.loads(item["evidence_ids"])
+    cis_src = next(
+        (e["source_file"] for eid in inv_ids
+         if (e := db.evidence_by_id(conn, eid))
+         and "/cis/" in e["source_file"]
+         and "brixmoor" in Path(e["source_file"]).name.lower()),
+        None)
+    if matched and len(matched) < len(rows):
+        headline = "Get the missing statement lines"
+    elif anomaly and anomaly["status"] == "for_fiona":
         headline = "Review the CIS deduction"
     elif len(matched) == len(rows):
         headline = "Payment evidence complete"
-    elif reply or matched:
-        headline = ("Get the missing statement lines" if matched
-                    else "Wait for the bank statement")
+    elif excerpts:
+        headline = "Wait for the bank statement"
     else:
         headline = "Ask which account received the payment"
-    st.header(headline)
-    st.caption("Brixmoor payment chase")
+    return {"item": item, "detail": detail, "rows": rows,
+            "matched": matched, "excerpts": excerpts,
+            "excerpt_source": excerpt_source, "excerpt_at": excerpt_at,
+            "ask": ask, "followup": followup, "anomaly": anomaly,
+            "cis_src": cis_src, "headline": headline}
+
+
+def demo_controls() -> None:
+    """Simulated evidence delivery - same import path as real uploads."""
+    st.caption("Synthetic test fixtures and staged pack files. Each runs "
+               "the same import and recheck path as uploads and the "
+               "intake/ watcher.")
+    st.button("Deliver sample overclaim transcript", key="deliver-overclaim",
+              on_click=deliver_demo_file,
+              args=(ROOT / "tests" / "sam_overclaim"
+                    / "transcript_overclaim.txt",))
+    st.button("Deliver partial statement", key="deliver-partial",
+              on_click=deliver_demo_file,
+              args=(ROOT / "tests" / "sam_overclaim"
+                    / "Statement_partial.csv",))
+    st.button("Deliver full statement", key="deliver-full",
+              on_click=deliver_demo_file,
+              args=(PACK_PATH / "this-week" / "hughes" / "bank"
+                    / "Statement_2026-09-01_2026-11-30.csv",))
+    delivery = st.session_state.pop("delivery_result", None)
+    if delivery:
+        name, kind = delivery
+        if kind in ("transcript", "bank_csv"):
+            st.success(f"Imported and rechecked: {name}.")
+        elif kind == "duplicate":
+            st.info(f"Already imported: {name}.")
+        else:
+            st.warning(f"{name}: no evidence imported ({kind}).")
+
+
+def show_claim_review(conn) -> None:
+    """Claim-first review: what Sam said vs what the records support."""
+    claim = payment_claim(conn)
+    if claim is None:
+        st.info("No payment claim is seeded for this case.")
+        return
+    item, detail, rows = claim["item"], claim["detail"], claim["rows"]
+    matched, excerpts = claim["matched"], claim["excerpts"]
+    ask, followup, anomaly = (claim["ask"], claim["followup"],
+                              claim["anomaly"])
+    reply = bool(excerpts)
+    partial = bool(matched) and len(matched) < len(rows)
+    label = ("Call transcript"
+             if claim["excerpt_source"].startswith("elevenlabs-")
+             else "Client transcript")
+    inv_ids = json.loads(item["evidence_ids"])
+
+    st.header("Claim review")
+    st.markdown("**Brixmoor payments**")
     if len(matched) == len(rows):
         if ask and ask["status"] == "withdrawn":
             st.success(f"Payment chase withdrawn: {len(matched)} payments "
@@ -73,40 +163,145 @@ def show_payment_outcome(conn) -> None:
         else:
             st.success(f"{len(matched)} payments matched.")
     elif matched:
-        st.warning(f"{len(matched)} of {len(rows)} payments matched. The other "
-                   f"{len(rows) - len(matched)} still need evidence.")
+        st.warning(f"{len(matched)} of {len(rows)} payments matched. No "
+                   f"matching bank evidence for {len(rows) - len(matched)} "
+                   "invoices; that does not prove they went unpaid.")
     elif reply:
-        st.info("Reply received. No payments verified yet; the bank statement "
-                "is still needed.")
+        st.info("Reply received. No payments verified yet; the bank "
+                "statement is still needed.")
     else:
         st.info(f"{len(rows)} payments are missing from the main account. "
                 "Check the draft before contacting anyone.")
-    if anomaly and anomaly["expected_value"] \
-            and anomaly["status"] == "for_fiona":
-        delta = Decimal(str(anomaly["expected_value"]))
-        relation = "below" if delta > 0 else "above"
-        st.warning(f"CIS difference: £{abs(delta):,.2f} {relation} expected "
-                   "net. Check the deduction rate before closing.")
-    if not matched and not reply and ask and ask["status"] == "draft":
-        st.caption("Review the prepared question in Follow-up drafts before "
-                   "contacting the client.")
-    if matched:
-        with st.expander("Compare expected and actual payments"):
-            table = []
-            for r in matched:
-                e = db.evidence_by_id(conn, r["payment_evidence"])
-                source = (f"{e['source_file']} · {e['source_ref']}"
-                          if e else r["payment_evidence"])
-                expected = Decimal(r["expected_net"])
-                paid = Decimal(r["paid"])
-                table.append({
-                    "Invoice": r["ref"],
-                    "Expected net": f"£{expected:,.2f}",
-                    "Bank credit": f"£{paid:,.2f}",
-                    "Amount below expected": f"£{expected - paid:,.2f}",
-                    "Bank source": source,
-                })
-            st.dataframe(table, width="stretch", hide_index=True)
+
+    with st.container(key="decision_brief"):
+        st.subheader(claim["headline"])
+        if not matched and not reply and detail.get("withdrawn_draft") and ask:
+            st.caption("Instead of asking Brixmoor to confirm payment, "
+                       "ask Sam which account received it.")
+            if claim["cis_src"]:
+                st.caption(f"{claim['cis_src']}: contractor reported "
+                           "payment; no matching credit was found in the "
+                           "main account.")
+        next_draft = followup if partial else (
+            ask if not matched and not reply else None)
+        if next_draft and next_draft["status"] in ("draft", "approved"):
+            st.caption(f"Draft to {next_draft['to_whom']}")
+            st.write(next_draft["text"])
+            st.caption("Approval is recorded locally. No message is sent.")
+            if next_draft["status"] == "draft":
+                st.button("Recheck + approve locally",
+                          key=f"claim-approve-{next_draft['id']}",
+                          type="primary", on_click=approve_draft,
+                          args=(dict(next_draft),))
+            else:
+                st.caption("Approved.")
+
+    if anomaly:
+        st.caption("Separate finding: the amount received, not whether it arrived.")
+        if anomaly["expected_value"] \
+                and anomaly["status"] == "for_fiona":
+            delta = Decimal(str(anomaly["expected_value"]))
+            relation = "below" if delta > 0 else "above"
+            st.warning(f"CIS difference: £{abs(delta):,.2f} {relation} "
+                       "expected net. Check the deduction rate before "
+                       "closing.")
+        if matched:
+            with st.expander("Compare expected and actual payments"):
+                inv_sources = {}
+                for eid in inv_ids:
+                    e = db.evidence_by_id(conn, eid)
+                    if e:
+                        inv_sources[Path(e["source_file"]).name] = \
+                            e["source_file"]
+                ordered = sorted(
+                    matched, key=lambda r: (r["ref"] != "HB-0425", r["ref"]))
+                table = []
+                for r in ordered:
+                    e = db.evidence_by_id(conn, r["payment_evidence"])
+                    source = (f"{e['source_file']} · {e['source_ref']}"
+                              if e else r["payment_evidence"])
+                    expected = Decimal(r["expected_net"])
+                    paid = Decimal(r["paid"])
+                    table.append({
+                        "Invoice": r["ref"],
+                        "Expected net": f"£{expected:,.2f}",
+                        "Bank credit": f"£{paid:,.2f}",
+                        "Expected minus received":
+                            f"£{expected - paid:+,.2f}",
+                        "Implied CIS rate":
+                            (f"{Decimal(str(r['implied_rate'])):.2%}"
+                             if r.get("implied_rate") is not None else "—"),
+                        "Invoice source":
+                            inv_sources.get(f"{r['ref']}.pdf", "—"),
+                        "Bank source": source,
+                    })
+                st.dataframe(table, width="stretch", hide_index=True)
+
+    with st.expander("Demo controls · simulated evidence"):
+        demo_controls()
+
+    st.subheader("What Sam said")
+    if excerpts:
+        for text in excerpts:
+            st.text(text)
+        st.caption(f"{label}: {claim['excerpt_source']} · received "
+                   f"{claim['excerpt_at']} UTC")
+    else:
+        st.caption("No relevant reply on file. Review the question before "
+                   "contacting Sam.")
+
+    st.subheader("What the records support")
+    matched_by_ref = {r["ref"]: r for r in matched}
+    table = []
+    for r in rows:
+        m = matched_by_ref.get(r["ref"])
+        if m:
+            e = db.evidence_by_id(conn, m["payment_evidence"])
+            source = (f"{e['source_file']} · {e['source_ref']}"
+                      if e else m["payment_evidence"])
+            table.append({"Invoice": r["ref"],
+                          "Bank evidence":
+                              f"£{Decimal(m['paid']):,.2f} credit",
+                          "Source": source})
+        else:
+            table.append({"Invoice": r["ref"],
+                          "Bank evidence": "No matching bank credit",
+                          "Source": "—"})
+    st.dataframe(table, width="stretch", hide_index=True)
+    ref = st.selectbox("Inspect an invoice", [r["ref"] for r in rows],
+                       key="claim-invoice")
+    chosen = next(r for r in rows if r["ref"] == ref)
+    if chosen.get("status") == "verified":
+        ev = db.evidence_by_id(conn, chosen["payment_evidence"])
+        st.write(f"{chosen['paid_on']} · "
+                 f"£{Decimal(chosen['paid']):,.2f} credit")
+        if ev:
+            st.text(json.loads(ev["data_json"]).get("description", ""))
+            st.caption(f"{ev['source_file']} · {ev['source_ref']} · received "
+                       f"{ev['ingested_at']} UTC")
+    else:
+        st.caption("No matching bank credit in the records received. This "
+                   "does not establish nonpayment.")
+
+    if detail.get("withdrawn_draft"):
+        with st.expander("How the chase changed"):
+            w = detail["withdrawn_draft"]
+            st.markdown(f"~~{w['text']}~~")
+            st.caption(f"Original draft to {w['to']} — superseded.")
+            if claim["cis_src"]:
+                st.caption(f"{claim['cis_src']}: the contractor reported "
+                           "payment. There was no bank confirmation at this "
+                           "stage.")
+            if ask:
+                st.write(ask["text"])
+                st.caption("Prepared question now.")
+            if followup:
+                st.write(followup["text"])
+                st.caption("Follow-up prepared after the first statement.")
+            if ask and ask["status"] == "withdrawn":
+                st.caption("Bank records located the payments; the question "
+                           "was withdrawn.")
+
 
 CIS_RATE = Decimal("0.20")  # Sam’s registered CIS rate
 
@@ -304,7 +499,7 @@ def client_priority(conn):
         elif slug in updated:
             labels[slug] = f"{name} · Evidence update"
         else:
-            tag = "No open items" if slug == checker.CLIENT else "Overview only"
+            tag = "No open items" if slug == checker.CLIENT else "Profile only"
             labels[slug] = f"{name} · {tag}"
     return key, labels
 
@@ -322,8 +517,10 @@ st.html(ROOT / "ui" / "workspace.css")
 
 # Single-account sign-in for the local demo - not a production auth system.
 if not st.session_state.get("accountant_signed_in"):
-    st.title("Last Ask")
-    st.caption("Keane & Keith | Accountant workspace")
+    with st.container(key="cover_folio"):
+        st.title("Last Ask")
+        st.write("A client reply is a lead. The records decide.")
+        st.caption("Evidence review for Keane & Keith")
     st.header("Sign in")
     password = os.environ.get("LAST_ASK_PASSWORD")
     if password:
@@ -367,7 +564,7 @@ if "client-switch" not in st.session_state:
                               if active in CLIENTS else 0)
 st.sidebar.selectbox(
     "Switch client", ["", *ordered],
-    format_func=lambda slug: client_labels.get(slug, "All client cases"),
+    format_func=lambda slug: client_labels.get(slug, "Claim inbox"),
     key="client-switch", on_change=select_case, **select_kwargs)
 st.sidebar.button("Sign out", key="sign-out", on_click=sign_out)
 if st.sidebar.toggle("Self-play (experimental)", value=False, key="selfplay-toggle"):
@@ -380,22 +577,26 @@ if st.sidebar.toggle("Self-play (experimental)", value=False, key="selfplay-togg
 
 case = st.session_state.get("active_case")
 if case not in CLIENTS:
-    st.title("Last Ask")
-    st.caption("Keane & Keith practice workspace")
-    st.header("Client cases")
-    st.write("Clients needing attention appear first.")
-    with st.container(key="client_register"):
-        for slug in ordered:
-            name, practice = CLIENTS[slug]
-            with st.container(key=f"register_{slug}"):
-                st.markdown(f"**{name}**")
-                st.caption(f"{practice} · {client_labels[slug].split(' · ', 1)[1]}")
-                st.button(f"Open {name}", key=f"case-{slug}",
-                          type="primary" if slug == checker.CLIENT else "tertiary",
-                          on_click=open_case, args=(slug,))
+    with st.container(key="inbox_masthead"):
+        st.title("Last Ask")
+        st.write("The claim inbox for Keane & Keith.")
+    st.header("Claim inbox")
+    claim = payment_claim(conn)
+    if claim is None:
+        st.info("No claims in the inbox yet. Seed the Hughes case to "
+                "review one.")
+    else:
+        with st.container(key="inbox_claim"):
+            st.subheader("Brixmoor payments")
+            st.caption("Sam Hughes · Hughes Build & Renovate")
+            st.markdown(f"**{len(claim['matched'])} of "
+                        f"{len(claim['rows'])} bank payments matched**")
+            st.write(claim["headline"])
+            st.button("Review claim", key="case-hughes", type="primary",
+                      on_click=open_case, args=("hughes",))
     st.stop()
 
-st.button("Back to client cases", key="back-to-cases",
+st.button("Back to claim inbox", key="back-to-cases",
           on_click=open_case, args=("",))
 name, practice = CLIENTS[case]
 st.title(name)
@@ -408,7 +609,7 @@ if case != checker.CLIENT:
 st.caption("Demo mode: messaging is simulated. Uploaded evidence is "
            "processed live.")
 outcome = st.container(key="next_action")
-st.header("Case file")
+st.header("Supporting records")
 queue_tab, evidence_tab, drafts_tab, activity_tab = st.tabs(
     ["Review queue", "Evidence", "Follow-up drafts", "Activity"])
 
@@ -447,8 +648,16 @@ with evidence_tab:
             st.warning(f"{name}: no evidence imported ({kind}).")
 
 with outcome:
+    result = st.session_state.pop("approval_result", None)
+    if result == "approved":
+        st.info("Approved locally. No message was sent.")
+    elif result == "changed":
+        st.info("Draft changed after review. Open the updated draft before "
+                "approving.")
+    elif result:
+        st.info(f"Recheck result: {result}. No message was sent.")
+    show_claim_review(conn)
     show_decisions_for_today(conn)
-    show_payment_outcome(conn)
 
 items = sorted(db.all_items(conn),
                key=lambda i: (i["expected_value"] or 0), reverse=True)
@@ -528,14 +737,6 @@ with queue_tab:
             st.rerun()
 
 with drafts_tab:
-    result = st.session_state.pop("approval_result", None)
-    if result == "approved":
-        st.info("Approved locally. No message was sent.")
-    elif result == "changed":
-        st.info("Draft changed after review. Open the updated draft before "
-                "approving.")
-    elif result:
-        st.info(f"Recheck result: {result}. No message was sent.")
     for d in db.drafts_for(conn):
         label = {"draft": "Draft", "sent": "Sent",
                  "withdrawn": "Withdrawn", "superseded": "Superseded",
@@ -567,8 +768,8 @@ if synced:
 staging = PACK_PATH / "this-week" / "hughes"
 candidates = sorted(p for p in staging.rglob("*")
                     if p.is_file()
-                    and p.suffix.lower() in {".txt", ".csv"}) \
-    if staging.exists() else []
+                    and p.suffix.lower() in {".csv", ".txt"}
+                    and p.name != "_chat.txt") if staging.exists() else []
 pending = [p for p in candidates if not (INTAKE_PATH / p.name).exists()]
 choices = {p.name: p for p in pending}
 if pending:
