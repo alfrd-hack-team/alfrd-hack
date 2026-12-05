@@ -9,3 +9,4 @@ chase.db-*
 keane-keith-pack-full/
 intake/*
 !intake/.gitkeep
+.devin/
