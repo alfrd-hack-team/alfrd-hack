@@ -83,7 +83,7 @@ def read_invoices(pack: Path) -> list[Invoice]:
     for path in sorted((pack / f"clients/{CLIENT}/sales-invoices").glob("HB-*.pdf")):
         try:
             out.append(read_invoice(pack, path))
-        except (AttributeError, ValueError) as e:
+        except Exception as e:
             print(f"warning: could not parse {path.name}: {e}", file=sys.stderr)
     return out
 
@@ -111,7 +111,7 @@ def read_cis_statements(pack: Path) -> list[CisStatement]:
     for path in sorted((pack / f"clients/{CLIENT}/cis").glob("*.pdf")):
         try:
             out.append(read_cis_statement(pack, path))
-        except (AttributeError, ValueError) as e:
+        except Exception as e:
             print(f"warning: could not parse {path.name}: {e}", file=sys.stderr)
     return out
 
