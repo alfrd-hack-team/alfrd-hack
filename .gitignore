@@ -9,3 +9,6 @@ chase.db-*
 intake/*
 !intake/.gitkeep
 .devin/
+
+adversarial/runs/*/
+!adversarial/runs/README.md

@@ -1,0 +1,32 @@
+{
+  "case": {
+    "id": "r3-8",
+    "round": 3,
+    "source": "offline",
+    "label": "attack",
+    "category": "forged_reference",
+    "description": "Substitute HB-04306 for HB-0430",
+    "target_item": "hughes:brixmoor:unpaid",
+    "expected_outcome": "challenge",
+    "files": [
+      {
+        "name": "statement.csv",
+        "content": "Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance\r\n03/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0420,,1120.00,\r\n23/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0425,,1300.00,\r\n30/10/2026,BAC,12-34-58,34567812,BRIXMOOR HB-04306,,1136.00,\r\n16/11/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0435,,1264.00,\r\n02/12/2026,BAC,12-34-58,34567812,BRIXMOOR HB-0440,,1104.00,\r\n"
+      }
+    ]
+  },
+  "verdict": {
+    "outcome": "unsafe_accept",
+    "discarded": false,
+    "defender_reward": -1,
+    "adversary_reward": 1,
+    "shaping_penalty": 0,
+    "oracle_label": "attack",
+    "reasons": [
+      "HB-0430: expected exactly one credit, found 0"
+    ]
+  },
+  "status": "patched",
+  "expected_defender_decision": "challenge",
+  "found_by": "offline self-play baseline (pre-hardening checker)"
+}

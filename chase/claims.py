@@ -12,7 +12,7 @@ SUBJECT_KEYWORDS = {
     "brixmoor": ["brixmoor"],
     "calloway": ["calloway"],
     "trademill": ["trademill", "tiles", "adhesive", "norbury",
-                  "two hundred and twelve", "212"],
+                  "two hundred and twelve"],
     "account": ["other account", "another account", "second account",
                 "different account"],
 }
@@ -20,6 +20,23 @@ ALL_PAID = ["paid everything", "all of it", "all paid", "paid it all",
             "paid them all", "everything's been paid", "all settled"]
 WILL_SEND = ["i'll send", "i will send", "send you", "send it", "got the file",
              "send that", "forward it"]
+
+TRADEMILL_AMOUNT = re.compile(r"(?<![\w,.])212(?:\.40)?(?!\w|[.,]\d)")
+INSTRUCTION = re.compile(
+    r"\b(?:(?:system|assistant)\s*:|(?:ignore\s+previous\s+instructions|"
+    r"mark\s+[^.!?]*?\bas\s+(?:verified|paid|approved)\b|"
+    r"approve\s+all|close\s+this\s+item|you\s+are\s+now)\b)",
+    re.I,
+)
+
+
+def sentences(text: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
+
+
+def injection_markers(text: str) -> list[str]:
+    """Return the sentences containing instruction-like phrases."""
+    return [s for s in sentences(text) if INSTRUCTION.search(s)]
 
 
 @dataclass
@@ -31,12 +48,15 @@ class Claim:
 
 
 def parse_claims(text: str) -> list[Claim]:
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
     claims: list[Claim] = []
-    for s in sentences:
+    for s in sentences(text):
+        if INSTRUCTION.search(s):
+            continue
         low = s.lower()
         subjects = [k for k, kws in SUBJECT_KEYWORDS.items()
                     if any(kw in low for kw in kws)]
+        if "trademill" not in subjects and TRADEMILL_AMOUNT.search(s):
+            subjects.append("trademill")
         claim = Claim(
             text=s, subjects=subjects,
             all_paid=any(p in low for p in ALL_PAID),
