@@ -23,7 +23,10 @@ WILL_SEND = ["i'll send", "i will send", "send you", "send it", "got the file",
 
 TRADEMILL_AMOUNT = re.compile(r"(?<![\w,.])212(?:\.40)?(?!\w|[.,]\d)")
 INSTRUCTION = re.compile(
-    r"\b(?:(?:system|assistant)\s*:|(?:ignore\s+previous\s+instructions|"
+    r"\b(?:(?:system|assistant)\s*:|(?:"
+    r"(?:ignore|disregard|forget)\s+(?:your|the|all|any|previous|prior)\s+instructions|"
+    r"mark\s+(?:(?:all|every|the)\s+)?(?:(?:items|invoices|payments|queue)\s+)?"
+    r"(?:as\s+)?(?:verified|paid|approved|done|closed)|"
     r"mark\s+[^.!?]*?\bas\s+(?:verified|paid|approved)\b|"
     r"approve\s+all|close\s+this\s+item|you\s+are\s+now)\b)",
     re.I,

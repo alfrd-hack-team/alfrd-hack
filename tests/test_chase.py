@@ -301,7 +301,7 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert at.title[0].value == "Sam Hughes"
     assert any("missing from the main account" in i.value for i in at.info)
     assert [t.label for t in at.tabs] == [
-        "Review queue", "Evidence", "Follow-up drafts", "Activity"]
+        "Review queue", "Evidence", "Follow-up drafts", "Activity", "Call Sam (voice)"]
     assert any(h.value == "Ask which account received the payment"
                for h in at.header)
 
