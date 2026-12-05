@@ -300,8 +300,10 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert at.title[0].value == "Sam Hughes"
     assert any("missing from the main account" in i.value for i in at.info)
+    assert [t.label for t in at.tabs] == [
+        "Review queue", "Evidence", "Follow-up drafts", "Activity"]
     assert any(h.value == "Ask which account received the payment"
-               for h in at.subheader)
+               for h in at.header)
 
     intake = tmp_path / "intake"
     worker.import_upload(conn, PACK, intake, TRANSCRIPT.name,
@@ -310,7 +312,7 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert any("No payments verified yet" in i.value for i in at.info)
     assert any(h.value == "Wait for the bank statement"
-               for h in at.subheader)
+               for h in at.header)
 
     worker.import_upload(conn, PACK, intake, THAMESIDE_CSV.name,
                          THAMESIDE_CSV.read_bytes())
@@ -318,13 +320,13 @@ def test_app_smoke(conn, tmp_path, monkeypatch):
     assert not at.exception
     assert any("5 payments matched" in s.value for s in at.success)
     assert any("£578.00 below expected net" in w.value for w in at.warning)
-    assert any(h.value == "Review the CIS deduction" for h in at.subheader)
+    assert any(h.value == "Review the CIS deduction" for h in at.header)
 
     at.button(key="sign-out").click().run()
     assert not at.exception
     assert not at.dataframe
     assert all(s.key != "client-switch" for s in at.sidebar.selectbox)
-    assert any(s.value == "Sign in" for s in at.subheader)
+    assert any(s.value == "Sign in" for s in at.header)
 
 
 def test_app_signin_gate(conn, tmp_path, monkeypatch):

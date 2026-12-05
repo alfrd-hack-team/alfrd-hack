@@ -8,10 +8,14 @@
   background: var(--la-paper);
   border: 1px solid var(--la-rule);
   border-radius: 0.375rem;
+  margin-block: 0.5rem 1rem;
   padding: 1rem 1.4rem;
 }
 
-.st-key-next_action h3 { text-wrap: balance; }
+.st-key-next_action h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  text-wrap: balance;
+}
 .st-key-next_action a:focus-visible,
 .st-key-client_register button:focus-visible {
   outline: 2px solid var(--la-accent);
@@ -24,6 +28,9 @@
 }
 
 .st-key-reference_detail code { overflow-wrap: anywhere; }
+
+.stApp [data-testid='stCaptionContainer'],
+.stApp [data-testid='stCaptionContainer'] p { color: #465e68; }
 
 @media (max-width: 640px) {
   .st-key-next_action { padding: 0.85rem; }
