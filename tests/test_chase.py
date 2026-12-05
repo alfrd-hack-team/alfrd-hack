@@ -410,3 +410,29 @@ def test_overlapping_statement_does_not_double_count(conn, tmp_path):
     assert all(r["status"] == "verified" for r in inv)
     rate_item = db.get_item(conn, "hughes:brixmoor:deduction-rate")
     assert rate_item["expected_value"] == pytest.approx(578.00)
+
+
+# ------------------------------------------------------------- why-30% card
+
+def test_rate_timeline(conn, tmp_path):
+    """The deduction-rate item carries the evidence pack for the 'why' card."""
+    ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
+    item = db.get_item(conn, "hughes:brixmoor:deduction-rate")
+    detail = json.loads(item["detail_json"])
+    timeline = detail["timeline"]
+    pays = [r for r in timeline if r["kind"] == "payment"]
+    assert pays[-1]["running_short"] == "578.00"
+    assert [r["ref"] for r in pays] == [
+        "HB-0416", "HB-0420", "HB-0425", "HB-0430", "HB-0435", "HB-0440"]
+    assert [r["rate"] for r in pays] == [
+        "0.20", "0.20", "0.30", "0.30", "0.30", "0.30"]
+    emails = [r for r in timeline if r["kind"] == "email"]
+    assert emails and emails[0]["date"] == "2026-10-12"
+    assert detail["utr"] == "9001234587"
+    assert detail["verification"] == "V9012345001"
+    assert "hypothesis" in detail
+    assert "changed something" in detail["voice_quote"]["text"].lower()
+    draft = db.get_draft(conn, "hughes:brixmoor:deduction-rate:brixmoor-fix")
+    assert draft is not None
+    assert "V9012345001" in draft["text"]
+    assert "£578.00" in draft["text"]

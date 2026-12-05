@@ -5,10 +5,13 @@ lands. It is deterministic: same evidence in, same statuses out.
 """
 from __future__ import annotations
 
+import email
 import json
+import re
 import sys
 from datetime import date, timedelta
 from decimal import Decimal
+from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
 
 from . import claims as claims_mod
@@ -28,6 +31,9 @@ CONTRACTORS = {"Brixmoor": "BRIXMOOR", "Calloway & Pike": "CALLOWAY"}
 ITEM_UNPAID = f"{CLIENT}:brixmoor:unpaid"
 ITEM_RATE = f"{CLIENT}:brixmoor:deduction-rate"
 ITEM_CALLOWAY_CIS = f"{CLIENT}:cis:calloway-pike:2026-11"
+
+SYSTEM_CHANGE_KEYWORDS = ("new accounts system", "new system",
+                          "moving over", "changing systems")
 
 
 def _bank_lines(conn) -> list[dict]:
@@ -73,6 +79,168 @@ def _tax_month_end(day: date) -> date:
 def _set(conn, item_id, status, reason, source_ref=""):
     return db.set_status(conn, item_id, status, reason,
                          actor="checker", source_ref=source_ref)
+
+
+def _system_change_email(pack: Path, after: date, before: date) -> dict | None:
+    """A contractor email announcing a system change inside the window."""
+    eml_dir = pack / f"clients/{CLIENT}/email"
+    for path in sorted(eml_dir.glob("*.eml")) if eml_dir.exists() else []:
+        try:
+            with open(path, "rb") as f:
+                msg = email.message_from_binary_file(f)
+        except (OSError, ValueError):
+            continue
+        sender = msg.get("From", "")
+        if "brixmoordevelopments.test" not in sender:
+            continue
+        try:
+            sent = parsedate_to_datetime(msg.get("Date", "")).date()
+        except (TypeError, ValueError):
+            continue
+        body = ""
+        for part in msg.walk() if msg.is_multipart() else [msg]:
+            if part.get_content_type() == "text/plain":
+                payload = part.get_payload(decode=True)
+                if isinstance(payload, bytes):
+                    body += payload.decode("utf-8", "replace")
+        low = body.lower()
+        hit = next((k for k in SYSTEM_CHANGE_KEYWORDS if k in low), None)
+        if not hit or not (after < sent < before):
+            continue
+        quote = next((l.strip() for l in body.splitlines()
+                      if hit in l.lower()), "")
+        return {"date": sent.isoformat(), "from": sender,
+                "subject": msg.get("Subject", ""), "quote": quote,
+                "path": str(path.relative_to(pack))}
+    return None
+
+
+def _rate_evidence_pack(conn, pack: Path, matched, cis_rate, bank) -> None:
+    """Build the 'why' pack for the deduction-rate card: payment timeline,
+    likely cause, Sam's own words, identifiers and a draft to the contractor."""
+    invoices = {i.ref: i for i in p1.read_invoices(pack)}
+    wrong_rate = [m for m in matched
+                  if m[3] is not None and m[3] != cis_rate]
+
+    # Timeline: every verified contractor payment, earliest first. Add the
+    # latest on-rate payment before them as the baseline (HB-0416 here), so
+    # the rate change is visible.
+    payments = list(matched)
+    seen_refs = {m[0] for m in matched}
+    baseline = None
+    for ref in invoices:
+        if ref in seen_refs or not ref.startswith("HB-"):
+            continue
+        credit = _find_payment(bank, ref)
+        if credit:
+            paid = Decimal(str(credit["amount"]))
+            rate = _implied_rate(invoices[ref].total, paid,
+                                 invoices[ref].cis_labour or Decimal(0))
+            if rate == cis_rate and (
+                    baseline is None or credit["date"] > baseline[4]["date"]):
+                baseline = (ref, invoices[ref], paid, rate, credit)
+    if baseline:
+        payments.append(baseline)
+    timeline = []
+    running = Decimal("0")
+    for ref, inv, paid, rate, credit in sorted(
+            payments, key=lambda m: m[4]["date"]):
+        expected = (inv.total - cis_rate * inv.cis_labour).quantize(PENNY)
+        short = expected - paid
+        running += short
+        timeline.append({"date": credit["date"], "ref": ref, "kind": "payment",
+                         "rate": str(rate) if rate is not None else None,
+                         "paid": f"{paid:.2f}", "expected": f"{expected:.2f}",
+                         "short": f"{short:.2f}",
+                         "running_short": f"{running:.2f}",
+                         "evidence_id": credit["evidence_id"]})
+
+    # A system-change email between the last correct and first wrong payment.
+    correct_dates = [date.fromisoformat(t["date"]) for t in timeline
+                     if t["rate"] and Decimal(t["rate"]) == cis_rate]
+    wrong_dates = [date.fromisoformat(m[4]["date"]) for m in wrong_rate]
+    email_hit = None
+    if correct_dates and wrong_dates:
+        email_hit = _system_change_email(pack, max(correct_dates),
+                                         min(wrong_dates))
+    email_evidence_id = None
+    if email_hit:
+        email_evidence_id = email_hit["path"]
+        db.add_evidence(conn, id=email_evidence_id, client=CLIENT, kind="email",
+                        source_file=email_hit["path"], data=email_hit)
+        timeline.append({"date": email_hit["date"], "kind": "email",
+                         "label": "Brixmoor: moving to a new accounts system",
+                         "evidence_id": email_evidence_id})
+    timeline.sort(key=lambda r: r["date"])
+
+    # Sam's own words about the cause, with the audio file if present.
+    voice_quote = None
+    for e in db.evidence_where(conn, kind="transcript", client=CLIENT):
+        text = json.loads(e["data_json"]).get("text", "")
+        for s in re.split(r"(?<=[.!?])\s+", text):
+            if "changed something" in s.lower():
+                voice_quote = {"text": s.strip(), "evidence_id": e["id"]}
+                stem = Path(e["source_file"]).stem
+                audio = (f"this-week/{CLIENT}/whatsapp/WhatsApp Chat - "
+                         f"Sam Hughes/{stem}.opus")
+                if (pack / audio).exists():
+                    voice_quote["audio"] = audio
+        if voice_quote:
+            break
+
+    # Identifiers Brixmoor needs to fix it, from their own statement.
+    utr = vnum = stmt_label = None
+    cis_dir = pack / f"clients/{CLIENT}/cis"
+    for p in sorted(cis_dir.glob("*.pdf")) if cis_dir.exists() else []:
+        try:
+            t = p1.pdf_text(p)
+        except Exception:
+            continue
+        m1 = re.search(r"UTR\s*(\d{10})", t)
+        m2 = re.search(r"Verification\s*Number\s*(V\d+)", t)
+        if m1 and m2:
+            utr, vnum = m1.group(1), m2.group(1)
+            me = date.fromisoformat(p.stem.split("_")[-1])
+            stmt_label = f"your {me.day} {me:%B} statement"
+            break
+
+    detail = {"timeline": timeline,
+              "running_total": timeline[-1]["running_short"] if timeline else "0.00",
+              "utr": utr, "verification": vnum}
+    if voice_quote:
+        detail["voice_quote"] = voice_quote
+    if email_hit:
+        detail["email_quote"] = email_hit
+        wrong_rates = "/".join(f"{(r * 100):.0f}"
+                               for r in sorted({w[3] for w in wrong_rate}))
+        detail["hypothesis"] = (
+            "Brixmoor's new accounts system may have lost Sam's verified "
+            f"{cis_rate * 100:.0f}% CIS status, so payments defaulted to the "
+            f"{wrong_rates}% rate.")
+    db.merge_detail(conn, ITEM_RATE, detail)
+    if email_evidence_id:
+        db.add_evidence_ids(conn, ITEM_RATE, [email_evidence_id])
+
+    # The fix draft goes to the contractor, not the client.
+    refs = [w[0] for w in wrong_rate]
+    refs_long = ", ".join(refs[:-1]) + (" and " if len(refs) > 1 else "") + refs[-1]
+    first_wrong = date.fromisoformat(min(m[4]["date"] for m in wrong_rate))
+    wrong_pct = "/".join(f"{(w * 100):.0f}" for w in
+                         sorted({w[3] for w in wrong_rate}))
+    name, addr = parseaddr(email_hit["from"]) if email_hit else ("", "")
+    greeting = f"Hi {name.split()[0]}," if name else "Hello,"
+    db.upsert_draft(
+        conn, id=f"{ITEM_RATE}:brixmoor-fix", item_id=ITEM_RATE,
+        to_whom=f"Brixmoor ({addr or 'accounts@brixmoordevelopments.test'})",
+        channel="email",
+        text=(f"{greeting} since {first_wrong.day} {first_wrong:%B} Brixmoor has "
+              f"deducted CIS at {wrong_pct}% from Sam Hughes (UTR {utr}), not "
+              f"his verified {cis_rate * 100:.0f}% (verification number {vnum}"
+              + (f", as on {stmt_label}" if stmt_label else "") +
+              "). This followed your move to a new accounts system. Please "
+              "re-verify Sam with HMRC and correct the "
+              f"£{running:,.2f} over-deducted on {refs_long}. Thanks, Fiona "
+              "Keane, Keane & Keith"))
 
 
 def check(conn, pack: Path) -> None:
@@ -178,6 +346,7 @@ def check(conn, pack: Path) -> None:
                 db.log(conn, ITEM_RATE, "checker",
                        f"Raised: {rates} implied rate(s), £{over:,.2f} "
                        "aggregate shortfall against expected net.")
+            _rate_evidence_pack(conn, Path(pack), matched, cis_rate, bank)
 
     # --- 3. Undisclosed bank accounts --------------------------------------
     known = readers.known_accounts(Path(pack), CLIENT)
