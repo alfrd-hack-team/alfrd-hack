@@ -82,7 +82,6 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
     kind = readers.classify(path)
     sha = db.sha256_file(path)
     if db.seen_sha(conn, sha):
-        db.log(conn, "", "worker", f"Skipped duplicate file {path.name}.")
         return "duplicate"
     rel = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
@@ -129,7 +128,8 @@ def process_intake(conn, pack: Path, intake: Path) -> list[str]:
             continue
         kind = ingest_file(conn, pack, path)
         done.append(f"{path.name}:{kind}")
-    if done:
+    if any(entry.endswith((":bank_csv", ":transcript", ":document"))
+           for entry in done):
         checker.check(conn, pack)
     return done
 
@@ -152,15 +152,17 @@ def main() -> None:
         print("processed:", processed or "nothing new")
         return
     print(f"Watching {args.intake} every {args.interval}s (Ctrl-C to stop)")
-    seen = set(processed)
+    seen = {entry.rsplit(":", 1)[0] for entry in processed}
     while True:
         time.sleep(args.interval)
         for f in sorted(args.intake.iterdir()):
             if f.name.startswith(".") or f.is_dir() or f.name in seen:
                 continue
-            print("new file:", ingest_file(conn, args.pack, f))
+            kind = ingest_file(conn, args.pack, f)
+            print("new file:", kind)
             seen.add(f.name)
-            checker.check(conn, args.pack)
+            if kind in {"bank_csv", "transcript", "document"}:
+                checker.check(conn, args.pack)
 
 
 if __name__ == "__main__":

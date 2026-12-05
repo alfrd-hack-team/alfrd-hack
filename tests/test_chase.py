@@ -4,12 +4,13 @@ Run from the repo root:  .venv/bin/python -m pytest -q tests
 """
 import json
 import shutil
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
 from conftest import PACK, ROOT
-from chase import checker, db, worker
+from chase import checker, db, readers, worker
 
 THIS_WEEK = PACK / "this-week/hughes"
 TRANSCRIPT = THIS_WEEK / "transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt"
@@ -84,16 +85,12 @@ def test_rates_and_overdeduction(conn, tmp_path):
 
 
 def test_idempotent_ingest(conn, tmp_path):
-    """Re-ingesting the same files must not duplicate evidence, items or drafts.
-
-    The events table is an audit log, so a "skipped duplicate" entry is allowed.
-    """
+    """Re-ingesting the same files must change nothing, audit log included."""
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     before = db.counts(conn)
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     after = db.counts(conn)
-    for table in ("evidence", "items", "drafts", "decisions"):
-        assert after[table] == before[table], table
+    assert after == before
 
 
 # ------------------------------------------------------------- overclaim fixture
@@ -111,6 +108,37 @@ def test_overclaim(conn, tmp_path):
     assert draft is not None
     for ref in ("HB-0425", "HB-0430", "HB-0435", "HB-0440"):
         assert ref in draft["text"]
+
+
+def test_partial_bank_file_does_not_invent_a_reply(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv")
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    inv = {r["ref"]: r for r in json.loads(item["detail_json"])["invoices"]}
+    assert item["status"] == "follow_up"
+    assert "reply" not in item["reason"]
+    assert inv["HB-0420"]["status"] == "verified"
+    assert inv["HB-0425"]["status"] == "unpaid"
+
+
+def test_account_found_after_partial_statement_withdraws_followup(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:followup")["status"] == "draft"
+    ingest(conn, tmp_path, THAMESIDE_CSV)
+    assert db.get_draft(conn, "hughes:brixmoor:unpaid:followup")["status"] == "withdrawn"
+
+
+def test_bank_csv_cp1252_encoding(tmp_path):
+    p = tmp_path / "bank.csv"
+    p.write_bytes((
+        "Transaction Date,Transaction Type,Sort Code,Account Number,"
+        "Transaction Description,Debit Amount,Credit Amount,Balance\r\n"
+        "01/09/2026,BGC,12-34-59,45678123,CLIENT\u2019S CREDIT,,"
+        "\u00a312.30,1810.75\r\n"
+    ).encode("cp1252"))
+    _, lines = readers.read_format_a_csv(p)
+    assert lines[0].description == "CLIENT\u2019S CREDIT"
+    assert lines[0].amount == Decimal("12.30")
 
 
 # ------------------------------------------------------------- draft recheck
