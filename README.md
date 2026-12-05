@@ -2,7 +2,7 @@
 
 # Last Ask
 
-**🥇 1st place, [ALFRD Hackathon](https://alfrdhq.com/events/alfrd-hackathon) (Chase route, Level 2), London, 5 Dec 2026**
+**🥇 1st place, [ALFRD Hackathon](https://alfrdhq.com/events/alfrd-hackathon), London, 5 Dec 2026**
 
 Sponsored by Google, ElevenLabs, Cognition, n8n, Solana, and Frank
 
