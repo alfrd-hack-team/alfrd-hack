@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from conftest import PACK, ROOT
-from chase import checker, db, readers, worker
+from chase import checker, db, drafts, readers, worker
 
 THIS_WEEK = PACK / "this-week/hughes"
 TRANSCRIPT = THIS_WEEK / "transcripts/00000026-AUDIO-2026-12-02-21-47-10.txt"
@@ -147,6 +147,74 @@ def test_draft_withdrawn_when_item_resolves(conn, tmp_path):
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "draft"
     ingest(conn, tmp_path, TRANSCRIPT, THAMESIDE_CSV)
     assert db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account")["status"] == "withdrawn"
+
+
+# ------------------------------------------------------------- local approval
+
+def test_approval_processes_pending_intake(conn, tmp_path):
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account"))
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    shutil.copy(THAMESIDE_CSV, intake / THAMESIDE_CSV.name)
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "withdrawn"
+    item = db.get_item(conn, "hughes:brixmoor:unpaid")
+    assert item["status"] == "verified"
+    draft = db.get_draft(conn, reviewed["id"])
+    assert draft["status"] not in ("approved", "sent")
+
+
+def test_approval_is_local_and_survives_unchanged_recheck(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:followup"))
+    assert drafts.approve(conn, reviewed, pack=PACK,
+                          intake=tmp_path / "intake") == "approved"
+    # Re-running the checker must not reset an unchanged approved draft.
+    ingest(conn, tmp_path, TRANSCRIPT)
+    draft = db.get_draft(conn, reviewed["id"])
+    assert draft["status"] == "approved"
+    assert conn.execute(
+        "SELECT 1 FROM events WHERE item_id=? AND actor='fiona' "
+        "AND change LIKE '%approved locally%'",
+        ("hughes:brixmoor:unpaid",)).fetchone()
+
+
+def test_approval_scan_keeps_transaction_after_malformed_file(
+        conn, tmp_path, monkeypatch):
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:ask-account"))
+    intake = tmp_path / "intake"
+    intake.mkdir()
+    bad = THAMESIDE_CSV.read_bytes().splitlines(keepends=True)
+    (intake / "a_bad.csv").write_bytes(
+        bad[0] + bad[1].replace(b"01/09/2026", b"not-a-date"))
+
+    original = worker.ingest_file
+
+    def assert_in_transaction(connection, pack, path):
+        result = original(connection, pack, path)
+        assert connection.in_transaction
+        return result
+
+    monkeypatch.setattr(worker, "ingest_file", assert_in_transaction)
+    # No valid new evidence, so the draft still approves; the rejected parse
+    # must not have committed the surrounding transaction mid-scan.
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "approved"
+
+
+def test_approval_refuses_updated_draft(conn, tmp_path):
+    ingest(conn, tmp_path, OVERCLAIM / "Statement_partial.csv",
+           OVERCLAIM / "transcript_overclaim.txt")
+    reviewed = dict(db.get_draft(conn, "hughes:brixmoor:unpaid:followup"))
+    intake = tmp_path / "intake2"
+    intake.mkdir()
+    with conn:
+        db.upsert_draft(conn, id=reviewed["id"], item_id=reviewed["item_id"],
+                        to_whom=reviewed["to_whom"], channel=reviewed["channel"],
+                        text=reviewed["text"] + " Please confirm.")
+    assert drafts.approve(conn, reviewed, pack=PACK, intake=intake) == "changed"
+    updated = dict(db.get_draft(conn, reviewed["id"]))
+    assert updated["status"] == "draft"
+    assert drafts.approve(conn, updated, pack=PACK, intake=intake) == "approved"
 
 
 # ------------------------------------------------------------- hostile intake

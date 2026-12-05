@@ -260,5 +260,3 @@ def check(conn, pack: Path) -> None:
                  "Sam's reply did not cover the Calloway & Pike statement. "
                  "Chase again - the payment of 23/10/2026 sits in a tax month "
                  "whose statement was due 19/11/2026.")
-
-    conn.commit()

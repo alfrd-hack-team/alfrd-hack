@@ -90,12 +90,10 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
             meta, lines = readers.read_format_a_csv(path)
         except Exception as e:
             db.log(conn, "", "worker", f"Could not parse {path.name}: {e}")
-            conn.commit()
             return "error"
         if not lines:
             db.log(conn, "", "worker",
                    f"{path.name}: no transactions found, nothing ingested.")
-            conn.commit()
             return "empty"
         db.add_evidence(conn, id=f"{rel}:meta", client=CLIENT, kind="bank_csv_meta",
                         source_file=rel, sha256=sha,
@@ -127,11 +125,12 @@ def ingest_file(conn, pack: Path, path: Path) -> str:
     else:
         db.log(conn, "", "worker", f"Skipped {path.name}: unsupported type.")
         return "skipped"
-    conn.commit()
     return kind
 
 
-def process_intake(conn, pack: Path, intake: Path) -> list[str]:
+def _scan_intake(conn, pack: Path, intake: Path) -> list[str]:
+    """Ingest every pending file, then re-check. The caller holds the
+    transaction: evidence and the re-evaluated queue commit together."""
     done = []
     for path in sorted(intake.iterdir()):
         if path.name.startswith(".") or path.is_dir():
@@ -142,6 +141,13 @@ def process_intake(conn, pack: Path, intake: Path) -> list[str]:
            for entry in done):
         checker.check(conn, pack)
     return done
+
+
+def process_intake(conn, pack: Path, intake: Path) -> list[str]:
+    """Scan intake atomically: one transaction covers ingest + recheck."""
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        return _scan_intake(conn, pack, intake)
 
 
 def main() -> None:
@@ -168,11 +174,13 @@ def main() -> None:
         for f in sorted(args.intake.iterdir()):
             if f.name.startswith(".") or f.is_dir() or f.name in seen:
                 continue
-            kind = ingest_file(conn, args.pack, f)
+            with conn:
+                conn.execute("BEGIN IMMEDIATE")
+                kind = ingest_file(conn, args.pack, f)
+                if kind in {"bank_csv", "transcript", "document"}:
+                    checker.check(conn, args.pack)
             print("new file:", kind)
             seen.add(f.name)
-            if kind in {"bank_csv", "transcript", "document"}:
-                checker.check(conn, args.pack)
 
 
 if __name__ == "__main__":
