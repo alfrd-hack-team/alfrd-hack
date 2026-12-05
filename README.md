@@ -33,6 +33,16 @@ Demo order: open Fiona Keane's demo workspace, select **Open Sam Hughes**, then 
 
 Tests: `.venv/bin/python -m pytest -q tests person1_rules/tests`.
 
+## Signed ElevenLabs post-call webhook (optional)
+
+A small stdlib receiver imports the signed post-call transcript for the one trusted demo agent bound to Sam's case, via the normal intake path — the signature authenticates the provider, not the caller, and a reply alone never verifies payments. In the ElevenLabs dashboard configure a post-call webhook for `post_call_transcription` events pointing at your HTTPS-forwarded receiver URL (`/webhooks/elevenlabs`), set `ELEVENLABS_WEBHOOK_SECRET` and `ELEVENLABS_AGENT_ID` in the receiver's environment (secrets manager or shell, never Git), then:
+
+```bash
+.venv/bin/python -m chase.elevenlabs_webhook --db chase.db --pack keane-keith-pack-full --intake intake --port 8765
+```
+
+It binds to 127.0.0.1 — forward only this port over HTTPS, not the Streamlit port. Call the demo agent, then reload Sam's case (or enable Live refresh) to see the reply land. Do not hand the public agent link to real clients; real provider delivery needs your own HTTPS endpoint and hasn't been verified here.
+
 ## What we built today
 
 - `person1_rules/` — gap-finding, expected values and challenge rules (steps 1–3)
