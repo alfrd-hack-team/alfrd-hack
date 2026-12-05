@@ -1,6 +1,6 @@
 # Last Ask — a chase agent for Keane & Keith
 
-Team: [TEAM NAME] · Track: **Agents in the Middle (Alfrd × Cognition)** · Route: **Chase**, reached Level 2 (replies are ingested and re-checked; one conflict goes to Fiona — a Level 3 behaviour) · Client: **Sam Hughes (`hughes`)**
+Team: **Last Ask (LA)** · Track: **Agents in the Middle (Alfrd × Cognition)** · Route: **Chase**, reached Level 2 (replies are ingested and re-checked; one conflict goes to Fiona — a Level 3 behaviour) · Client: **Sam Hughes (`hughes`)**
 
 **Demo video:** [LOOM/YOUTUBE LINK]
 
