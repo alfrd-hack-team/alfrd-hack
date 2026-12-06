@@ -30,7 +30,7 @@ against evidence, and escalate unprovable items to Fiona via a review UI.
 | Fiona's review page (Streamlit): queue sorted by expected value, evidence panel, decisions, drafts, activity log | `app.py` | done, smoke-tested live |
 | E2E tests incl. hostile-input and overclaim fixtures | `tests/test_chase.py`, `tests/sam_overclaim/` | 9 tests pass |
 
-**19/19 tests pass.** Run: `person1_rules/.venv/bin/python -m pytest -q tests person1_rules/tests`
+**19/19 tests pass as of ~13:30; 209 + 1 xfailed at submission.** Run: `person1_rules/.venv/bin/python -m pytest -q tests person1_rules/tests`
 (venv has pypdf 7.2.0, pytest 9.2.0, streamlit 1.68.0; Homebrew Python 3.14,
 PEP 668 — system pip unusable).
 
@@ -136,3 +136,51 @@ cp keane-keith-pack-full/this-week/hughes/bank/Statement_2026-09-01_2026-11-30.c
 3. Does anything in README.md overclaim relative to this list?
 4. Is the "deterministic beats LLM for the trust rubric" argument sound?
 5. What is the single highest-value change still feasible before 15:00?
+
+
+---
+
+## Final state (post-submission update, 6 Dec)
+
+**Result: 1st place, ALFRD Hackathon (Agents in the Middle, Chase route).**
+
+Everything below landed between ~13:30 and the 15:00 deadline; `main` and
+`Artem` are identical and fully merged (all teammate branches in).
+
+### Added after the table above
+
+- **Why30 rate card, Part A+B** (`checker.py` + `app.py`): the £578
+  deduction-rate finding rendered as a decision card — timeline strip
+  (2 payments @20% -> new-system email -> 4 @30%), running shortfall,
+  hypothesis labelled as hypothesis, UTR V9012345001 pulled from
+  Brixmoor's own CIS statement, recheck-gated Send to Brixmoor button.
+- **ElevenLabs agent, real**: `agent_6801m9389fg1esbvm7hm2nk01z2b`
+  ("Last Ask: Sam Hughes chase", Alice voice, `eleven_turbo_v2`,
+  spec prompt, 3-min cap) created via API; key + id in `.env`
+  (gitignored). Signed webhook receiver (`chase/elevenlabs_webhook.py`)
+  + `tools/send_test_webhook.py` simulator verified end-to-end.
+- **Call Sam (voice) tab** (pushkar): simulated call in-app — agent
+  script built from live db evidence, canned honest/overclaim/injection
+  replies ingested through the real intake path with before/after table.
+  Became the primary demo call path.
+- **Adversarial self-play** (pushkar): `adversarial/` package — oracle,
+  zero-sum evaluator, 12 replay fixtures, sidebar panel
+  (`LAST_ASK_SELFPLAY=1`). Attack success 80% -> 0% offline.
+- **Claim inbox/review redesign** (ideclue): landing inbox, claim-first
+  review (What Sam said / What the records support), per-invoice
+  inspector, connected-sources sidebar with Sync now.
+- **Regression suite**: 36 -> 209 tests + 1 xfailed
+  (`test_readers/claims/units/demo_flow/voicecall/adversarial/`).
+  CI green on both branches.
+- **Demo tooling**: `DEMO_SCRIPT.md` (2-min script), `reset_demo.sh`
+  (pre-sync reset per take), Loom video v2 embedded in README
+  (`assets/demo/`).
+- **UI polish**: bright blue theme, inbox status summary, friendlier
+  approve buttons, self-play hidden by default.
+
+### What the README claims now
+
+Showcase-format README: logo, embedded MP4 + Loom link, sponsor credits,
+self-play metrics (80% -> 0% attack success, 0% false escalation on
+offline + ReconEval), 209-test suite. Still honest: no messages are
+ever sent, voice agent only collects, demo sign-in is not real auth.

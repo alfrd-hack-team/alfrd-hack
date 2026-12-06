@@ -32,7 +32,7 @@
 
 ## How we verified it
 
-- `tests/` — 7 pytest tests covering the seed gaps, second-account ingest
+- `tests/` — 209 pytest tests + 1 xfailed at submission, covering the seed gaps, second-account ingest
   (5 Brixmoor credits totalling £5,346.00), implied CIS rates (20% on HB-0420,
   30% on the other four), the £578.00 over-deduction, the section-4.4 final
   state, idempotent re-import, the overclaim fixture and draft withdrawal.
@@ -41,3 +41,14 @@
   the event log.
 
 PR/session links: [add if shareable]
+
+
+## After submission (6 Dec)
+
+Devin also built, on top of the above: the Why30 Part-A evidence pack and
+decision-card backend in `checker.py`, the Part-B rate card UI, the
+ElevenLabs agent provisioning + signed-webhook simulator
+(`tools/send_test_webhook.py`), the regression suite (36 -> 209 tests),
+merges of the `ideclue` and `pushkar` branches into `main`, the
+connectors-style sync sidebar, `reset_demo.sh`, and `DEMO_SCRIPT.md`.
+The team's entry won 1st place.
